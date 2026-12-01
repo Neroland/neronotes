@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minecraft 1.20 through 1.20.4 on Fabric and Forge, and 1.20.4 on NeoForge.
 - Minecraft 1.20.5 on NeoForge 20.5.21-beta, with Neroland Core 1.24.0 or newer.
 
+### Changed
+
+- Build: every Gradle script is now Kotlin DSL (`settings.gradle.kts`, `stonecutter.gradle.kts` and
+  each loader's `build.gradle.kts`). The conversion is one to one: the jars, their contents and the
+  build tasks are unchanged. The inert root build file is now a comment-only `build.gradle.kts`, kept
+  so Dependabot recognises the Gradle project.
+
 ## [0.8.0] - 2026-11-24
 
 ### Added

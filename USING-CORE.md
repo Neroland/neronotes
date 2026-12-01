@@ -16,21 +16,21 @@ nerolandcore_version=1.11.0
 `[1.0,2.0)` lets an old Core load against a newer mod, which has caused real crashes in this
 family. As wired in this repo:
 
-- `neoforge/build.gradle` and `forge/build.gradle` (dependency + manifest token):
+- `neoforge/build.gradle.kts` and `forge/build.gradle.kts` (dependency + manifest token):
 
-  ```groovy
-  implementation "za.co.neroland.nerolandcore:nerolandcore-<loader>-${mc}:${rootProject.nerolandcore_version}"
+  ```kotlin
+  implementation("za.co.neroland.nerolandcore:nerolandcore-<loader>-$mc:$nerolandcoreVersion")
   // in generateModMetadata / manifest replacement:
-  nerolandcore_version_range: "[${rootProject.nerolandcore_version},2.0)",
+  "nerolandcore_version_range" to "[$nerolandcoreVersion,2.0)",
   ```
 
   Both `mods.toml` templates declare Core `required` with
   `versionRange = "${nerolandcore_version_range}"` and `ordering = "AFTER"` (Core loads first).
 
-- `fabric/build.gradle` + `fabric/src/main/templates/fabric.mod.json`:
+- `fabric/build.gradle.kts` + `fabric/src/main/templates/fabric.mod.json`:
 
-  ```groovy
-  implementation "za.co.neroland.nerolandcore:nerolandcore-fabric-${mc}:${rootProject.nerolandcore_version}"
+  ```kotlin
+  implementation("za.co.neroland.nerolandcore:nerolandcore-fabric-$mc:${rootProp("nerolandcore_version")}")
   ```
 
   ```json
@@ -40,7 +40,7 @@ family. As wired in this repo:
 Core artifacts resolve from **Maven Local** (run `./gradlew publishToMavenLocal` in the Core
 repo) or from **GitHub Packages** (`https://maven.pkg.github.com/Neroland/neroland-core`, lazy
 `gpr.user`/`gpr.key` → `GITHUB_ACTOR`/`GITHUB_TOKEN` credentials) — both configured in the root
-`stonecutter.gradle`.
+`stonecutter.gradle.kts`.
 
 ## Core APIs consumed
 
