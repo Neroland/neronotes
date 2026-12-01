@@ -202,6 +202,7 @@ subprojects {
                 }
             }
             addPackages('NerolandCoreGitHubPackages', 'neroland-core', 'za.co.neroland.nerolandcore')
+            addPackages('NeroEconomyGitHubPackages', 'neroeconomy', 'za.co.neroland.neroeconomy')
         }
         mavenCentral()
         maven { url 'https://maven.fabricmc.net/' }
