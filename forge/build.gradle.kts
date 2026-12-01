@@ -28,7 +28,8 @@ val preComponents = stonecutter.eval(mc, "<1.20.5")
 if (preComponents) {
     apply(plugin = "net.minecraftforge.renamer")
 }
-val economyApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
+val economyApiMc = (findProperty("neroeconomy_mc_forge_$mc") ?: findProperty("neroeconomy_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
 // Minecraft range: 1.21.x cells are bounded to their API line (gradle.properties); 26.x keep [mc,).
 val mcCeiling = prop("mc_ceiling_$mc")
 val mcFloor = prop("mc_floor_$mc") ?: mc

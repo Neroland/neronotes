@@ -20,7 +20,8 @@ fun prop(name: String): String? = findProperty(name)?.toString()?.takeIf { it.is
 val mc: String = stonecutter.current.version
 val nerolandcoreVersion = rootProp("nerolandcore_version")
 val preComponents = stonecutter.eval(mc, "<1.20.5")
-val economyApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
+val economyApiMc = (findProperty("neroeconomy_mc_neoforge_$mc") ?: findProperty("neroeconomy_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
 // Minecraft range: 1.21.x cells are bounded to their API line (gradle.properties); 26.x keep [mc,).
 val mcCeiling = prop("mc_ceiling_$mc")
 val mcFloor = prop("mc_floor_$mc") ?: mc
@@ -134,7 +135,8 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
     if (stonecutter.eval(mc, "<1.20.5")) {
         filesMatching("META-INF/neoforge.mods.toml") {
             name = "mods.toml"
-            filter { line: String -> line.replace("type = \"required\"", "mandatory = true")
+            filter { line: String -> (if (stonecutter.eval(mc, "<1.20.4") && line in listOf("[[mixins]]", "config = \"neronotes-common.mixins.json\"")) "" else line)
+                        .replace("type = \"required\"", "mandatory = true")
                                          .replace("type = \"optional\"", "mandatory = false") }
         }
     }
@@ -142,9 +144,16 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
 }
 sourceSets.main.get().resources.srcDir(generateModMetadata)
 
-// NeoForge 20.5's POM predates the ModDevGradle variants. The original userdev jar supplies the
-// game patches and the original POM supplies dependencies for the compile and test classpaths.
-if (mc == "1.20.5") {
+// NeoForge before 20.4 has no [[mixins]] table (stripped above); the jar manifest declares the config instead.
+if (stonecutter.eval(mc, "<1.20.4")) {
+    tasks.named<Jar>("jar") {
+        manifest.attributes(mapOf("MixinConfigs" to "neronotes-common.mixins.json"))
+    }
+}
+
+// These NeoForge POMs (20.2, 20.3, 20.5) predate the ModDevGradle variants. The original userdev jar supplies
+// the game patches and the original POM supplies dependencies for the compile and test classpaths.
+if (mc in listOf("1.20.2", "1.20.3", "1.20.5")) {
     val legacyNeoVersion = neoVersion!!
     dependencies.components.withModule("net.neoforged:neoforge") {
         val details = this
@@ -222,6 +231,13 @@ sourceSets.test.get().java.srcDir("${rootProject.projectDir}/common/src/test/jav
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+    // Minecraft 1.20.2's registries refuse to initialise without a game bootstrap, which these plain-JVM tests
+    // do not run. The suites that build registry keys run on every other cell.
+    if (mc == "1.20.2") {
+        filter {
+            excludeTestsMatching("za.co.neroland.neronotes.soundforge.SoundforgeResourcesTest")
+        }
+    }
     testLogging {
         events("passed", "skipped", "failed")
     }

@@ -21,7 +21,8 @@ fun prop(name: String): String? = findProperty(name)?.toString()?.takeIf { it.is
 // MC version comes from the Stonecutter node (e.g. :fabric:26.1.2), not a global property.
 val mc: String = stonecutter.current.version
 val preComponents = stonecutter.eval(mc, "<1.20.5")
-val economyApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
+val economyApiMc = (findProperty("neroeconomy_mc_fabric_$mc") ?: findProperty("neroeconomy_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
 // Minecraft before 26.1 ships obfuscated, so those cells need mappings and a remapped jar.
 val obfuscated = mc.startsWith("1.")
 apply(plugin = if (obfuscated) "net.fabricmc.fabric-loom-remap" else "net.fabricmc.fabric-loom")
