@@ -66,7 +66,8 @@ The build is the repo root, a flattened cross-loader structure driven by Stonecu
 
 - `common/` — shared, loader-agnostic source spliced into every loader node
 - `neoforge/` (ModDevGradle) · `forge/` (ForgeGradle) · `fabric/` (Fabric Loom)
-- `stonecutter.gradle` — the real root build script; `build.gradle` is intentionally inert
+- `stonecutter.gradle.kts` — the real root build script (Kotlin DSL, like every build script);
+  the root `build.gradle.kts` is intentionally inert and exists only so Dependabot finds the Gradle project
 
 ```sh
 ./gradlew :fabric:26.2:build          # one cell

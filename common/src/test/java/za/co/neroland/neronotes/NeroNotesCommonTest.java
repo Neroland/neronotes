@@ -9,7 +9,7 @@ import za.co.neroland.neronotes.network.NotesNetwork;
 /**
  * Plain-JVM smoke tests for the Stage 0 foundation. The shared common tests
  * run on the NeoForge nodes only ({@code :neoforge:<mc>:test}) — see
- * neoforge/build.gradle for the source-set wiring.
+ * neoforge/build.gradle.kts for the source-set wiring.
  */
 class NeroNotesCommonTest {
 
