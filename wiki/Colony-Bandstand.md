@@ -4,7 +4,7 @@ Since 0.10.0 NeroNotes ships a building for NeroColonies: the **Bandstand**, an 
 Nerans gather in the evening. A colony can build it in three levels, from a small stage on a lit plaza to a full
 bandstand under a glass canopy, with a Resonant Block of every voice family at the back of the stage.
 
-The Bandstand is **data only**. It adds no new block, item or recipe to NeroNotes, and NeroNotes does not depend on
+The Bandstand is **data only**. It adds no new block or item to NeroNotes, and NeroNotes does not depend on
 NeroColonies: without NeroColonies 1.0.0 or later the files are simply never read. Nothing in NeroNotes is locked
 behind it.
 
@@ -33,6 +33,9 @@ player can stand on, open or under the canopy, is lit by its lamps and glass.
 
 Blank Resonant Disks are crafted in survival (see [The Sequencer, Custom Disks and the Disk
 Press](Sequencer-and-Disk-Press.md)). The colony keeps them as the Bandstand's repertoire; they are not pressed.
+The seven Resonant Blocks are crafted in survival too, four at a time (see
+[Resonant Blocks and Resonators](Resonant-Blocks-and-Resonators.md#crafting)), so every level can be supplied
+without creative mode.
 
 ## What it does for the colony
 

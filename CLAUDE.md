@@ -290,7 +290,9 @@
   default state; their block entity holds a pitch only). Never a Resonator (its owner is set only by a placing
   player's `setPlacedBy`; a colony-built one would be ownerless and refuse everything), Harmonic Gate, Disk
   Exchanger or Soundforge block. Needs NeroColonies 1.0.0 or later; no new block or item, nothing stored, no Java or
-  manifest dependency on NeroColonies, and nothing gates NeroNotes content.
+  manifest dependency on NeroColonies, and nothing gates NeroNotes content. The same release adds survival recipes
+  for the seven Resonant Blocks (shared frame + one family ingredient, 4 each) and the Resonator
+  (`data/neronotes/recipe/`, unlocks from `tools/gen_recipe_unlocks.py`, checked by `block/SurvivalRecipesTest`).
 - Targets **MC 26.1.2, 26.2 AND 26.3** on **NeoForge, MinecraftForge/Forge, and Fabric** → the **"9 cells"**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 

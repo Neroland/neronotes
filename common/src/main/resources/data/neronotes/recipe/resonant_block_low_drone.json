@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "K": "minecraft:polished_blackstone",
+    "A": "minecraft:amethyst_shard",
+    "X": "minecraft:pumpkin",
+    "G": "#nerolandcore:materials/plasma_glass"
+  },
+  "pattern": [
+    "KAK",
+    "KXK",
+    "KGK"
+  ],
+  "result": {
+    "id": "neronotes:resonant_block_low_drone",
+    "count": 4
+  }
+}

@@ -8,8 +8,8 @@ to one voice family — and the **Resonator**, a disk player that performs a who
 > near-black base with a neon accent per voice family), not final art. All sounds are aliases of
 > vanilla sound events — no custom audio ships yet.
 
-In creative mode, every NeroNotes block and item lives in the dedicated **NeroNotes** creative
-tab.
+In survival, all eight are crafted (recipes below). In creative mode, every NeroNotes block and item lives
+in the dedicated **NeroNotes** creative tab.
 
 ## Resonant Blocks
 
@@ -24,6 +24,30 @@ One block per voice family, each with that family's neon accent:
 | Glassy Pluck Resonant Block | Glassy Pluck  |
 | Percussion Resonant Block   | Percussion    |
 | Synth Texture Resonant Block| Synth Texture |
+
+### Crafting
+
+Every Resonant Block shares one shaped frame, with one family ingredient in the middle. Each recipe makes **4**
+blocks:
+
+| Slot | Slot | Slot |
+| --- | --- | --- |
+| Polished Blackstone | Amethyst Shard | Polished Blackstone |
+| Polished Blackstone | *family ingredient* | Polished Blackstone |
+| Polished Blackstone | Plasma Glass | Polished Blackstone |
+
+| Block | Family ingredient |
+| --- | --- |
+| Deep Bass Resonant Block | any log |
+| Sub Pad Resonant Block | any wool |
+| Low Drone Resonant Block | Pumpkin |
+| High Lead Resonant Block | Glowstone Dust |
+| Glassy Pluck Resonant Block | Nether Quartz |
+| Percussion Resonant Block | Leather |
+| Synth Texture Resonant Block | Redstone Dust |
+
+Plasma Glass is matched by the tag `nerolandcore:materials/plasma_glass`, so any Plasma Glass variant from Neroland
+Core works. The recipes show in the recipe book once you first hold Plasma Glass.
 
 ### Using them
 
@@ -42,6 +66,16 @@ The flare is a blockstate (`lit`), so it also emits a little real light while it
 The Resonator is a disk player: a matte-black unit with a neon ring that stays lit while it is
 playing and pulses on each burst of notes.
 
+- **Crafting** — a shaped recipe that makes one Resonator. It shows in the recipe book once you first hold a
+  Blank Resonant Disk:
+
+  | Slot | Slot | Slot |
+  | --- | --- | --- |
+  | Nero Alloy Plate | Plasma Glass | Nero Alloy Plate |
+  | Amethyst Shard | Jukebox | Amethyst Shard |
+  | Nero Alloy Plate | Blank Resonant Disk | Nero Alloy Plate |
+
+  The plates and glass are matched by the tags `c:plates/nero_alloy` and `nerolandcore:materials/plasma_glass`.
 - **Placement** — whoever places a Resonator becomes its owner, recorded server-side. It binds to
   the owner's `base` resonance channel (created automatically if it does not exist yet).
 - **Use with a pressed disk in hand** — loads the disk's composition onto the Resonator. The disk

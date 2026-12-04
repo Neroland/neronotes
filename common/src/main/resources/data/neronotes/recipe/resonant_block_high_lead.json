@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "K": "minecraft:polished_blackstone",
+    "A": "minecraft:amethyst_shard",
+    "X": "minecraft:glowstone_dust",
+    "G": "#nerolandcore:materials/plasma_glass"
+  },
+  "pattern": [
+    "KAK",
+    "KXK",
+    "KGK"
+  ],
+  "result": {
+    "id": "neronotes:resonant_block_high_lead",
+    "count": 4
+  }
+}

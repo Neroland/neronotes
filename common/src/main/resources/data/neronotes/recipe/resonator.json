@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "A": "minecraft:amethyst_shard",
+    "J": "minecraft:jukebox",
+    "D": "neronotes:blank_disk"
+  },
+  "pattern": [
+    "PGP",
+    "AJA",
+    "PDP"
+  ],
+  "result": {
+    "id": "neronotes:resonator"
+  }
+}
