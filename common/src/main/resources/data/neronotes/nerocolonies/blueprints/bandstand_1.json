@@ -1,0 +1,62 @@
+{
+  "name": "blueprint.neronotes.bandstand_1",
+  "category": "civic",
+  "stage": "settled",
+  "priority": 56,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "neronotes:bandstand_2",
+  "roles": ["social"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:starsteel_block",
+    "B": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "#########",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "####B####"
+    ],
+    [
+      "_AAAAAAA_",
+      "_AAAAAAA_",
+      "__BAAAB__",
+      "_________",
+      "_________",
+      "_________",
+      "#_______#"
+    ],
+    [
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "#_______#"
+    ],
+    [
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 24},
+    {"item": "nerolandcore:nero_alloy_block", "count": 14},
+    {"item": "nerolandcore:void_crystal_block", "count": 5},
+    {"item": "neronotes:blank_disk", "count": 2}
+  ],
+  "rotate": true
+}

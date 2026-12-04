@@ -1,0 +1,7 @@
+{
+  "buildings": [
+    {"building": "neronotes:bandstand_1", "bonus": 2},
+    {"building": "neronotes:bandstand_2", "bonus": 3},
+    {"building": "neronotes:bandstand_3", "bonus": 4}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "blueprint.neronotes.bandstand_2",
+  "category": "civic",
+  "stage": "growing",
+  "priority": 57,
+  "max": 1,
+  "level": 2,
+  "upgrade_to": "neronotes:bandstand_3",
+  "roles": ["social"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:plasma_glass_block",
+    "B": "nerolandcore:starsteel_block",
+    "C": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "C###########C",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBBBBBBBB#",
+      "#BBBBCBCBBBB#",
+      "#############"
+    ],
+    [
+      "__BBBBBBBBB__",
+      "__BBBBBBBBB__",
+      "__BBBBBBBBB__",
+      "___CBBCBBC___",
+      "#___________#",
+      "_____________",
+      "__###___###__",
+      "_____________",
+      "__###___###__",
+      "#___________#"
+    ],
+    [
+      "__#_______#__",
+      "_____________",
+      "__#_______#__",
+      "_____________",
+      "#___________#",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "#___________#"
+    ],
+    [
+      "__#_______#__",
+      "_____________",
+      "__#_______#__",
+      "_____________",
+      "C___________C",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "C___________C"
+    ],
+    [
+      "__#_______#__",
+      "_____________",
+      "__#_______#__",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________"
+    ],
+    [
+      "__BBBBBBBBB__",
+      "__BAAAAAAAB__",
+      "__BBBBBBBBB__",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________",
+      "_____________"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 62},
+    {"item": "nerolandcore:nero_alloy_block", "count": 33},
+    {"item": "nerolandcore:void_crystal_block", "count": 11},
+    {"item": "nerolandcore:plasma_glass_block", "count": 7},
+    {"item": "neronotes:blank_disk", "count": 4}
+  ],
+  "rotate": true
+}
