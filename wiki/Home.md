@@ -50,6 +50,9 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 - [Companion link module (NeroLink)](Companion-Link-Module.md) — what a paired companion app can
   see (the library, your own disks and channels, what is playing) and do (play/stop on your own
   channels only), the anonymity guarantees, and the `link.module_enabled` switch.
+- [Colony Bandstand](Colony-Bandstand.md) — the open-air stage NeroNotes adds to NeroColonies (1.0.0 or
+  later): its three levels, what each costs, the morale it gives a colony, and why it holds Resonant Blocks but
+  no Resonator.
 - [Commands](Commands.md) — every `/neronotes` command: the Soundforge exit hatch, the library
   commands, and the data access/erasure commands, with who may run each.
 - [Configuration](Configuration.md) — every key in `config/neronotes.properties` with its

@@ -22,6 +22,10 @@
   "item.neronotes.blank_disk": "Blank Resonant Disk",
   "item.neronotes.custom_disk": "Resonant Disk",
 
+  "blueprint.neronotes.bandstand_1": "Bandstand I",
+  "blueprint.neronotes.bandstand_2": "Bandstand II",
+  "blueprint.neronotes.bandstand_3": "Bandstand III",
+
   "neronotes.tooltip.resonant_block.tap": "Tap to sound its note; sneak-tap to tune it a step higher.",
   "neronotes.tooltip.resonant_block.resonance": "Flares and retunes when nearby resonance of its family plays.",
   "neronotes.tooltip.resonator.disk": "Plays a composition to its resonance channel, in sync for every listener.",
