@@ -29,6 +29,7 @@ import za.co.neroland.neronotes.link.NotesLinkEvents;
 import za.co.neroland.neronotes.soundforge.SoundforgeTravel;
 import za.co.neroland.neronotes.soundforge.SoundforgeTravel.TravelResult;
 import za.co.neroland.neronotes.telemetry.NeroNotesTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * NeroNotes server commands, all under the {@code /neronotes} root.
@@ -95,23 +96,23 @@ public final class NeroNotesCommands {
                         .then(Commands.literal("library")
                                 .then(Commands.literal("browse")
                                         .executes(ctx -> browse(ctx.getSource(), 1))
-                                        .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("page", CommandArguments.integer(1))
                                                 .executes(ctx -> browse(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "page")))))
                                 .then(Commands.literal("publish")
                                         .executes(ctx -> publish(ctx.getSource())))
                                 .then(Commands.literal("unpublish")
-                                        .then(Commands.argument("id", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("id", CommandArguments.integer(1))
                                                 .executes(ctx -> unpublish(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "id")))))
                                 .then(Commands.literal("remove")
                                         .requires(gamemasters())
-                                        .then(Commands.argument("id", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("id", CommandArguments.integer(1))
                                                 .executes(ctx -> remove(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "id")))))
                                 .then(Commands.literal("approve")
                                         .requires(gamemasters())
-                                        .then(Commands.argument("id", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("id", CommandArguments.integer(1))
                                                 .executes(ctx -> approve(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "id"))))))
                         .then(Commands.literal("gallery")
@@ -122,7 +123,7 @@ public final class NeroNotesCommands {
                         .then(Commands.literal("data")
                                 .then(Commands.literal("export")
                                         .executes(ctx -> exportSelf(ctx.getSource()))
-                                        .then(Commands.argument("uuid", StringArgumentType.string())
+                                        .then(Commands.argument("uuid", CommandArguments.string())
                                                 .requires(gamemasters())
                                                 .executes(ctx -> exportOther(ctx.getSource(),
                                                         StringArgumentType.getString(ctx, "uuid")))))

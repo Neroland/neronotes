@@ -272,7 +272,7 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.11.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.11.0 adds
+- Version: **0.11.1** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.11.0 adds
   Minecraft 26.4 (NeoForge, Fabric and Forge). 0.5.0 ships the NeroQuests quest pack
   (`data/neronotes/neroquests/`, chapter `resonance`, 11 quests, inert data — NO dependency on
   NeroQuests in any form) and two player-scope **record** gates in `data/neronotes/neroland_gates/`
