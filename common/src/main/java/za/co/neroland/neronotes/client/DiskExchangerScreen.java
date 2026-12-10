@@ -214,9 +214,20 @@ public class DiskExchangerScreen extends AbstractContainerScreen<DiskExchangerMe
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+    *///?} else {
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //?}
         drawPanel(g);
+        //? if >=26.4 {
+        /*super.extractContents(g);
+        *///?} else {
         super.extractContents(g, mouseX, mouseY, partialTick);
+        //?}
     //?} else {
     /*@Override
     protected void renderBg(GuiGraphicsExtractor g, float partialTick, int mouseX, int mouseY) {
@@ -322,7 +333,13 @@ public class DiskExchangerScreen extends AbstractContainerScreen<DiskExchangerMe
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+    *///?} else {
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
     //?} else {
     /*@Override
     protected void renderLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
