@@ -11,6 +11,10 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if >=26.4 {
+/*import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -72,7 +76,11 @@ public final class NeroNotesCommands {
     /** Gamemaster-level (op 2) requirement; 1.21.6+ expresses it as a permission check object. */
     private static Predicate<CommandSourceStack> gamemasters() {
         //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
+        *///?} else {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        //?}
         //?} else {
         /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}

@@ -34,9 +34,15 @@ public final class NeroNotesFabricClient implements ClientModInitializer {
         ClientSequencerState.install();
         // Stage 6: the Exchanger's library-page sink + screen.
         ClientExchangerState.install();
+        //? if >=26.4 {
+        /*menuScreen(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
+        menuScreen(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
+        menuScreen(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
+        *///?} else {
         MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
         MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
         MenuScreens.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
+        //?}
         // Leaving a world: drop every client-side cache (playheads, sequencer
         // session, exchanger page) so nothing from one world leaks into the next.
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -58,4 +64,18 @@ public final class NeroNotesFabricClient implements ClientModInitializer {
         });
         *///?}
     }
+    //? if >=26.4 {
+
+    /*// 26.4 keeps menu screens in a client registry; Fabric leaves it open until mod initialisation ends.
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.minecraft.world.inventory.MenuType<M> type, MenuScreens.ScreenConstructor<M,
+                    U> constructor) {
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                        net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                constructor);
+    }
+    *///?}
 }

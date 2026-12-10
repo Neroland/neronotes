@@ -118,9 +118,20 @@ public class DiskPressScreen extends AbstractContainerScreen<DiskPressMenu> {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+    *///?} else {
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //?}
         drawPanel(g);
+        //? if >=26.4 {
+        /*super.extractContents(g);
+        *///?} else {
         super.extractContents(g, mouseX, mouseY, partialTick);
+        //?}
     //?} else {
     /*@Override
     protected void renderBg(GuiGraphicsExtractor g, float partialTick, int mouseX, int mouseY) {
@@ -192,7 +203,11 @@ public class DiskPressScreen extends AbstractContainerScreen<DiskPressMenu> {
         int y = topPos + GAUGE_Y;
         int w = W - 16;
         if (mouseX < x - 1 || mouseX > x + w || mouseY < y - 1 || mouseY > y + 6
+                //? if >=26.4 {
+                /*|| (getHoveredSlot() != null && getHoveredSlot().slot().hasItem())) {
+                *///?} else {
                 || (hoveredSlot != null && hoveredSlot.hasItem())) {
+                //?}
             return;
         }
         List<Component> lines = new ArrayList<>();
@@ -204,7 +219,13 @@ public class DiskPressScreen extends AbstractContainerScreen<DiskPressMenu> {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+    *///?} else {
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
     //?} else {
     /*@Override
     protected void renderLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {

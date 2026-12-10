@@ -272,7 +272,8 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.10.0** (`mod_version` in `gradle.properties` is the source of truth). 0.5.0 ships the NeroQuests quest pack
+- Version: **0.11.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.11.0 adds
+  Minecraft 26.4 (NeoForge, Fabric and Forge). 0.5.0 ships the NeroQuests quest pack
   (`data/neronotes/neroquests/`, chapter `resonance`, 11 quests, inert data — NO dependency on
   NeroQuests in any form) and two player-scope **record** gates in `data/neronotes/neroland_gates/`
   (`first_publish`, `first_broadcast`), opened via `integration/NotesMilestones` →
@@ -293,7 +294,8 @@
   manifest dependency on NeroColonies, and nothing gates NeroNotes content. The same release adds survival recipes
   for the seven Resonant Blocks (shared frame + one family ingredient, 4 each) and the Resonator
   (`data/neronotes/recipe/`, unlocks from `tools/gen_recipe_unlocks.py`, checked by `block/SurvivalRecipesTest`).
-- Targets **MC 26.1.2, 26.2 AND 26.3** on **NeoForge, MinecraftForge/Forge, and Fabric** → the **"9 cells"**.
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
+  and Fabric** → **57 cells**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
@@ -318,7 +320,7 @@
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
-  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=26.1.2,26.2,26.3`.
+  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,…,26.4`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
   [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,

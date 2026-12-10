@@ -70,13 +70,21 @@ public class DiskPressMenu extends AbstractContainerMenu {
         this.serverPlayer = player;
         this.pressPos = pressPos;
 
+        //? if >=26.4 {
+        /*addSlot(new Slot(container, SLOT_INPUT, 49, 61, Slot.Section.INPUT) {
+        *///?} else {
         addSlot(new Slot(container, SLOT_INPUT, 49, 61) {
+        //?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(NeroNotesItems.BLANK_DISK.get());
             }
         });
+        //? if >=26.4 {
+        /*addSlot(new Slot(container, SLOT_OUTPUT, 107, 61, Slot.Section.RESULT) {
+        *///?} else {
         addSlot(new Slot(container, SLOT_OUTPUT, 107, 61) {
+        //?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false; // pressed disks are taken, never inserted
@@ -84,11 +92,20 @@ public class DiskPressMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 98 + row * 18,
+                        Slot.Section.INVENTORY));
+                *///?} else {
                 addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 98 + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*addSlot(new Slot(playerInventory, col, 8 + col * 18, 156, Slot.Section.HOTBAR));
+            *///?} else {
             addSlot(new Slot(playerInventory, col, 8 + col * 18, 156));
+            //?}
         }
         addDataSlots(data); // convention 10 — the gauge is data-slot backed
 

@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroNotes**, part of the
 Neroland ecosystem. Built on **Neroland Core**.
 
-NeroNotes requires **Neroland Core 1.24.0 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar.
+NeroNotes requires **Neroland Core 1.30.0 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar. The 1.21 series and 26.1 through 26.4 are supported on all three loaders.
 
 > **Status:** version `0.1.0-beta.1` — the full loop **compose → press → sync → play → publish →
 > download** ships: Resonant Blocks and Resonators with synchronised channel playback (load a

@@ -92,19 +92,31 @@ public class DiskExchangerMenu extends AbstractContainerMenu {
         this.serverPlayer = player;
         this.exchangerPos = exchangerPos;
 
+        //? if >=26.4 {
+        /*addSlot(new Slot(container, SLOT_SOURCE, 8, 105, Slot.Section.INPUT) {
+        *///?} else {
         addSlot(new Slot(container, SLOT_SOURCE, 8, 105) {
+        //?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(NeroNotesItems.CUSTOM_DISK.get());
             }
         });
+        //? if >=26.4 {
+        /*addSlot(new Slot(container, SLOT_BLANK, 44, 105, Slot.Section.SECOND_INPUT) {
+        *///?} else {
         addSlot(new Slot(container, SLOT_BLANK, 44, 105) {
+        //?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(NeroNotesItems.BLANK_DISK.get());
             }
         });
+        //? if >=26.4 {
+        /*addSlot(new Slot(container, SLOT_OUTPUT, 152, 105, Slot.Section.RESULT) {
+        *///?} else {
         addSlot(new Slot(container, SLOT_OUTPUT, 152, 105) {
+        //?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false; // copies are taken, never inserted
@@ -112,11 +124,20 @@ public class DiskExchangerMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18,
+                        Slot.Section.INVENTORY));
+                *///?} else {
                 addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*addSlot(new Slot(playerInventory, col, 8 + col * 18, 198, Slot.Section.HOTBAR));
+            *///?} else {
             addSlot(new Slot(playerInventory, col, 8 + col * 18, 198));
+            //?}
         }
         addDataSlots(data); // convention 10 — the page gauges are data-slot backed
 

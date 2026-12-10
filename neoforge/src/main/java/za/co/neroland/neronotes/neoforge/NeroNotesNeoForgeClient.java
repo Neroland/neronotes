@@ -4,7 +4,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-//? if >=1.20.5 {
+//? if >=26.4 {
+//?} else if >=1.20.5 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 //?} else {
 /*import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -49,7 +50,25 @@ public final class NeroNotesNeoForgeClient {
         });
     }
 
-    //? if >=1.20.5 {
+    //? if >=26.4 {
+    /*// 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
+    private static void onRegisterScreens(net.neoforged.neoforge.registries.RegisterEvent event) {
+        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
+            screen(helper, NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
+            screen(helper, NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
+            screen(helper, NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
+        });
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>> helper,
+                    net.minecraft.world.inventory.MenuType<M> type,
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+        helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+    *///?} else if >=1.20.5 {
     private static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
         event.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);

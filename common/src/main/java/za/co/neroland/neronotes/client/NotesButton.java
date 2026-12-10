@@ -27,7 +27,14 @@ public class NotesButton extends Button {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*protected void extractContents(GuiGraphicsExtractor extractor) {
+        int mouseX = extractor.mouseX();
+        int mouseY = extractor.mouseY();
+        float partialTick = extractor.partialTicks();
+    *///?} else {
     protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+    //?}
     //?} else if >=1.21.11 {
     /*@Override
     protected void renderContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -39,7 +46,11 @@ public class NotesButton extends Button {
         int y = getY();
         int w = getWidth();
         int h = getHeight();
+        //? if >=26.4 {
+        /*boolean hovered = (isHovered() || isFocused()) && this.active;
+        *///?} else {
         boolean hovered = isHoveredOrFocused() && this.active;
+        //?}
 
         int border = !this.active ? 0xFF23262E : (this.selected || hovered ? this.accent : 0xFF2B3542);
         int body = !this.active ? 0xFF101318 : (this.selected ? 0xFF1A2430 : (hovered ? 0xFF182230 : 0xFF0C1016));
