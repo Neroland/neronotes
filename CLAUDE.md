@@ -273,7 +273,7 @@
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
 - Version: **0.11.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.11.0 adds
-  Minecraft 26.4 (NeoForge and Fabric). 0.5.0 ships the NeroQuests quest pack
+  Minecraft 26.4 (NeoForge, Fabric and Forge). 0.5.0 ships the NeroQuests quest pack
   (`data/neronotes/neroquests/`, chapter `resonance`, 11 quests, inert data — NO dependency on
   NeroQuests in any form) and two player-scope **record** gates in `data/neronotes/neroland_gates/`
   (`first_publish`, `first_broadcast`), opened via `integration/NotesMilestones` →
@@ -294,8 +294,8 @@
   manifest dependency on NeroColonies, and nothing gates NeroNotes content. The same release adds survival recipes
   for the seven Resonant Blocks (shared frame + one family ingredient, 4 each) and the Resonator
   (`data/neronotes/recipe/`, unlocks from `tools/gen_recipe_unlocks.py`, checked by `block/SurvivalRecipesTest`).
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5
-  and 26.4), and Fabric** → **56 cells**. Forge has no 26.4 release yet, so 26.4 is NeoForge and Fabric only.
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
+  and Fabric** → **57 cells**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
