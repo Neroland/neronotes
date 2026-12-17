@@ -1,0 +1,179 @@
+{
+  "prefix": "neronotes",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": -90.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "fill -3 199 -13 29 199 13 minecraft:polished_deepslate",
+    "wait 10",
+    "/neronotes gallery",
+    "wait 20",
+    "execute as @e[type=minecraft:armor_stand] run data merge entity @s {CustomNameVisible:0b}",
+    "kill @e[type=minecraft:armor_stand]",
+    "data merge block 4 201 0 {Energy:16000}",
+    "execute in neronotes:soundforge run forceload add -16 -16 15 15",
+    "wait 60",
+    "execute in neronotes:soundforge run fill -7 99 -7 7 99 7 minecraft:polished_blackstone_bricks",
+    "execute in neronotes:soundforge run fill -6 99 -6 6 99 6 minecraft:polished_blackstone",
+    "execute in neronotes:soundforge run setblock -4 99 -4 minecraft:sea_lantern",
+    "execute in neronotes:soundforge run setblock -4 99 4 minecraft:sea_lantern",
+    "execute in neronotes:soundforge run setblock 4 99 -4 minecraft:sea_lantern",
+    "execute in neronotes:soundforge run setblock 4 99 4 minecraft:sea_lantern",
+    "execute in neronotes:soundforge run setblock 0 100 0 neronotes:harmonic_gate",
+    "execute in neronotes:soundforge run setblock 3 100 0 neronotes:transport_lectern",
+    "execute in neronotes:soundforge run setblock -3 100 0 neronotes:disk_press",
+    "execute in neronotes:soundforge run setblock -3 100 3 neronotes:publish_lectern",
+    "execute in neronotes:soundforge run setblock -2 100 -6 neronotes:pattern_wall[layer=0]",
+    "execute in neronotes:soundforge run setblock -1 100 -6 neronotes:pattern_wall[layer=1]",
+    "execute in neronotes:soundforge run setblock 0 100 -6 neronotes:pattern_wall[layer=2]",
+    "execute in neronotes:soundforge run setblock 1 100 -6 neronotes:pattern_wall[layer=3]",
+    "execute in neronotes:soundforge run setblock -3 100 6 neronotes:voice_pedestal[family=0]",
+    "execute in neronotes:soundforge run setblock -2 100 6 neronotes:voice_pedestal[family=1]",
+    "execute in neronotes:soundforge run setblock -1 100 6 neronotes:voice_pedestal[family=2]",
+    "execute in neronotes:soundforge run setblock 0 100 6 neronotes:voice_pedestal[family=3]",
+    "execute in neronotes:soundforge run setblock 1 100 6 neronotes:voice_pedestal[family=4]",
+    "execute in neronotes:soundforge run setblock 2 100 6 neronotes:voice_pedestal[family=5]",
+    "execute in neronotes:soundforge run setblock 3 100 6 neronotes:voice_pedestal[family=6]",
+    "item replace entity @s inventory.4 with neronotes:blank_disk 16",
+    "effect give @s minecraft:night_vision infinite 0 true",
+    "wait 20"
+  ],
+  "shots": [
+    {
+      "slug": "plaza_overview",
+      "commands": [
+        "time set midnight",
+        "setblock 4 201 -6 neronotes:resonant_block_deep_bass[lit=true]",
+        "setblock 7 201 -6 neronotes:resonant_block_sub_pad[lit=true]",
+        "setblock 10 201 -6 neronotes:resonant_block_low_drone[lit=true]",
+        "setblock 13 201 -6 neronotes:resonant_block_high_lead[lit=true]",
+        "setblock 16 201 -6 neronotes:resonant_block_glassy_pluck[lit=true]",
+        "setblock 19 201 -6 neronotes:resonant_block_percussion[lit=true]",
+        "setblock 22 201 -6 neronotes:resonant_block_synth_texture[lit=true]"
+      ],
+      "camera": [
+        4.5,
+        205.0,
+        8.5
+      ],
+      "yaw": -135.0,
+      "pitch": 24.0,
+      "settleTicks": 40
+    },
+    {
+      "slug": "resonator_neon_rings",
+      "commands": [],
+      "camera": [
+        15.5,
+        201.0,
+        0.5
+      ],
+      "yaw": 146.0,
+      "pitch": 14.0
+    },
+    {
+      "slug": "resonant_blocks",
+      "commands": [
+        "time set noon"
+      ],
+      "camera": [
+        13.5,
+        202.0,
+        -13.5
+      ],
+      "yaw": 0.0,
+      "pitch": 12.0
+    },
+    {
+      "slug": "gate_and_stations",
+      "commands": [],
+      "camera": [
+        10.5,
+        203.0,
+        6.0
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0
+    },
+    {
+      "slug": "pattern_walls_and_pedestals",
+      "commands": [],
+      "camera": [
+        1.5,
+        202.5,
+        9.5
+      ],
+      "yaw": -111.0,
+      "pitch": 12.0
+    },
+    {
+      "slug": "disk_exchanger_screen",
+      "commands": [],
+      "camera": [
+        16.5,
+        201.0,
+        2.5
+      ],
+      "yaw": 180.0,
+      "pitch": 29.0,
+      "open": [
+        16,
+        201,
+        0
+      ]
+    },
+    {
+      "slug": "soundforge_platform",
+      "commands": [
+        "execute in neronotes:soundforge run tp @s 0.5 200 0.5",
+        "wait 60"
+      ],
+      "camera": [
+        6.0,
+        103.0,
+        7.0
+      ],
+      "yaw": 139.0,
+      "pitch": 23.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "sequencer_screen",
+      "commands": [],
+      "camera": [
+        3.5,
+        100.0,
+        2.5
+      ],
+      "yaw": 180.0,
+      "pitch": 29.0,
+      "open": [
+        3,
+        100,
+        0
+      ]
+    },
+    {
+      "slug": "disk_press_screen",
+      "commands": [],
+      "camera": [
+        -2.5,
+        100.0,
+        2.5
+      ],
+      "yaw": 180.0,
+      "pitch": 29.0,
+      "open": [
+        -3,
+        100,
+        0
+      ]
+    }
+  ]
+}
