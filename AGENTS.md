@@ -294,8 +294,8 @@
   manifest dependency on NeroColonies, and nothing gates NeroNotes content. The same release adds survival recipes
   for the seven Resonant Blocks (shared frame + one family ingredient, 4 each) and the Resonator
   (`data/neronotes/recipe/`, unlocks from `tools/gen_recipe_unlocks.py`, checked by `block/SurvivalRecipesTest`).
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
-  and Fabric** → **57 cells**.
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
+  and Fabric** → **60 cells**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
