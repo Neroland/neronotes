@@ -55,20 +55,20 @@ public final class NeroNotesForgeClient {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         //? if >=26.4 {
-        /*event.enqueueWork(() -> {
+        event.enqueueWork(() -> {
             screen(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
             screen(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
             screen(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
         });
-        *///?} else {
-        MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
+        //?} else {
+        /*MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
         MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
         MenuScreens.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        //?}
+        *///?}
     }
 
     //? if >=26.4 {
-    /*private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
             U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
             void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
         registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
@@ -90,7 +90,7 @@ public final class NeroNotesForgeClient {
             }
         }
     }
-    *///?}
+    //?}
 
     // Leaving a world: drop every client-side cache (playheads, sequencer
     // session, exchanger page) so nothing from one world leaks into the next.
