@@ -17,8 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Requires Neroland Core 1.37.2.
+- Requires Neroland Core 1.37.3.
+- Builds against NeroEconomy 0.14.1.
+- Updated the Neroland build plugins to 0.6.1.
 - Updated NeoForge, Forge and Fabric API to their latest builds.
+- Rewritten store page description: shorter, current, with a first-hour guide.
 
 ### Fixed
 

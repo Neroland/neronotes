@@ -272,7 +272,7 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.2). 0.13.0 adds
+- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.3). 0.13.0 adds
   `demo/NeroNotesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; music in `demo/DemoScores`,
   tested). Its Resonator's channel belongs to a made-up id and its library rows have no author; keep the Resonator at
   least 16 blocks from every neighbouring plot. Check it with `:fabric:26.4.1:captureDemo`. 0.11.0 adds
