@@ -7,10 +7,10 @@ import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -47,10 +47,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(1.2f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             // The neon edge-light flare (client glow intensity applies to the
                             // particle burst; the block light itself is server-authoritative).
                             .lightLevel(state -> state.getValue(ResonantBlock.LIT) ? 7 : 0))));
@@ -66,10 +66,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(1.8f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> state.getValue(ResonatorBlock.PLAYING) ? 9 : 2)));
 
     /**
@@ -85,10 +85,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(3.0f, 1200.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> state.getValue(HarmonicGateBlock.CHARGED) ? 11 : 3)));
 
     /**
@@ -103,10 +103,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(2.0f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> 5)));
 
     /** A pattern wall (Stage 5) — in-world layer display/selection. */
@@ -117,10 +117,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(1.5f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> state.getValue(PatternWallBlock.LIT) ? 9 : 3)));
 
     /** A voice pedestal (Stage 5) — in-world voice selection per family. */
@@ -131,10 +131,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(1.5f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> 4)));
 
     /**
@@ -148,10 +148,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(2.5f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> 5)));
 
     /**
@@ -167,10 +167,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(2.0f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> 5)));
 
     /**
@@ -185,10 +185,10 @@ public final class NeroNotesBlocks {
                             .mapColor(MapColor.COLOR_BLACK)
                             .strength(2.5f, 6.0f)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.NETHERITE_BLOCK)
-                            *///?} else {
-                            .sound(SoundType.NETHERITE_BLOCK)
-                            //?}
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
                             .lightLevel(state -> 5)));
 
     private NeroNotesBlocks() {

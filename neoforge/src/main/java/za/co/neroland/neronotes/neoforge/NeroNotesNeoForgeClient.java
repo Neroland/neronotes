@@ -6,8 +6,8 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 //? if >=26.4 {
 //?} else if >=1.20.5 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?} else {
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?} else {
 /*import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 *///?}
 import net.neoforged.neoforge.common.NeoForge;
@@ -51,7 +51,7 @@ public final class NeroNotesNeoForgeClient {
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
+    // 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
     private static void onRegisterScreens(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
             screen(helper, NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
@@ -68,13 +68,13 @@ public final class NeroNotesNeoForgeClient {
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?} else if >=1.20.5 {
-    private static void onRegisterScreens(RegisterMenuScreensEvent event) {
+    //?} else if >=1.20.5 {
+    /*private static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
         event.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
         event.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
     }
-    //?} else {
+    *///?} else {
     /*private static void onRegisterScreens() {
         net.minecraft.client.gui.screens.MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);

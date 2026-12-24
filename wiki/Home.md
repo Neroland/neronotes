@@ -3,9 +3,9 @@
 Player- and contributor-facing documentation for **NeroNotes**, part of the
 Neroland ecosystem. Built on **Neroland Core**.
 
-NeroNotes requires **Neroland Core 1.30.0 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar. The 1.21 series and 26.1 through 26.4 are supported on all three loaders.
+NeroNotes requires **Neroland Core 1.37.3 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar. The 1.21 series and 26.1 through 26.4.1 are supported on all three loaders.
 
-> **Status:** version `0.1.0-beta.1` — the full loop **compose → press → sync → play → publish →
+> **Status:** version `0.13.0`. The full loop **compose → press → sync → play → publish →
 > download** ships: Resonant Blocks and Resonators with synchronised channel playback (load a
 > pressed disk onto a Resonator by right-clicking with it — the disk is read, not consumed), the
 > Harmonic Gate and Soundforge composing dimension, the sequencer at the transport lectern with
@@ -28,6 +28,8 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 
 ## Contents
 
+- [Demo World](Demo-World.md) — the ready-built NeroNotes exhibit in the Nero Mods Demo world: the quickest way to
+  hear and try the mod.
 - [Resonance channels](Resonance-Channels.md) — channel ownership, trust lists, the emit range and
   the audio-spam cap (the server-side foundation everything plays through).
 - [Resonant Blocks and Resonators](Resonant-Blocks-and-Resonators.md) — the seven family-tuned

@@ -198,5 +198,19 @@
   "quest.neronotes.resonance.published.title": "Published",
   "quest.neronotes.resonance.published.desc": "Publish one of your own compositions to the server library, under your name or none at all. Either way, it is out there now.",
   "quest.neronotes.resonance.on_the_air.title": "On the Air",
-  "quest.neronotes.resonance.on_the_air.desc": "Have someone else tune in to one of your resonance channels. A song with no listener is just practice."
+  "quest.neronotes.resonance.on_the_air.desc": "Have someone else tune in to one of your resonance channels. A song with no listener is just practice.",
+  "demo.neronotes.name": "NeroNotes: The Soundstage",
+  "demo.neronotes.guide.1": "Music you build, tune and share",
+  "demo.neronotes.guide.2": "The stage plays on its own: walk up and listen",
+  "demo.neronotes.guide.3": "Everything else is yours to try",
+  "demo.neronotes.stage.title": "Resonator",
+  "demo.neronotes.stage.try": "Right-click it to stop or start the music",
+  "demo.neronotes.library.title": "Disk Exchanger",
+  "demo.neronotes.library.try": "Copy a song to a blank disk from the chest",
+  "demo.neronotes.gate.title": "Harmonic Gate",
+  "demo.neronotes.gate.try": "Right-click it to visit the Soundforge",
+  "demo.neronotes.chimes.title": "Resonant Blocks",
+  "demo.neronotes.chimes.try": "Right-click to play, sneak-click to tune",
+  "demo.neronotes.desk.title": "Composer's Desk",
+  "demo.neronotes.desk.try": "Step through the gate to compose with these"
 }
