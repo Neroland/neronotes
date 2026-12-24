@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
+### Added
+
+- NeroNotes has an exhibit in Neroland Core's Nero Mods Demo world (Minecraft 26.3 and newer): a stage with a playing
+  Resonator, a Disk Exchanger with three pieces in the library, a charged Harmonic Gate, tuned chimes and the
+  Soundforge's composing blocks.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroNotes.
+
 ## [0.12.0] - 2026-12-20
 
 ### Added

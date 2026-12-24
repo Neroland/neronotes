@@ -104,6 +104,9 @@ public final class NeroNotesCommon {
         //     free), the documented NeroEvents ChannelTakeover stub and the NeroQuests
         //     QuestContent contract all live in integration/.
         NeroNotesIntegrations.init();
+        // Nero Mods Demo: NeroNotes' exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.neronotes.demo.NeroNotesDemoModule.register();
 
         // 11. Link module — LAST. NotesLinkModule.init() wraps its whole body in
         //     try/catch (RuntimeException | LinkageError), swallowed with a warning:

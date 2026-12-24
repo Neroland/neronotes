@@ -1,0 +1,129 @@
+{
+  "modId": "neronotes",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        17
+      ],
+      "target": [
+        13,
+        0,
+        9
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        10.5
+      ],
+      "target": [
+        13,
+        3,
+        10.5
+      ]
+    },
+    {
+      "slug": "stage",
+      "camera": [
+        13.5,
+        4,
+        13
+      ],
+      "target": [
+        13.5,
+        3.2,
+        4
+      ]
+    },
+    {
+      "slug": "stage_close",
+      "camera": [
+        13.5,
+        3.4,
+        10.5
+      ],
+      "target": [
+        13.5,
+        2.9,
+        4
+      ],
+      "settleTicks": 45
+    },
+    {
+      "slug": "library",
+      "camera": [
+        3.5,
+        3,
+        11
+      ],
+      "target": [
+        3.5,
+        2.4,
+        4
+      ]
+    },
+    {
+      "slug": "gate",
+      "camera": [
+        23.5,
+        3.2,
+        12
+      ],
+      "target": [
+        23.5,
+        3,
+        4.5
+      ]
+    },
+    {
+      "slug": "chimes",
+      "camera": [
+        7.5,
+        3.8,
+        7.5
+      ],
+      "target": [
+        7.5,
+        2.6,
+        14.5
+      ]
+    },
+    {
+      "slug": "desk",
+      "camera": [
+        19.5,
+        4.4,
+        8
+      ],
+      "target": [
+        19.5,
+        2.4,
+        16
+      ]
+    },
+    {
+      "slug": "exchanger_screen",
+      "camera": [
+        2.5,
+        2.5,
+        8
+      ],
+      "target": [
+        2.5,
+        1.5,
+        5.5
+      ],
+      "open": [
+        2,
+        1,
+        5
+      ]
+    }
+  ]
+}
