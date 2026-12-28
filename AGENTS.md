@@ -272,7 +272,8 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.3). 0.13.0 adds
+- Version: **0.14.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.2). 0.14.0 finishes the
+  block textures in the Neroland block style. 0.13.0 adds
   `demo/NeroNotesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; music in `demo/DemoScores`,
   tested). Its Resonator's channel belongs to a made-up id and its library rows have no author; keep the Resonator at
   least 16 blocks from every neighbouring plot. Check it with `:fabric:26.4.1:captureDemo`. 0.11.0 adds
@@ -349,6 +350,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block` in a generator; `--check` fails on an
+  unfinished one). It keeps every pixel's colour and only changes shading; natural blocks are skipped by name.
+  Never run a hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** `platform/Services.init()` resolves EVERY
   service eagerly at init step 0 — never lazily mid-tick. One impl per loader (same package) plus a
   `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` / `net.fabricmc.*` /

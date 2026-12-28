@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-28
+
 ### Changed
 
+- Block textures have new, slightly brighter shading. Every block keeps its own colours. Unlit
+  Resonant Blocks, an idle Resonator and an uncharged Harmonic Gate stay clearly darker than when they are lit. The disk
+  item textures are unchanged.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check` finds one that is not).
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.

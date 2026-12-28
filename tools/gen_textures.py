@@ -7,6 +7,8 @@ the art is described (changelog, wiki) until real textures replace them.
 
 ADDITIVE by design: any texture that already exists on disk is skipped, so
 reruns only fill gaps and never overwrite committed or hand-edited art.
+Block textures are written through tools/neroland_style.py, which finishes
+their shading and marks the file; item textures are saved as drawn.
 Needs Pillow; without it the script prints a notice and exits 0 (the
 `genAssets` Gradle task stays green on machines without Pillow).
 
@@ -32,6 +34,18 @@ FAMILY_ACCENTS = {
     "glassy_pluck": (0, 229, 255),
     "percussion": (255, 41, 117),
     "synth_texture": (255, 140, 0),
+}
+
+# Noise seed per voice family: the seeds the shipped textures were drawn with.
+# Fixed numbers, because Python's hash() of a string differs on every run.
+FAMILY_SEEDS = {
+    "deep_bass": 3984,
+    "sub_pad": 58951,
+    "low_drone": 2275,
+    "high_lead": 15526,
+    "glassy_pluck": 62106,
+    "percussion": 1809,
+    "synth_texture": 3104,
 }
 
 RESONATOR_ACCENT = (0, 229, 255)
@@ -71,7 +85,7 @@ def center_dot(img, accent, factor):
 
 
 def resonant_block(image_module, family, accent, lit):
-    rng = random.Random(hash(family) & 0xFFFF)
+    rng = random.Random(FAMILY_SEEDS[family])
     img = image_module.new("RGB", (SIZE, SIZE))
     matte_base(img, rng)
     if lit:
@@ -344,6 +358,7 @@ def main():
     except ImportError:
         print("gen_textures: Pillow not installed; skipping texture generation (nothing failed).")
         return 0
+    from neroland_style import save_block  # needs Pillow too, so only after the check above
 
     TEXTURES.mkdir(parents=True, exist_ok=True)
     jobs = {}
@@ -387,7 +402,7 @@ def main():
         if target.exists():
             skipped += 1
             continue  # additive: never overwrite existing/committed art
-        build().save(target)
+        save_block(build(), str(target))
         created += 1
         print(f"gen_textures: wrote {target.relative_to(REPO)}")
     for name, build in sorted(item_jobs.items()):
