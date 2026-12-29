@@ -2,7 +2,7 @@
 
 > The music layer of the Neroland sci-fi Minecraft mod family, built on **Neroland Core**.
 
-**Version `0.13.0`.** See [`CHANGELOG.md`](CHANGELOG.md) for exactly what shipped and what was deliberately
+**Version `0.14.0`.** See [`CHANGELOG.md`](CHANGELOG.md) for exactly what shipped and what was deliberately
 cut.
 
 Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
@@ -53,7 +53,7 @@ no MIDI, no playlists, no light shows, no cross-dimension relays. The full list 
 
 ## Requirements
 
-- **Neroland Core 1.37.3 or newer** (below 2.0).
+- **Neroland Core 1.39.2 or newer** (below 2.0).
 - **Minecraft 1.20 through 1.20.6** on Fabric, **1.20 through 1.20.4 through 1.20.6** on Forge, and **1.20.4 through 1.20.6** on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar.
 - **Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 or 26.4.1** on
   **NeoForge, MinecraftForge/Forge, or Fabric**.

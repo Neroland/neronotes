@@ -9,7 +9,7 @@ NeroNotes actually consumes — verified against the source — and how the depe
 The compiled-against Core version lives in `gradle.properties`:
 
 ```properties
-nerolandcore_version=1.11.0
+nerolandcore_version=1.39.2
 ```
 
 **The manifest version ranges are DERIVED from that property — never hardcoded.** A hardcoded
