@@ -115,8 +115,10 @@ public final class VoiceRegistry {
      * { "format_version": 1,
      *   "voices": { "<voice id>": { "sound_event": "<sound event id>",
      *                               "family": "<voice family id>",
-     *                               "min_pitch": 0, "max_pitch": 127 } } }
+     *                               "min_pitch": 0, "max_pitch": 127,
+     *                               "samples": [ { "sound_event": "<sound event id>", "root": 66 } ] } } }
      * }</pre>
+     * {@code samples} may be left out: the voice's own sound event is then taken to sound the middle of the band.
      *
      * @throws VoicePackFormatException on any malformed entry or a newer
      *                                  {@code format_version} — a pack is
@@ -186,11 +188,35 @@ public final class VoiceRegistry {
         int minPitch = requireInt(voice, "min_pitch", voiceId, sourceName);
         int maxPitch = requireInt(voice, "max_pitch", voiceId, sourceName);
         try {
-            return new VoiceDefinition(voiceId, soundEventId, family, minPitch, maxPitch);
+            return new VoiceDefinition(voiceId, soundEventId, family, minPitch, maxPitch,
+                    parseSamples(voice, voiceId, sourceName));
         } catch (IllegalArgumentException invalid) {
             throw new VoicePackFormatException(
                     sourceName + ": voice '" + voiceId + "' is invalid: " + invalid.getMessage(), invalid);
         }
+    }
+
+    private static List<VoiceDefinition.Sample> parseSamples(JsonObject voice, String voiceId, String sourceName) {
+        JsonElement list = voice.get("samples");
+        if (list == null) {
+            return List.of();
+        }
+        if (!list.isJsonArray() || list.getAsJsonArray().size() == 0) {
+            throw new VoicePackFormatException(sourceName + ": voice '" + voiceId + "' has a 'samples' that is not a filled list");
+        }
+        List<VoiceDefinition.Sample> samples = new ArrayList<>();
+        for (JsonElement element : list.getAsJsonArray()) {
+            if (!element.isJsonObject()) {
+                throw new VoicePackFormatException(sourceName + ": a sample of voice '" + voiceId + "' must be a JSON object");
+            }
+            JsonObject sample = element.getAsJsonObject();
+            Identifier event = Identifier.tryParse(requireString(sample, "sound_event", voiceId, sourceName));
+            if (event == null) {
+                throw new VoicePackFormatException(sourceName + ": a sample of voice '" + voiceId + "' has an invalid sound_event");
+            }
+            samples.add(new VoiceDefinition.Sample(event, requireInt(sample, "root", voiceId, sourceName)));
+        }
+        return samples;
     }
 
     private static String requireString(JsonObject object, String key, String voiceId, String sourceName) {

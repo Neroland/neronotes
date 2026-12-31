@@ -11,6 +11,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 
@@ -152,25 +153,41 @@ public final class ClientPlaybackEngine {
         if (isMuted(minecraft, payload.owner())) {
             return;
         }
-        VoiceDefinition voice = VoiceRegistry.shared().resolve(payload.voiceId());
-        float volume = (float) (familyVolume(voice.family()) * payload.velocity() / Score.MAX_VELOCITY);
-        if (volume <= 0.0f) {
-            return;
-        }
         long now = level.getGameTime();
         int delayTicks = scheduleDelayTicks(payload, minecraft, now);
-
         BlockPos origin = payload.origin();
-        SimpleSoundInstance instance = new SimpleSoundInstance(
-                voice.soundEventId(), SoundSource.RECORDS, volume, pitchMultiplier(voice, payload.pitch()),
-                RandomSource.create(), false, 0, SoundInstance.Attenuation.LINEAR,
-                origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, false);
-        if (delayTicks <= 0) {
-            minecraft.getSoundManager().play(instance);
-        } else {
-            minecraft.getSoundManager().playDelayed(instance, delayTicks);
+        if (!playVoice(payload.voiceId(), payload.pitch(), payload.velocity(), 1.0F,
+                origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, delayTicks)) {
+            return;
         }
         spawnFlare(level, origin);
+    }
+
+    /**
+     * Sounds one note on this client, now or some game ticks from now, with the player's own volume for its voice family.
+     *
+     * @return false when that volume is off
+     */
+    static boolean playVoice(String voiceId, int pitch, int velocity, float gain, double x, double y, double z, int delayTicks) {
+        VoiceDefinition voice = VoiceRegistry.shared().resolve(voiceId);
+        float volume = (float) (familyVolume(voice.family()) * velocity / Score.MAX_VELOCITY) * gain;
+        if (volume <= 0.0F) {
+            return false;
+        }
+        VoiceDefinition.Played played = voice.play(pitch);
+        playSound(played.soundEventId(), volume, played.multiplier(), x, y, z, delayTicks);
+        return true;
+    }
+
+    /** Sounds one of the mod's sounds at a place, in the category of records and note blocks. */
+    static void playSound(Identifier sound, float volume, float multiplier, double x, double y, double z, int delayTicks) {
+        SimpleSoundInstance instance = new SimpleSoundInstance(sound, SoundSource.RECORDS, volume, multiplier,
+                RandomSource.create(), false, 0, SoundInstance.Attenuation.LINEAR, x, y, z, false);
+        if (delayTicks <= 0) {
+            Minecraft.getInstance().getSoundManager().play(instance);
+        } else {
+            Minecraft.getInstance().getSoundManager().playDelayed(instance, delayTicks);
+        }
     }
 
     /**
@@ -273,16 +290,6 @@ public final class ClientPlaybackEngine {
         }
         PlayerInfo info = minecraft.getConnection().getPlayerInfo(minecraft.player.getUUID());
         return info == null ? 0L : info.getLatency();
-    }
-
-    /**
-     * MIDI-style pitch to playback-speed multiplier, centred on the voice's
-     * band midpoint and clamped to the sound engine's usable range.
-     */
-    private static float pitchMultiplier(VoiceDefinition voice, int pitch) {
-        double center = (voice.minPitch() + voice.maxPitch()) / 2.0;
-        double multiplier = Math.pow(2.0, (voice.clampToBand(pitch) - center) / 12.0);
-        return (float) Math.max(0.5, Math.min(2.0, multiplier));
     }
 
     private void prune(long now) {
