@@ -9,7 +9,7 @@ NeroNotes actually consumes — verified against the source — and how the depe
 The compiled-against Core version lives in `gradle.properties`:
 
 ```properties
-nerolandcore_version=1.41.1
+nerolandcore_version=1.42.0
 ```
 
 **The manifest version ranges are DERIVED from that property — never hardcoded.** A hardcoded
@@ -87,6 +87,11 @@ All packages below are `za.co.neroland.nerolandcore.*`.
   `ResonanceService.subscribe`, for the channel owner, when a non-owner listens), and since 0.15.0 `first_song`, `played_together`, `flawless`, `first_concert` and `full_house`
   (from `band/Stage`). None has `requires`; none is ever checked — `isOpen`/`tryOpen` are not called anywhere.
 
+### `deed` — what players do again and again
+
+- **`Deeds.report`** (Core 1.42.0) — `integration/NotesDeeds` reports `neronotes:concert_given` from `band/Stage` when the
+  last song of a concert is over, for each player still in the band who played well enough. Nothing is stored here.
+
 ### `economy` — tips
 
 - **`CurrencyApi`** — `band/Stage.tip` moves one tip from a listener to the band in equal shares. Off while
@@ -94,8 +99,8 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 
 ### `telemetry` — crashes other mods started
 
-- **`RegistrationKnockOn`** (Core 1.40.0) — `SentryLogAppender` observes each error and `NeroNotesTelemetry` drops the ones that
-  only follow from another mod's failed start.
+- **`RegistrationKnockOn`** (Core 1.40.0) — Core's own log appender observes each error, and `NeroNotesTelemetry` drops the
+  reports that only follow from another mod's failed start.
 
 ### Trophies
 

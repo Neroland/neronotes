@@ -272,7 +272,10 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.15.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.41.1). 0.15.0 adds live bands
+- Version: **0.16.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.42.0). 0.16.0 adds
+  `integration/NotesDeeds`: a finished concert is reported to Core's `Deeds` for each player who played well enough
+  (`NotesMilestoneRules.counts`, `Stage.given`; an id is never renamed), and `data/neronotes/neroland_seasons/` ships
+  NeroTrophies' season challenge over it (`SeasonDataTest`). 0.15.0 adds live bands
   (see "Live bands") and the mod's own samples. 0.14.0 finishes the
   block textures in the Neroland block style. 0.13.0 adds
   `demo/NeroNotesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; music in `demo/DemoScores`,

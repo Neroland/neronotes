@@ -58,6 +58,9 @@ is never sent to the mod authors:
   Neroland Core's progression-gate store, which Core's own privacy notice and erasure cover; they
   record no composition, channel or listener, and no new counter is stored for them.
 
+When you play a concert to its end, NeroNotes tells Neroland Core that you did, and stores nothing about it. If NeroTrophies
+runs Trophy Seasons on the server and you take part, it counts the concert; its own privacy notice covers that.
+
 **Access and portability.** Run `/neronotes data export` to export everything above that concerns
 you — chat shows a summary, and the full record (including your published scores, base64-encoded)
 is written to `neronotes/exports/<your-uuid>.json` inside the world folder, under the server

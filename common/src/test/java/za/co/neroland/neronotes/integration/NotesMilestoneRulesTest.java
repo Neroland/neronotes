@@ -23,6 +23,13 @@ class NotesMilestoneRulesTest {
     }
 
     @Test
+    void aConcertCountsFromHalfTheNotes() {
+        assertTrue(NotesMilestoneRules.counts(50, true));
+        assertFalse(NotesMilestoneRules.counts(49, true));
+        assertFalse(NotesMilestoneRules.counts(100, false));
+    }
+
+    @Test
     void topPublishedRungFitsTheDefaultQuota() {
         int[] r = NotesMilestoneRules.PUBLISHED_RUNGS;
         assertTrue(r[r.length - 1] <= 25, "default library.per_player_quota is 25");

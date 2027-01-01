@@ -23,6 +23,8 @@ import za.co.neroland.neronotes.NeroNotesCommon;
 import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
 import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.instrument.Instrument;
+import za.co.neroland.neronotes.integration.NotesDeeds;
+import za.co.neroland.neronotes.integration.NotesMilestoneRules;
 import za.co.neroland.neronotes.integration.NotesMilestones;
 import za.co.neroland.neronotes.item.DiskContents;
 import za.co.neroland.neronotes.item.InstrumentItem;
@@ -85,6 +87,8 @@ public final class Stage {
     private JamClock jam = new JamClock(JamClock.USUAL);
     private Applause applause = new Applause();
     private final Crowd crowd;
+    /** Who played a song of this concert well enough for it to count. Memory only. */
+    private final Set<UUID> played = new HashSet<>();
     private boolean concert;
     private boolean changed;
     private int ticks;
@@ -228,6 +232,7 @@ public final class Stage {
     }
 
     void forget(UUID player) {
+        played.remove(player);
         invited.remove(player);
         viewers.remove(player);
         if (band.remove(player) != null) {
@@ -259,6 +264,7 @@ public final class Stage {
         }
         concert = desk.concert();
         applause = new Applause();
+        played.clear();
         if (mode == StageMode.JAM) {
             jam = new JamClock(desk.tempo());
             title = "";
@@ -388,6 +394,7 @@ public final class Stage {
                 if (next()) {
                     phase = StagePhase.PLAYING;
                 } else {
+                    given();
                     stop();
                 }
                 changed = true;
@@ -437,8 +444,21 @@ public final class Stage {
             if (entry.getValue().tally.hits() > 0) {
                 NotesMilestones.performed(level.getServer(), entry.getKey(), playing, entry.getValue().tally.percent(),
                         concert, crowd.size(), NeroNotesConfig.CONCERT_LISTENERS.get());
+                if (NotesMilestoneRules.counts(entry.getValue().tally.percent(), concert)) {
+                    played.add(entry.getKey());
+                }
             }
         }
+    }
+
+    /** The last song of a concert is over: it counts for everybody still in the band who played their part in it. */
+    private void given() {
+        for (UUID player : band.keySet()) {
+            if (played.contains(player)) {
+                NotesDeeds.report(level.getServer(), player, NotesDeeds.CONCERT_GIVEN);
+            }
+        }
+        played.clear();
     }
 
     boolean hears(UUID mob) {

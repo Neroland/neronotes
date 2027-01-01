@@ -90,6 +90,7 @@ is shared evenly between the players in the band. The desk shows its owner only 
 These are kept for quests and trophies and never lock anything: first song, a song with another player, 95% or more in a
 song, first concert, and a concert for twelve listeners or more. [NeroQuests](Integrations-and-Threshold-Events.md)
 has five quests for live bands, and NeroTrophies has a trophy for each milestone.
+Its seasons can also count your concerts: see [Trophy Seasons](Trophy-Seasons.md).
 
 ## What is remembered
 

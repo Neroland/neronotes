@@ -38,7 +38,7 @@ All of these are optional:
 - **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)** gives you the generators that charge your Harmonic Gate.
 - **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds Resonance, a chapter of 16 music quests.
 - **[NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy)** lets players pay coins to copy a library track, and the composer gets a share. Servers can also let listeners tip a band.
-- **[NeroTrophies](https://www.curseforge.com/minecraft/mc-mods/nerotrophies)** has five trophies for life on stage.
+- **[NeroTrophies](https://www.curseforge.com/minecraft/mc-mods/nerotrophies)** has five trophies for life on stage, and its Trophy Seasons count your concerts.
 - **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** can build a Bandstand that keeps your Nerans cheerful, and they come to your concerts in the evening.
 - **[NeroEvents](https://www.curseforge.com/minecraft/mc-mods/neroevents)** brings supply drops and wrecks that can carry Plasma Glass, which you need for your blocks and disks.
 
