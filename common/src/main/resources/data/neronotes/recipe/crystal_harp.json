@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_glassy_pluck",
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "AAP",
+    "SSF",
+    "PPP"
+  ],
+  "result": {
+    "id": "neronotes:crystal_harp"
+  }
+}

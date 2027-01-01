@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_sub_pad",
+    "E": "minecraft:ender_pearl",
+    "G": "#nerolandcore:materials/plasma_glass"
+  },
+  "pattern": [
+    " E ",
+    "GFG",
+    "PPP"
+  ],
+  "result": {
+    "id": "neronotes:grav_pad"
+  }
+}

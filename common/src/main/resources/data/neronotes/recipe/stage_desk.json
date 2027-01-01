@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "R": "neronotes:resonator"
+  },
+  "pattern": [
+    "GGG",
+    "PRP",
+    "P P"
+  ],
+  "result": {
+    "id": "neronotes:stage_desk"
+  }
+}

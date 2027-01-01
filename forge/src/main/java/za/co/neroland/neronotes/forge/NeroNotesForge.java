@@ -31,7 +31,6 @@ import za.co.neroland.neronotes.data.RetentionSweep;
 import za.co.neroland.neronotes.link.NotesLinkModule;
 import za.co.neroland.neronotes.network.NotesNetwork;
 import za.co.neroland.neronotes.platform.ForgeNetworkPlatform;
-import za.co.neroland.neronotes.signal.ResonanceService;
 
 /** MinecraftForge entry point for NeroNotes. */
 @Mod(NeroNotesCommon.MOD_ID)
@@ -122,7 +121,7 @@ public final class NeroNotesForge {
 
     private static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-            ResonanceService.unsubscribeAll(serverPlayer.getUUID());
+            NeroNotesCommon.onPlayerLeft(serverPlayer.getUUID());
         }
     }
 

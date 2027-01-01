@@ -18,6 +18,9 @@ import org.junit.jupiter.api.Test;
 
 import za.co.neroland.nerolandcore.link.LinkActionResult;
 
+import za.co.neroland.neronotes.band.StageMode;
+import za.co.neroland.neronotes.band.StagePhase;
+import za.co.neroland.neronotes.band.StageSummary;
 import za.co.neroland.neronotes.item.DiskContents;
 import za.co.neroland.neronotes.library.LibraryTable;
 import za.co.neroland.neronotes.score.Score;
@@ -267,11 +270,24 @@ class NotesLinkTest {
     }
 
     @Test
+    void onlyTheOwnerSeesTheTipsOfAStage() {
+        StageSummary own = new StageSummary("ref", true, StageMode.SONG, StagePhase.PLAYING, true, true, 2, 3,
+                "A Song", 80, 40);
+        JsonObject row = NotesLinkSnapshots.stageRow(own);
+        assertEquals("owner", row.get("role").getAsString());
+        assertEquals(40, row.get("tips").getAsLong());
+        assertEquals(80, row.get("applause").getAsInt());
+        StageSummary guest = new StageSummary("ref", false, StageMode.JAM, StagePhase.IDLE, true, true, 0, 1, "", 0, 40);
+        assertFalse(NotesLinkSnapshots.stageRow(guest).has("tips"));
+        assertFalse(NotesLinkSnapshots.stageRow(guest).has("song"));
+    }
+
+    @Test
     void moduleSurfaceIsDeclaredConsistently() {
         NotesLinkSnapshots snapshots = new NotesLinkSnapshots();
         assertEquals("neronotes", snapshots.moduleId());
         assertEquals(NotesLinkModule.SCHEMA_VERSION, snapshots.schemaVersion());
-        assertEquals(List.of("library", "disks", "channels", "now_playing"), snapshots.sections());
+        assertEquals(List.of("library", "disks", "channels", "now_playing", "stages"), snapshots.sections());
 
         NotesLinkActions actions = new NotesLinkActions();
         assertEquals("neronotes", actions.moduleId());

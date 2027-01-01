@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.server.MinecraftServer;
 
+import za.co.neroland.neronotes.band.NotePlay;
+import za.co.neroland.neronotes.band.Stages;
 import za.co.neroland.neronotes.block.NeroNotesBlocks;
 import za.co.neroland.neronotes.block.ResonantBlockIndex;
 import za.co.neroland.neronotes.block.ResonatorIndex;
@@ -74,7 +76,7 @@ public final class NeroNotesCommon {
         NeroNotesMenus.init();
 
         // 5. Sound events + voice registry — SoundEvents via Core's RegistrationProvider
-        //    (aliased to vanilla sounds in assets/neronotes/sounds.json; no .ogg ships in 0.1.0),
+        //    (the mod's own samples, made by tools/gen_sounds.py),
         //    then the data-driven voice registry from assets/neronotes/voices/default.json.
         NeroNotesSounds.init();
         VoiceRegistry.bootstrap();
@@ -116,6 +118,13 @@ public final class NeroNotesCommon {
         NotesLinkModule.init();
     }
 
+    /** A player left the server: drop what this session remembers about them. */
+    public static void onPlayerLeft(java.util.UUID player) {
+        ResonanceService.unsubscribeAll(player);
+        NotePlay.forget(player);
+        Stages.forget(player);
+    }
+
     /**
      * Server-stopped hook — every loader entry point registers this against
      * its server-lifecycle event (NeoForge {@code ServerStoppedEvent}, Forge
@@ -128,6 +137,8 @@ public final class NeroNotesCommon {
      */
     public static void onServerStopped(MinecraftServer server) {
         ResonanceService.clearRuntime();
+        NotePlay.clear();
+        Stages.clear();
         ResonantBlockIndex.clear();
         ResonatorIndex.clear();
         NotesLinkModule.forgetServer(server);

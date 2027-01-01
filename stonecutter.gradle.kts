@@ -57,6 +57,10 @@ neroland {
     // 26.1 renamed GuiGraphics.drawCenteredString(..) -> centeredText(..) (same arguments), keyed on the
     // receiver names this codebase uses for the graphics object.
     rename("26.1", """\b(g|graphics|guiGraphics|extractor)\.centeredText\(""", "\$1.drawCenteredString(")
+    rename("1.20.5", """ContainerHelper\.(loadAllItems|saveAllItems)\(([\w.()]+), ([\w()]+), [\w.]*registries(?:\(\))?\)""", "ContainerHelper.\$1(\$2, \$3)")
+    // 26.2 moved the open screen and the HUD toggle onto Gui.
+    rename("26.2", """\.gui\.screen\(\)""", ".screen")
+    rename("26.2", """(\w+)\.gui\.hud\.isHidden\(\)""", "\$1.options.hideGui")
 }
 
 // ---------------------------------------------------------------------------

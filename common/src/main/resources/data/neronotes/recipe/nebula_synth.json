@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_synth_texture",
+    "R": "minecraft:redstone",
+    "Q": "minecraft:quartz",
+    "G": "#nerolandcore:materials/plasma_glass"
+  },
+  "pattern": [
+    "RGR",
+    "QFQ",
+    "PPP"
+  ],
+  "result": {
+    "id": "neronotes:nebula_synth"
+  }
+}

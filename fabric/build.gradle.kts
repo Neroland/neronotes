@@ -96,4 +96,22 @@ if (nerolandNode.mc == "26.4.1") {
             }
         }
     }
+
+    // Instruments, stage and concerts played in a real client.
+    //   ./gradlew :fabric:26.4.1:testBands            (pictures go to build/band-capture/)
+    val bandOutDir = layout.buildDirectory.dir("band-capture")
+    tasks.register("testBands") {
+        group = "verification"
+        description = "Opens the game (Fabric 26.4.1), plays every instrument and a stage, and takes pictures. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testBandsPath = "${project.path}:testBands"
+    gradle.taskGraph.whenReady {
+        if (hasTask(testBandsPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("neroland.bands", "true")
+                systemProperty("neroland.bands.outDir", bandOutDir.get().asFile.absolutePath)
+            }
+        }
+    }
 }

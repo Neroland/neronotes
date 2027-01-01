@@ -16,7 +16,9 @@ final class FabricClientNetworkSender {
 
     static void send(CustomPacketPayload payload) {
         //? if >=1.20.5 {
-        ClientPlayNetworking.send(payload);
+        if (ClientPlayNetworking.canSend(payload.type())) {
+            ClientPlayNetworking.send(payload);
+        }
         //?} else {
         /*var id = payload.type().id();
         if (!ClientPlayNetworking.canSend(id)) {

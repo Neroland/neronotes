@@ -33,6 +33,16 @@ public final class NeroNotesMenus {
             MENUS.register("disk_exchanger",
                     key -> new MenuType<>(DiskExchangerMenu::new, FeatureFlags.VANILLA_SET));
 
+    /** The Stage Desk. */
+    public static final RegistrationProvider.RegistryEntry<MenuType<StageDeskMenu>> STAGE_DESK =
+            MENUS.register("stage_desk",
+                    key -> new MenuType<>(StageDeskMenu::new, FeatureFlags.VANILLA_SET));
+
+    /** The Cue Box. */
+    public static final RegistrationProvider.RegistryEntry<MenuType<CueBoxMenu>> CUE_BOX =
+            MENUS.register("cue_box",
+                    key -> new MenuType<>(CueBoxMenu::new, FeatureFlags.VANILLA_SET));
+
     private NeroNotesMenus() {
     }
 

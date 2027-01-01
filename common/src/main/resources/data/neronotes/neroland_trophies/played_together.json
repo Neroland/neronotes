@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "icon": "neronotes:plasma_drums",
+  "tier": "silver",
+  "trigger": {
+    "type": "nero_event",
+    "event": "gate",
+    "gate": "neronotes:played_together"
+  },
+  "hidden": false,
+  "title": "trophy.neronotes.played_together.title",
+  "description": "trophy.neronotes.played_together.description",
+  "requires_mod": "neronotes",
+  "category": "neronotes",
+  "order": 110
+}

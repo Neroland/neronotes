@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.instrument.Instrument;
 import za.co.neroland.neronotes.voice.VoiceFamily;
 
 /**
@@ -51,6 +52,10 @@ public final class NeroNotesCreativeTab {
                             accept(output, () -> NeroNotesItems.RESONANT_BLOCK_ITEMS.get(family).get());
                         }
                         accept(output, () -> NeroNotesItems.RESONATOR.get());
+                        accept(output, () -> NeroNotesItems.STAGE_DESK.get());
+                        accept(output, () -> NeroNotesItems.STAGE_MONITOR.get());
+                        accept(output, () -> NeroNotesItems.BEAT_LIGHT.get());
+                        accept(output, () -> NeroNotesItems.CUE_BOX.get());
                         accept(output, () -> NeroNotesItems.HARMONIC_GATE.get());
                         accept(output, () -> NeroNotesItems.TRANSPORT_LECTERN.get());
                         accept(output, () -> NeroNotesItems.PATTERN_WALL.get());
@@ -60,6 +65,9 @@ public final class NeroNotesCreativeTab {
                         accept(output, () -> NeroNotesItems.DISK_EXCHANGER.get());
                         accept(output, () -> NeroNotesItems.BLANK_DISK.get());
                         accept(output, () -> NeroNotesItems.CUSTOM_DISK.get());
+                        for (Instrument instrument : Instrument.values()) {
+                            accept(output, () -> NeroNotesItems.INSTRUMENTS.get(instrument).get());
+                        }
                     })
                     .build());
 

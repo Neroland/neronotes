@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_deep_bass",
+    "S": "minecraft:string",
+    "N": "minecraft:obsidian"
+  },
+  "pattern": [
+    "  N",
+    "SF ",
+    "PS "
+  ],
+  "result": {
+    "id": "neronotes:void_bass"
+  }
+}

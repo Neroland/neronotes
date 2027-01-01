@@ -36,6 +36,18 @@ public final class NeroNotesBlockEntities {
             BLOCK_ENTITIES.register("resonator",
                     key -> create(ResonatorBlockEntity::new, new Block[] { NeroNotesBlocks.RESONATOR.get() }));
 
+    public static final RegistrationProvider.RegistryEntry<BlockEntityType<StageDeskBlockEntity>> STAGE_DESK =
+            BLOCK_ENTITIES.register("stage_desk",
+                    key -> create(StageDeskBlockEntity::new, new Block[] { NeroNotesBlocks.STAGE_DESK.get() }));
+
+    public static final RegistrationProvider.RegistryEntry<BlockEntityType<BeatLightBlockEntity>> BEAT_LIGHT =
+            BLOCK_ENTITIES.register("beat_light",
+                    key -> create(BeatLightBlockEntity::new, new Block[] { NeroNotesBlocks.BEAT_LIGHT.get() }));
+
+    public static final RegistrationProvider.RegistryEntry<BlockEntityType<CueBoxBlockEntity>> CUE_BOX =
+            BLOCK_ENTITIES.register("cue_box",
+                    key -> create(CueBoxBlockEntity::new, new Block[] { NeroNotesBlocks.CUE_BOX.get() }));
+
     /** The Harmonic Gate machine (Stage 4) — Core energy capability registered per loader. */
     public static final RegistrationProvider.RegistryEntry<BlockEntityType<HarmonicGateBlockEntity>> HARMONIC_GATE =
             BLOCK_ENTITIES.register("harmonic_gate",

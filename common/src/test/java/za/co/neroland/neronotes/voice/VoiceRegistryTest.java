@@ -104,4 +104,38 @@ class VoiceRegistryTest {
     private static Reader reader(String json) {
         return new StringReader(json);
     }
+
+    /** What a listener hears for a note: the root of the sample that is played, shifted by its multiplier. */
+    private static double heard(VoiceDefinition voice, int pitch) {
+        VoiceDefinition.Played played = voice.play(pitch);
+        int root = voice.samples().stream().filter(sample -> sample.soundEventId().equals(played.soundEventId()))
+                .findFirst().orElseThrow().root();
+        return root + 12.0 * Math.log(played.multiplier()) / Math.log(2.0);
+    }
+
+    @Test
+    void everyVoiceSoundsTheNoteItIsAskedForOverItsWholeBand() {
+        VoiceRegistry.bootstrap();
+        for (String id : VoiceRegistry.shared().voiceIds()) {
+            VoiceDefinition voice = VoiceRegistry.shared().resolve(id);
+            for (int pitch = voice.minPitch(); pitch <= voice.maxPitch(); pitch++) {
+                float multiplier = voice.play(pitch).multiplier();
+                assertTrue(multiplier >= 0.5F && multiplier <= 2.0F, id + " at " + pitch);
+                double off = heard(voice, pitch) - pitch;
+                if (id.equals(VoiceRegistry.FALLBACK_VOICE_ID)) {
+                    off -= 12 * Math.round(off / 12.0); // seven octaves from three samples: the note, in a near octave
+                }
+                assertEquals(0.0, off, 0.001, id + " at " + pitch);
+            }
+        }
+    }
+
+    @Test
+    void aVoiceWithoutSamplesTakesItsSoundAsTheMiddleOfItsBand() {
+        VoiceRegistry pack = VoiceRegistry.parse(new StringReader("""
+                {"format_version": 1, "voices": {"a:b": {"sound_event": "minecraft:block.note_block.harp",
+                 "family": "high_lead", "min_pitch": 54, "max_pitch": 78}}}"""), "test");
+        assertEquals(1.0F, pack.resolve("a:b").play(66).multiplier());
+        assertEquals(2.0F, pack.resolve("a:b").play(78).multiplier());
+    }
 }

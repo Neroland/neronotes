@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    { "id": "neronotes:custom_disk", "required": false }
+    { "id": "neronotes:custom_disk", "required": false },
+    { "id": "neronotes:void_bass", "required": false },
+    { "id": "neronotes:pulse_keytar", "required": false },
+    { "id": "neronotes:crystal_harp", "required": false },
+    { "id": "neronotes:plasma_drums", "required": false },
+    { "id": "neronotes:grav_pad", "required": false },
+    { "id": "neronotes:reactor_horn", "required": false },
+    { "id": "neronotes:nebula_synth", "required": false }
   ]
 }

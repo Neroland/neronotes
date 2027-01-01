@@ -2,7 +2,7 @@
 
 > The music layer of the Neroland sci-fi Minecraft mod family, built on **Neroland Core**.
 
-**Version `0.14.0`.** See [`CHANGELOG.md`](CHANGELOG.md) for exactly what shipped and what was deliberately
+**Version `0.15.0`.** See [`CHANGELOG.md`](CHANGELOG.md) for exactly what shipped and what was deliberately
 cut.
 
 Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
@@ -36,25 +36,26 @@ The loop: **compose → press → sync → play → publish → download.**
 - **The shared library and the Disk Exchanger** — publish compositions server-wide, browse
   paginated listings, download onto blank disks. The library stores an aggregate download count
   and nothing else about who listened.
+- **Live bands** — seven held instruments, a Stage Desk that plays a pressed disk in up to four parts with the band
+  filling in for whoever is missing, jam sessions that stay in time on slow connections, Beat Lights, a redstone Cue Box,
+  and concerts that villagers walk over to hear.
 - **Data protection built in** — self-service `/neronotes data export` and
   `/neronotes data erase-me`, a retention sweep for inactive players, and a documented
   sever-the-link-keep-the-work answer for erased authors. See [`PRIVACY.md`](PRIVACY.md).
 - **Ecosystem-aware, never dependent** — a NeroQuests quest chapter (`neronotes:resonance`
-  "Resonance", 11 quests) shipped as inert data that appears in the quest book only when
-  NeroQuests is installed, driven by threshold-event milestones and two personal milestone gates;
+  "Resonance", 16 quests) shipped as inert data that appears in the quest book only when
+  NeroQuests is installed, driven by threshold-event milestones and personal milestone gates;
   paid library copies with a composer royalty through NeroEconomy; and a companion (NeroLink)
   module with strictly requester-scoped data and `play`/`stop` actions. All optional, all
   feature-detected at runtime.
 
-**Honesty about placeholders:** this release ships **no `.ogg` audio** — every voice aliases a
-vanilla sound event — and block/item textures are generated placeholders. No real-audio import,
-no MIDI, no playlists, no light shows, no cross-dimension relays. The full list is in
-[`CHANGELOG.md`](CHANGELOG.md).
+Every voice uses the mod's own samples, made by `tools/gen_sounds.py`. There is no real-audio import, no MIDI, no playlist
+for Resonators and no channel across dimensions.
 
 ## Requirements
 
-- **Neroland Core 1.39.2 or newer** (below 2.0).
-- **Minecraft 1.20 through 1.20.6** on Fabric, **1.20 through 1.20.4 through 1.20.6** on Forge, and **1.20.4 through 1.20.6** on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar.
+- **Neroland Core 1.41.1 or newer** (below 2.0).
+- **Minecraft 1.20 through 1.20.6** on Fabric, **1.20 through 1.20.4 and 1.20.6** on Forge, and **1.20.2 through 1.20.6** on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar.
 - **Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 or 26.4.1** on
   **NeoForge, MinecraftForge/Forge, or Fabric**.
 - **Java 17** for 1.20 through 1.20.4, **Java 21** for 1.20.5 through 1.21.x, and **Java 25** for 26.x.
@@ -82,7 +83,7 @@ Neroland Core resolves from Maven Local or GitHub Packages — see
 
 ## Documentation
 
-- [`wiki/`](wiki/Home.md) — player-facing docs: blocks, channels, the Soundforge, the sequencer,
+- [`wiki/`](wiki/Home.md) — player-facing docs: blocks, channels, instruments, live bands, the Soundforge, the sequencer,
   disks, publishing, commands, configuration, privacy, the companion module.
 - [`USING-CORE.md`](USING-CORE.md) — every Neroland Core API this mod consumes, and how the Core
   dependency is declared.

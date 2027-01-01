@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_percussion",
+    "L": "minecraft:leather",
+    "G": "#nerolandcore:materials/plasma_glass"
+  },
+  "pattern": [
+    "LLL",
+    "GFG",
+    "PPP"
+  ],
+  "result": {
+    "id": "neronotes:plasma_drums"
+  }
+}

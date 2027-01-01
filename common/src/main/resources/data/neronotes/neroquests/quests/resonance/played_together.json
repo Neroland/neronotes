@@ -1,0 +1,26 @@
+{
+  "title": "quest.neronotes.resonance.played_together.title",
+  "description": "quest.neronotes.resonance.played_together.desc",
+  "icon": "neronotes:plasma_drums",
+  "prerequisites": [
+    "neronotes:resonance/first_song"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neronotes:played_together"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 150
+    },
+    {
+      "type": "neroquests:item",
+      "item": "neronotes:blank_disk",
+      "count": 4
+    }
+  ],
+  "scope": "player"
+}

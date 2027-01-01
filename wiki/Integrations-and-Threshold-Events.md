@@ -35,7 +35,7 @@ no dependency on NeroQuests in any form.
 
 ### The "Resonance" chapter
 
-Chapter `neronotes:resonance`, 11 quests:
+Chapter `neronotes:resonance`, 16 quests:
 
 | Quest | Scope | Done when |
 | --- | --- | --- |
@@ -46,6 +46,11 @@ Chapter `neronotes:resonance`, 11 quests:
 | Published | you | publish one of your compositions to the shared library (anonymously counts) |
 | Swap Meet | you | craft a Disk Exchanger |
 | On the Air | you | someone other than you tunes in to one of your channels |
+| Set the Stage | you | craft a Stage Desk |
+| First Song | you | play a part of a song at a Stage Desk |
+| Played Together | you | play a song with at least one other player |
+| Live Tonight | you | play a concert |
+| Flawless | you | hit 95% or more of your part |
 | First Pressing | server | the shared library holds its first composition |
 | A Library Grows | server | ten compositions |
 | A Hundred Songs | server | one hundred compositions |
@@ -65,6 +70,11 @@ store, which the quest pack reads with a `gate_open` objective:
 | `neronotes:first_broadcast` ("On the Air") | a listener other than you joins one of your channels, whether or not you are online |
 | `neronotes:listeners/10`, `neronotes:listeners/25` | one of your channels reaches 10 / 25 listeners other than you |
 | `neronotes:published/10`, `neronotes:published/25` | you have 10 / 25 visible compositions in the library (counted again each time you publish) |
+| `neronotes:first_song` | you finish a part of a song at a Stage Desk |
+| `neronotes:played_together` | you finish a song with another player |
+| `neronotes:flawless` | you hit 95% or more of your part |
+| `neronotes:first_concert` | you play a concert |
+| `neronotes:full_house` | 12 listeners are at your concert, or as many as the server allows if that is fewer |
 | `neronotes:entered_soundforge` | you cross into the Soundforge (or leave it, for visits made before this gate existed) |
 
 They have no requirements and gate nothing: NeroNotes declares no *progression* gates — the
@@ -76,7 +86,9 @@ heard, never which composition or who listened, so an anonymous publication stay
 - Items: `neronotes:blank_disk` (the natural reward — press- and Exchanger-ready),
   `neronotes:custom_disk` (only meaningful with disk contents; prefer granting blank disks).
 - Threshold channels: the two in the table above (server-wide world-log quests).
-- Gates: the two above (per-player quests).
+- Gates: the ones above (per-player quests).
+- Entity tags: `neronotes:audience` (who comes to concerts) and `neronotes:evening_audience` (who of them only comes in the
+  evening). Add your own creatures to them.
 
 Voice unlocks do not exist — every voice ships unlocked.
 
@@ -100,10 +112,28 @@ you already own never involves the library and is always free.
 Pressed disks are tagged `neroeconomy:untradeable`, so they cannot be listed, vaulted or sent to
 the companion app through NeroEconomy.
 
+Tips at a [concert](Live-Bands-and-Concerts.md#tips) also go through NeroEconomy, or any other mod that provides money
+through Neroland Core. They are off until a server sets `concert.tip_amount`.
+
+## NeroTrophies
+
+With NeroTrophies installed, five trophies mark your life on stage: Garage Band, Better Together, Live Tonight, Not a Note
+Missed and Full House.
+
+## NeroColonies
+
+Nerans come to concerts in their free time in the evening. NeroColonies can also build a
+[Bandstand](Colony-Bandstand.md).
+
+## Lights and effects from other mods
+
+A **Cue Box** turns the music into redstone: every beat, every bar, one bar you choose, or the end of a song. Anything that
+reads redstone can follow a stage, for example the effect blocks of NeroCoasters or a NeroDecor Chroma Hub scene.
+
 ## NeroEvents
 
 Reserved for later: a documented seam exists for server events temporarily taking over consenting
-channels (concerts, station-wide themes), but nothing is built in 0.1.0 and no behaviour changes
+channels (concerts, station-wide themes), but nothing is built yet and no behaviour changes
 with NeroEvents installed.
 
 ## Other worlds
@@ -111,4 +141,4 @@ with NeroEvents installed.
 Nothing to configure: resonance channels, Resonators and synchronised playback are per-dimension
 and work anywhere — the overworld, the Soundforge, or any dimension another mod adds. NeroNotes
 never assumes the overworld for playback. The flip side is a deliberate scope cut: **there are no
-cross-dimension relays** in 0.1.0 — a channel lives, plays and is heard within one dimension.
+cross-dimension relays** — a channel lives, plays and is heard within one dimension.

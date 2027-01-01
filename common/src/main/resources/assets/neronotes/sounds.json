@@ -2,43 +2,181 @@
   "voice.void_bass": {
     "subtitle": "subtitles.neronotes.voice.void_bass",
     "sounds": [
-      {"name": "block.note_block.bass", "type": "event"}
+      "neronotes:voice/void_bass_42"
+    ]
+  },
+  "voice.void_bass.30": {
+    "subtitle": "subtitles.neronotes.voice.void_bass",
+    "sounds": [
+      "neronotes:voice/void_bass_30"
+    ]
+  },
+  "voice.void_bass.42": {
+    "subtitle": "subtitles.neronotes.voice.void_bass",
+    "sounds": [
+      "neronotes:voice/void_bass_42"
     ]
   },
   "voice.grav_pad": {
     "subtitle": "subtitles.neronotes.voice.grav_pad",
     "sounds": [
-      {"name": "block.beacon.ambient", "type": "event"}
+      "neronotes:voice/grav_pad_54"
+    ]
+  },
+  "voice.grav_pad.42": {
+    "subtitle": "subtitles.neronotes.voice.grav_pad",
+    "sounds": [
+      "neronotes:voice/grav_pad_42"
+    ]
+  },
+  "voice.grav_pad.54": {
+    "subtitle": "subtitles.neronotes.voice.grav_pad",
+    "sounds": [
+      "neronotes:voice/grav_pad_54"
+    ]
+  },
+  "voice.grav_pad.66": {
+    "subtitle": "subtitles.neronotes.voice.grav_pad",
+    "sounds": [
+      "neronotes:voice/grav_pad_66"
     ]
   },
   "voice.reactor_drone": {
     "subtitle": "subtitles.neronotes.voice.reactor_drone",
     "sounds": [
-      {"name": "block.conduit.ambient", "type": "event"}
+      "neronotes:voice/reactor_drone_42"
+    ]
+  },
+  "voice.reactor_drone.30": {
+    "subtitle": "subtitles.neronotes.voice.reactor_drone",
+    "sounds": [
+      "neronotes:voice/reactor_drone_30"
+    ]
+  },
+  "voice.reactor_drone.42": {
+    "subtitle": "subtitles.neronotes.voice.reactor_drone",
+    "sounds": [
+      "neronotes:voice/reactor_drone_42"
+    ]
+  },
+  "voice.reactor_drone.54": {
+    "subtitle": "subtitles.neronotes.voice.reactor_drone",
+    "sounds": [
+      "neronotes:voice/reactor_drone_54"
     ]
   },
   "voice.pulse_lead": {
     "subtitle": "subtitles.neronotes.voice.pulse_lead",
     "sounds": [
-      {"name": "block.note_block.harp", "type": "event"}
+      "neronotes:voice/pulse_lead_78"
+    ]
+  },
+  "voice.pulse_lead.66": {
+    "subtitle": "subtitles.neronotes.voice.pulse_lead",
+    "sounds": [
+      "neronotes:voice/pulse_lead_66"
+    ]
+  },
+  "voice.pulse_lead.78": {
+    "subtitle": "subtitles.neronotes.voice.pulse_lead",
+    "sounds": [
+      "neronotes:voice/pulse_lead_78"
+    ]
+  },
+  "voice.pulse_lead.90": {
+    "subtitle": "subtitles.neronotes.voice.pulse_lead",
+    "sounds": [
+      "neronotes:voice/pulse_lead_90"
     ]
   },
   "voice.crystal_pluck": {
     "subtitle": "subtitles.neronotes.voice.crystal_pluck",
     "sounds": [
-      {"name": "block.note_block.chime", "type": "event"}
+      "neronotes:voice/crystal_pluck_84"
+    ]
+  },
+  "voice.crystal_pluck.72": {
+    "subtitle": "subtitles.neronotes.voice.crystal_pluck",
+    "sounds": [
+      "neronotes:voice/crystal_pluck_72"
+    ]
+  },
+  "voice.crystal_pluck.84": {
+    "subtitle": "subtitles.neronotes.voice.crystal_pluck",
+    "sounds": [
+      "neronotes:voice/crystal_pluck_84"
+    ]
+  },
+  "voice.crystal_pluck.96": {
+    "subtitle": "subtitles.neronotes.voice.crystal_pluck",
+    "sounds": [
+      "neronotes:voice/crystal_pluck_96"
     ]
   },
   "voice.plasma_kick": {
     "subtitle": "subtitles.neronotes.voice.plasma_kick",
     "sounds": [
-      {"name": "block.note_block.basedrum", "type": "event"}
+      "neronotes:voice/plasma_kick_36"
+    ]
+  },
+  "voice.plasma_kick.36": {
+    "subtitle": "subtitles.neronotes.voice.plasma_kick",
+    "sounds": [
+      "neronotes:voice/plasma_kick_36"
+    ]
+  },
+  "voice.plasma_kick.47": {
+    "subtitle": "subtitles.neronotes.voice.plasma_kick",
+    "sounds": [
+      "neronotes:voice/plasma_kick_47"
+    ]
+  },
+  "voice.plasma_kick.56": {
+    "subtitle": "subtitles.neronotes.voice.plasma_kick",
+    "sounds": [
+      "neronotes:voice/plasma_kick_56"
     ]
   },
   "voice.nebula_texture": {
     "subtitle": "subtitles.neronotes.voice.nebula_texture",
     "sounds": [
-      {"name": "block.note_block.bit", "type": "event"}
+      "neronotes:voice/nebula_texture_66"
+    ]
+  },
+  "voice.nebula_texture.54": {
+    "subtitle": "subtitles.neronotes.voice.nebula_texture",
+    "sounds": [
+      "neronotes:voice/nebula_texture_54"
+    ]
+  },
+  "voice.nebula_texture.66": {
+    "subtitle": "subtitles.neronotes.voice.nebula_texture",
+    "sounds": [
+      "neronotes:voice/nebula_texture_66"
+    ]
+  },
+  "voice.nebula_texture.78": {
+    "subtitle": "subtitles.neronotes.voice.nebula_texture",
+    "sounds": [
+      "neronotes:voice/nebula_texture_78"
+    ]
+  },
+  "crowd.cheer": {
+    "subtitle": "subtitles.neronotes.crowd.cheer",
+    "sounds": [
+      "neronotes:crowd/cheer"
+    ]
+  },
+  "crowd.clap": {
+    "subtitle": "subtitles.neronotes.crowd.clap",
+    "sounds": [
+      "neronotes:crowd/clap"
+    ]
+  },
+  "stage.count": {
+    "subtitle": "subtitles.neronotes.stage.count",
+    "sounds": [
+      "neronotes:stage/count"
     ]
   }
 }

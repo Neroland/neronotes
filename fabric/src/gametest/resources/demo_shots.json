@@ -4,14 +4,14 @@
     {
       "slug": "plot",
       "camera": [
-        -3,
-        14,
-        17
+        6,
+        15,
+        25
       ],
       "target": [
-        13,
+        22,
         0,
-        9
+        7
       ],
       "settleTicks": 100
     },
@@ -54,6 +54,32 @@
         4
       ],
       "settleTicks": 45
+    },
+    {
+      "slug": "band",
+      "camera": [
+        33.5,
+        4.5,
+        12.5
+      ],
+      "target": [
+        33.5,
+        2.6,
+        4
+      ]
+    },
+    {
+      "slug": "band_desk",
+      "camera": [
+        31,
+        3.2,
+        7
+      ],
+      "target": [
+        34.5,
+        1.6,
+        3
+      ]
     },
     {
       "slug": "library",

@@ -10,7 +10,7 @@
     "pitch": 0.0
   },
   "setup": [
-    "fill -3 199 -13 29 199 13 minecraft:polished_deepslate",
+    "fill -3 199 -13 29 199 18 minecraft:polished_deepslate",
     "wait 10",
     "/neronotes gallery",
     "wait 20",
@@ -111,6 +111,28 @@
       ],
       "yaw": -111.0,
       "pitch": 12.0
+    },
+    {
+      "slug": "live_band_blocks",
+      "commands": [],
+      "camera": [
+        14,
+        203,
+        3.5
+      ],
+      "yaw": 0.0,
+      "pitch": 20.0
+    },
+    {
+      "slug": "instruments",
+      "commands": [],
+      "camera": [
+        14,
+        202.2,
+        9.4
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
     },
     {
       "slug": "disk_exchanger_screen",

@@ -1,22 +1,37 @@
 package za.co.neroland.neronotes.command;
 
 import java.util.Locale;
+import java.util.UUID;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.band.Song;
+import za.co.neroland.neronotes.block.BeatLightBlock;
 import za.co.neroland.neronotes.block.NeroNotesBlocks;
 import za.co.neroland.neronotes.block.PatternWallBlock;
+import za.co.neroland.neronotes.block.StageMonitorBlock;
 import za.co.neroland.neronotes.block.VoicePedestalBlock;
 import za.co.neroland.neronotes.block.entity.ResonatorBlockEntity;
+import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
+import za.co.neroland.neronotes.demo.DemoScores;
+import za.co.neroland.neronotes.item.CustomDiskItem;
+import za.co.neroland.neronotes.item.DiskContents;
+import za.co.neroland.neronotes.item.NeroNotesItems;
 import za.co.neroland.neronotes.signal.ResonanceService.SignalResult;
 import za.co.neroland.neronotes.telemetry.NeroNotesTelemetry;
 import za.co.neroland.neronotes.voice.VoiceFamily;
@@ -58,12 +73,14 @@ public final class NotesGallery {
     // above, labels one above that (Nerospace convention: clear restores the
     // natural ground below the floor layer).
     private static final int SPACING = 3;
+    /** The lights of the band row, one colour a part. */
+    private static final DyeColor[] BEAT_COLOURS = {DyeColor.MAGENTA, DyeColor.CYAN, DyeColor.YELLOW, DyeColor.LIME};
     private static final int OFFSET_EAST = 4;
     private static final int HALF_DEPTH = 6;      // rows span z0 .. z0 + 12
     private static final int FOOT_MIN_X = -1;     // footprint, relative to (x0, z0)
     private static final int FOOT_MAX_X = 19;
     private static final int FOOT_MIN_Z = -1;
-    private static final int FOOT_MAX_Z = 13;
+    private static final int FOOT_MAX_Z = 20;
     private static final int FOOT_HEIGHT = 4;     // floor layer up to the labels
 
     private NotesGallery() {
@@ -190,6 +207,42 @@ public final class NotesGallery {
         spawnLabel(level, new BlockPos(x0 + 9, fy + 2, z0 + 4 * SPACING),
                 "Voice Pedestals — tap to cycle your layer's voice within that family (Soundforge only)");
 
+        // Row 6: what a live band needs, with a song on the desk.
+        int zs = z0 + 5 * SPACING;
+        BlockPos desk = new BlockPos(x0 + 9, fy + 1, zs);
+        placeLabelled(level, desk, NeroNotesBlocks.STAGE_DESK.get().defaultBlockState(),
+                "Stage Desk — put disks on it, join the band, pick a part and play");
+        if (level.getBlockEntity(desk) instanceof StageDeskBlockEntity stage) {
+            stage.disks().setItem(0, CustomDiskItem.createStack(NeroNotesItems.CUSTOM_DISK.get(), new DiskContents(
+                    DemoScores.song(), "Starlight Parade", new UUID(0L, 0L), "", true, VoiceFamily.HIGH_LEAD.id())));
+        }
+        for (int part = 1; part <= Song.PARTS; part++) {
+            level.setBlockAndUpdate(new BlockPos(x0 + 8 - 2 * part, fy + 1, zs), NeroNotesBlocks.STAGE_MONITOR.get()
+                    .defaultBlockState().setValue(StageMonitorBlock.PART, part));
+            level.setBlockAndUpdate(new BlockPos(x0 + 9 + 2 * part, fy + 1, zs), NeroNotesBlocks.BEAT_LIGHT.get()
+                    .defaultBlockState().setValue(BeatLightBlock.FOLLOW, part)
+                    .setValue(BeatLightBlock.COLOR, BEAT_COLOURS[part - 1]));
+        }
+        spawnLabel(level, new BlockPos(x0 + 3, fy + 2, zs), "Stage Monitors — use one to take its part");
+        spawnLabel(level, new BlockPos(x0 + 14, fy + 2, zs),
+                "Beat Lights — flash with the beat or with one part, in any dye colour");
+        placeLabelled(level, new BlockPos(x0 + 19, fy + 1, zs), NeroNotesBlocks.CUE_BOX.get().defaultBlockState(),
+                "Cue Box — redstone in time with the stage");
+
+        // Row 7: the seven instruments on a wall, one under each other family of the row above it.
+        int column = 0;
+        for (RegistrationProvider.RegistryEntry<Item> instrument : NeroNotesItems.INSTRUMENTS.values()) {
+            BlockPos wall = new BlockPos(x0 + column * SPACING, fy + 1, z0 + 6 * SPACING + 1);
+            level.setBlockAndUpdate(wall, rim);
+            level.setBlockAndUpdate(wall.above(), rim);
+            ItemFrame frame = new ItemFrame(level, wall.above().north(), Direction.NORTH);
+            ItemStack stack = new ItemStack(instrument.get());
+            frame.setItem(stack, false);
+            level.addFreshEntity(frame);
+            spawnLabel(level, wall.above(2), stack.getHoverName().getString());
+            column++;
+        }
+
         String demo = switch (started) {
             case OK -> "The Resonator is playing the looping demo beat on your 'gallery' channel — "
                     + "the matching Resonant Blocks flare in time.";
@@ -200,7 +253,7 @@ public final class NotesGallery {
         source.sendSuccess(() -> Component.literal("Built the NeroNotes gallery: 7 Resonant Blocks "
                 + "(one per voice family), a Resonator with the looping demo score, the Harmonic Gate, "
                 + "transport lectern, Disk Press, Publish Lectern, Disk Exchanger, 4 pattern walls and "
-                + "7 voice pedestals — all labelled. " + demo
+                + "7 voice pedestals, the stage blocks and the 7 instruments — all labelled. " + demo
                 + " Re-run to rebuild in place; '/neronotes gallery clear' removes it."), false);
         return 1;
     }
@@ -255,6 +308,9 @@ public final class NotesGallery {
         for (ArmorStand stand : level.getEntitiesOfClass(ArmorStand.class, box)) {
             stand.discard();
             removed++;
+        }
+        for (ItemFrame frame : level.getEntitiesOfClass(ItemFrame.class, box)) {
+            frame.discard();
         }
         return removed;
     }

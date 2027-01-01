@@ -5,10 +5,45 @@ All notable changes to **NeroNotes** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.15.0] - 2027-01-01
+
+### Added
+
+- **Seven instruments** to hold and play with your number keys: Void Bass, Pulse Keytar, Crystal Harp, Plasma Drums, Grav
+  Pad, Reactor Horn and Nebula Synth. Every key is a note of the scale you chose, and the arrow keys change octave and scale.
+- **Stage Desk**: put in up to five pressed disks, take one of four parts each and play the song together. Notes fall towards a
+  line, and each one you hit is judged. The stage plays the parts nobody took. Speed from 50% to 150%.
+- **Jam mode**: choose a key and a tempo and make music up. You hear the others exactly one bar later, so the band stays in
+  time on any connection.
+- **Concerts**: villagers, wandering traders and NeroColonies' Nerans walk over, bob to the beat, clap and cheer, and go home
+  afterwards. Datapacks can add others through the entity tag `neronotes:audience`.
+- **Stage Monitors** to choose your part, **Beat Lights** in any colour that flash with the beat or a part, and the **Cue Box**,
+  which gives a redstone signal on a beat, a bar or the end of a song.
+- Optional tips for a band when a mod provides money (`concert.tip_amount`, off by default).
+- `/neronotes band accept` and `/neronotes band leave`.
+- Five new quests in the Resonance chapter and five trophies for NeroTrophies.
+- The companion app can read your stages (link schema 2, section `stages`).
+- Settings `concert.crowd_enabled`, `concert.max_listeners`, `concert.listener_range`, `client.volume.crowd` and
+  `client.reduced_effects`.
+- The gallery has a row for live bands and one for the instruments, and the demo world has a Live Stage.
+- Wiki pages Instruments, and Live Bands and Concerts, with pictures.
+
+### Changed
+
+- Every voice now has its own samples instead of borrowed Minecraft sounds. Songs you already made keep their notes.
+- Plasma Kick is a whole drum kit: its low, middle and high notes are kick, snare and hi-hat.
+- The privacy notice covers Stage Desks: a desk remembers its owner, and nothing is kept about who plays or listens.
+- Requires Neroland Core 1.41.1.
+- Builds against NeroEconomy 0.16.0.
+- Updated the Neroland build plugins to 0.6.3, and NeoForge and Forge to their latest builds.
+- Crashes that only follow from another mod's failed start are no longer reported as NeroNotes errors.
 
 ### Fixed
 
+- All voices are in tune with each other. Before, the same note could sound higher or lower from one voice to the next.
+- The highest and lowest notes of a voice no longer all sound the same.
+- The message of an empty library no longer runs out of the Disk Exchanger's list.
+- For contributors: builds no longer need the `maven.kikugie.dev` server.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [0.14.0] - 2026-12-28

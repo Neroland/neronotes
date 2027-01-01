@@ -9,7 +9,7 @@ NeroNotes actually consumes — verified against the source — and how the depe
 The compiled-against Core version lives in `gradle.properties`:
 
 ```properties
-nerolandcore_version=1.39.2
+nerolandcore_version=1.41.1
 ```
 
 **The manifest version ranges are DERIVED from that property — never hardcoded.** A hardcoded
@@ -48,15 +48,15 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 
 ### `data` — saved-data recovery and player-data erasure
 
-- **`SavedDataRecovery`** — every one of NeroNotes' four `SavedData` stores loads through
+- **`SavedDataRecovery`** — every one of NeroNotes' five `SavedData` stores loads through
   `SavedDataRecovery.get(...)` and refreshes backups with `backupNow(...)` after purges. A direct
   `getDataStorage().computeIfAbsent` is a review failure here. The stores:
   `signal/ChannelStore` (`neronotes:channels`), `library/LibraryStore` (`neronotes:library`),
-  `soundforge/SoundforgeSessionStore` (`neronotes:soundforge_sessions`) and
-  `data/ActivityStore` (`neronotes:activity`).
+  `soundforge/SoundforgeSessionStore` (`neronotes:soundforge_sessions`),
+  `data/ActivityStore` (`neronotes:activity`) and `band/StageStore` (`neronotes:stages`: a desk's random id and its owner).
 - **`PlayerDataErasure`** — `data/NeroNotesData` registers one eraser at init step 7 (early on
   purpose), purging library authorship (sever the link, keep the work), Soundforge sessions,
-  channels + trust entries, the activity record and live subscriptions.
+  channels + trust entries, the activity record, the ownership of Stage Desks, and live subscriptions and bands.
   `/neronotes data erase-me confirm` calls `PlayerDataErasure.erase(...)` — the full Neroland
   fan-out, same as Core's `/neroland data eraseme`.
 - **`ErasureConformance`** — runs in the test suite
@@ -67,8 +67,8 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 
 - **`ConfigSchema` / `ConfigManager` / `ConfigValue`** — `config/NeroNotesConfig` registers the
   full schema (written to `config/neronotes.properties`). Every gameplay key is
-  server-authoritative; the only client-local keys are the telemetry opt-out, per-voice-family
-  volumes, glow intensity and mute-other-bases.
+  server-authoritative; the only client-local keys are the telemetry opt-out, the volumes, glow
+  intensity, mute-other-bases and reduced effects.
 
 ### `event` — threshold events
 
@@ -81,11 +81,26 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 ### `progression` — record gates
 
 - **`ProgressionGates.open(MinecraftServer, UUID, Identifier)`** (Core 1.15.0, offline-capable) —
-  `integration/NotesMilestones` opens the two player-scope **record** gates shipped under
-  `data/neronotes/neroland_gates/`: `neronotes:first_publish` (from `LibraryService.publishHeldDisk`,
+  `integration/NotesMilestones` opens the player-scope **record** gates shipped under
+  `data/neronotes/neroland_gates/`, among them `neronotes:first_publish` (from `LibraryService.publishHeldDisk`,
   or the `approve` command when operator approval is on) and `neronotes:first_broadcast` (from
-  `ResonanceService.subscribe`, for the channel owner, when a non-owner listens). Neither has
-  `requires`; neither is ever checked — `isOpen`/`tryOpen` are not called anywhere.
+  `ResonanceService.subscribe`, for the channel owner, when a non-owner listens), and since 0.15.0 `first_song`, `played_together`, `flawless`, `first_concert` and `full_house`
+  (from `band/Stage`). None has `requires`; none is ever checked — `isOpen`/`tryOpen` are not called anywhere.
+
+### `economy` — tips
+
+- **`CurrencyApi`** — `band/Stage.tip` moves one tip from a listener to the band in equal shares. Off while
+  `concert.tip_amount` is 0 or no mod provides money.
+
+### `telemetry` — crashes other mods started
+
+- **`RegistrationKnockOn`** (Core 1.40.0) — `SentryLogAppender` observes each error and `NeroNotesTelemetry` drops the ones that
+  only follow from another mod's failed start.
+
+### Trophies
+
+- `data/neronotes/neroland_trophies/` holds five trophies for NeroTrophies, read through Core's trophy registry. They follow the
+  record gates above.
 
 ### `machine` / `energy` / `platform` — the powered machine seam
 
@@ -114,7 +129,7 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 
 - **`NeroLinkRegistry`, `LinkSnapshotProvider`, `LinkActionHandler`, `LinkActionResult`,
   `LinkModuleInfo`, `LinkEvent`** — the five-class module in `link/` (init step 11, last, in
-  try/catch): sections `library` / `disks` / `channels` / `now_playing`, actions `play` /
+  try/catch): sections `library` / `disks` / `channels` / `now_playing` / `stages` (schema 2), actions `play` /
   `stop`, events `now_playing` (owner-scoped) and `library` (broadcast, counts only). Both
   `register*` calls take two arguments (provider + `LinkModuleInfo`).
 
@@ -143,7 +158,7 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 - **Core's menu helpers** — `menu/MenuOpener` is NeroNotes' own seam (Paper-hybrid-safe
   `openMenu` wrapper); every menu opens through it.
 - **`progression.ProgressionGates` as a check / `CoreGates`** — NeroNotes checks no progression
-  gates (the two record gates above are written, never read). The `neronotes:soundforge` gate
+  gates (the record gates above are written, never read). The `neronotes:soundforge` gate
   (requiring Core's Industrial Power) shipped through Stage 10 and was removed on 2026-08-15 for
   standalone-first play, following Nerotech: entering the Soundforge needs only a charged
   Harmonic Gate.

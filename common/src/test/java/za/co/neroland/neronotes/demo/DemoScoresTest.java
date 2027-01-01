@@ -13,6 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import za.co.neroland.neronotes.score.Score;
+import za.co.neroland.neronotes.band.Song;
 import za.co.neroland.neronotes.score.ScoreCodec;
 import za.co.neroland.neronotes.voice.VoiceDefinition;
 import za.co.neroland.neronotes.voice.VoiceFamily;
@@ -45,6 +46,18 @@ class DemoScoresTest {
                     assertTrue(voice.inBand(note.pitch()), layer.voiceId() + " " + note.pitch());
                 }
             }
+        }
+    }
+
+    @Test
+    void theDemoSongGivesFourPlayersEnoughToDo() {
+        Song song = Song.of(DemoScores.song(), 100);
+        assertEquals(4, song.playable());
+        assertTrue(song.lengthMs() > 30_000 && song.lengthMs() < 60_000);
+        VoiceRegistry voices = voices();
+        for (Score.Layer layer : DemoScores.song().layers()) {
+            VoiceDefinition voice = voices.lookup(layer.voiceId()).orElseThrow();
+            layer.notes().forEach(note -> assertTrue(voice.inBand(note.pitch()), layer.voiceId() + " " + note.pitch()));
         }
     }
 

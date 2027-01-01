@@ -72,6 +72,65 @@ public final class NeroNotesBlocks {
                             *///?}
                             .lightLevel(state -> state.getValue(ResonatorBlock.PLAYING) ? 9 : 2)));
 
+    /** The Stage Desk: holds a band's disks and runs its songs and jams (see {@code band/Stage}). */
+    public static final RegistrationProvider.RegistryEntry<Block> STAGE_DESK =
+            BLOCKS.register("stage_desk", key -> new StageDeskBlock(
+                    BlockBehaviour.Properties.of()
+                            .setId(key)
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(1.8f, 6.0f)
+                            .noOcclusion()
+                            //? if >=26.4 {
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
+                            .lightLevel(state -> state.getValue(StageDeskBlock.PLAYING) ? 9 : 4)));
+
+    /** The Stage Monitor: marks where a part is played. */
+    public static final RegistrationProvider.RegistryEntry<Block> STAGE_MONITOR =
+            BLOCKS.register("stage_monitor", key -> new StageMonitorBlock(
+                    BlockBehaviour.Properties.of()
+                            .setId(key)
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(1.5f, 6.0f)
+                            .noOcclusion()
+                            //? if >=26.4 {
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
+                            .lightLevel(state -> 3)));
+
+    /** The Beat Light: a stage lamp that every client flashes in time with what it hears. */
+    public static final RegistrationProvider.RegistryEntry<Block> BEAT_LIGHT =
+            BLOCKS.register("beat_light", key -> new BeatLightBlock(
+                    BlockBehaviour.Properties.of()
+                            .setId(key)
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(1.5f, 6.0f)
+                            .noOcclusion()
+                            //? if >=26.4 {
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
+                            .lightLevel(state -> state.getValue(BeatLightBlock.LIT) ? 12 : 1)));
+
+    /** The Cue Box: redstone in time with a stage. */
+    public static final RegistrationProvider.RegistryEntry<Block> CUE_BOX =
+            BLOCKS.register("cue_box", key -> new CueBoxBlock(
+                    BlockBehaviour.Properties.of()
+                            .setId(key)
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(1.5f, 6.0f)
+                            //? if >=26.4 {
+                            .sound(BlockSoundSets.NETHERITE_BLOCK)
+                            //?} else {
+                            /*.sound(SoundType.NETHERITE_BLOCK)
+                            *///?}
+                            .lightLevel(state -> state.getValue(CueBoxBlock.POWERED) ? 8 : 2)));
+
     /**
      * The Harmonic Gate — the Core-powered anchor into the Soundforge
      * (Stage 4; see {@code entity/HarmonicGateBlockEntity}). Blast-resistant

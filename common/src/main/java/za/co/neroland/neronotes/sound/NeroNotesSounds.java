@@ -12,10 +12,9 @@ import za.co.neroland.neronotes.NeroNotesCommon;
  * {@code RegistrationProvider.attach(bus)} on NeoForge/Forge; Fabric
  * registers eagerly when {@link #init()} class-loads this).
  *
- * <p><strong>0.1.0 ships no {@code .ogg} files.</strong> Every event is
- * aliased to a <em>vanilla</em> sound in
- * {@code assets/neronotes/sounds.json} ({@code "type": "event"}), so real
- * audio later is a pure resource change and the jar stays small. The mapping
+ * <p>The recordings are our own, synthesised by {@code tools/gen_sounds.py} with a known root note each (see
+ * {@code voice.VoiceDefinition#play}). The events here hold one sample of each voice, for {@code /playsound} and other
+ * mods; the engine plays the single samples ({@code voice.<name>.<root>}) by id, which needs no registration. The mapping
  * from voice ids to these events is data-driven in
  * {@code assets/neronotes/voices/default.json} — see
  * {@code voice/VoiceRegistry}.</p>

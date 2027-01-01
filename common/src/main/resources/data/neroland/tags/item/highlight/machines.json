@@ -6,6 +6,22 @@
       "required": false
     },
     {
+      "id": "neronotes:stage_desk",
+      "required": false
+    },
+    {
+      "id": "neronotes:stage_monitor",
+      "required": false
+    },
+    {
+      "id": "neronotes:beat_light",
+      "required": false
+    },
+    {
+      "id": "neronotes:cue_box",
+      "required": false
+    },
+    {
       "id": "neronotes:harmonic_gate",
       "required": false
     },

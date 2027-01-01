@@ -118,6 +118,23 @@ public final class NeroNotesConfig {
             "exchanger.library_copy_price", 25, 0, 1000, true,
             "Credits one Disk Exchanger library copy costs when NeroEconomy is installed (0 = free). The composer receives the price less NeroEconomy's transfer fee; copies of anonymous, erased-author or your own entries pay the whole price to the Reserve. Ignored without NeroEconomy.");
 
+    /** Whether villagers and others come to listen to a concert. */
+    public static final ConfigValue<Boolean> CONCERT_CROWD = SCHEMA.bool(
+            "concert.crowd_enabled", true, true,
+            "Villagers, wandering traders and NeroColonies' Nerans near a concert walk over to listen, and go home afterwards.");
+
+    public static final ConfigValue<Integer> CONCERT_LISTENERS = SCHEMA.intRange(
+            "concert.max_listeners", 24, 0, 64, true,
+            "The most listeners one concert can have.");
+
+    public static final ConfigValue<Integer> CONCERT_RANGE = SCHEMA.intRange(
+            "concert.listener_range", 32, 8, 64, true,
+            "How far away, in blocks, somebody may be to come to a concert.");
+
+    public static final ConfigValue<Integer> CONCERT_TIP = SCHEMA.intRange(
+            "concert.tip_amount", 0, 0, 1000, true,
+            "Credits one tip at a Stage Desk gives the band, shared evenly (0 = no tips). Needs a mod that provides currency, such as NeroEconomy.");
+
     /** Retention window in days for the inactive-player purge (Stage 7). 0 disables the sweep. */
     public static final ConfigValue<Integer> RETENTION_DAYS = SCHEMA.intRange(
             "data.retention_days", 365, 0, 3650, true,
@@ -136,7 +153,7 @@ public final class NeroNotesConfig {
     // ------------------------------------------------------------------
     // Client-local keys (serverAuthoritative = false) — EXACTLY these:
     // telemetryEnabled, per-voice-family volume, glow intensity,
-    // mute other players' bases.
+    // mute other players' bases, reduced effects.
     // ------------------------------------------------------------------
 
     /** Crash telemetry — on by default, client-local opt-out (never server-synced). See PRIVACY.md. */
@@ -178,6 +195,15 @@ public final class NeroNotesConfig {
     public static final ConfigValue<Double> VOLUME_SYNTH_TEXTURE = SCHEMA.doubleRange(
             "client.volume.synth_texture", 1.0, 0.0, 1.0, false,
             "Client volume multiplier for the synth-texture voice family.");
+
+    public static final ConfigValue<Double> VOLUME_CROWD = SCHEMA.doubleRange(
+            "client.volume.crowd", 1.0, 0.0, 1.0, false,
+            "Client volume multiplier for a crowd's clapping and cheering.");
+
+    /** Steady stage lights instead of flashing ones. */
+    public static final ConfigValue<Boolean> REDUCED_EFFECTS = SCHEMA.bool(
+            "client.reduced_effects", false, false,
+            "Beat Lights near you shine steadily instead of flashing (client-local).");
 
     /** Neon edge-light glow intensity (Stage 3 visuals). */
     public static final ConfigValue<Double> GLOW_INTENSITY = SCHEMA.doubleRange(

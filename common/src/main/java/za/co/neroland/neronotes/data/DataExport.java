@@ -103,6 +103,7 @@ public final class DataExport {
         boolean empty = !out.getAsJsonObject("activity").get("recorded").getAsBoolean()
                 && out.getAsJsonArray("channels_owned").isEmpty()
                 && out.getAsJsonArray("channel_trust_memberships").isEmpty()
+                && (!out.has("stage_desks_owned") || out.get("stage_desks_owned").getAsInt() == 0)
                 && !out.getAsJsonObject("soundforge_session").get("present").getAsBoolean()
                 && out.getAsJsonArray("published_library_entries").isEmpty();
         if (empty) {
@@ -146,6 +147,10 @@ public final class DataExport {
             owned.add(row);
         }
         root.add("channels_owned", owned);
+
+        // Stage Desks the subject owns: a count, because nothing else is stored about them.
+        root.addProperty("stage_desks_owned",
+                za.co.neroland.neronotes.band.StageStore.get(server).desksOf(subject));
 
         // Channels the subject is trusted on (the owner's identity is omitted —
         // it is another player's personal data).

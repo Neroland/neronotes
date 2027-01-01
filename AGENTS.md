@@ -87,8 +87,8 @@
   Stages 0–2: Core wiring, `platform/` seams,
   `config/NeroNotesConfig`, `telemetry/NeroNotesTelemetry` + `PRIVACY.md`, `menu/MenuOpener`,
   own channel `neronotes:main`, numbered `init()`; versioned `score/Score` + `ScoreCodec`;
-  data-driven `voice/VoiceRegistry` + `sound/NeroNotesSounds` — **no `.ogg` ships**, vanilla sound
-  aliases only; the server-side resonance signal in `signal/` — owner-scoped channels persisted in
+  data-driven `voice/VoiceRegistry` + `sound/NeroNotesSounds` — until 0.15.0 vanilla sound
+  aliases, since then the mod's own samples; the server-side resonance signal in `signal/` — owner-scoped channels persisted in
   `ChannelStore` behind Core's `SavedDataRecovery`, `ChannelAccess` authorisation (**proximity is
   never permission**), the `ChannelConcurrencyGuard` audio-spam cap, `ResonanceService`, and the
   tiny `ResonanceNotePayload`/`ResonanceTransportPayload` wired per loader). Stage 3 adds
@@ -272,13 +272,14 @@
   `wiki/Companion-Link-Module.md`.
 - Mod id: **`neronotes`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neronotes`. Author: **Neroland**.
-- Version: **0.14.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.2). 0.14.0 finishes the
+- Version: **0.15.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.41.1). 0.15.0 adds live bands
+  (see "Live bands") and the mod's own samples. 0.14.0 finishes the
   block textures in the Neroland block style. 0.13.0 adds
   `demo/NeroNotesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; music in `demo/DemoScores`,
   tested). Its Resonator's channel belongs to a made-up id and its library rows have no author; keep the Resonator at
   least 16 blocks from every neighbouring plot. Check it with `:fabric:26.4.1:captureDemo`. 0.11.0 adds
   Minecraft 26.4 (NeoForge, Fabric and Forge). 0.5.0 ships the NeroQuests quest pack
-  (`data/neronotes/neroquests/`, chapter `resonance`, 11 quests, inert data — NO dependency on
+  (`data/neronotes/neroquests/`, chapter `resonance`, 16 quests since 0.15.0, inert data — NO dependency on
   NeroQuests in any form) and two player-scope **record** gates in `data/neronotes/neroland_gates/`
   (`first_publish`, `first_broadcast`), opened via `integration/NotesMilestones` →
   `ProgressionGates.open(server, uuid, gate)` (Core 1.15.0, offline-capable) from
@@ -301,6 +302,25 @@
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
   and Fabric** → **60 cells**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
+
+## Live bands (0.15.0)
+
+- **Sounds come from `tools/gen_sounds.py`** (numpy and vorbis-tools, `--check`): one sample every few semitones per voice, so a note is
+  never bent far. Edit the Python, never an `.ogg`. `voice/` picks the sample; a new voice needs its samples there.
+- **`instrument/` and most of `band/` are pure** (`Song`, `StageClock`, `JamClock`, `StageTime`, `Grade`, `Tally`, `Applause`,
+  `CrowdRules`) and unit-tested. `band/Stage` is the world side of one desk, `Stages` the live ones, `Crowd` the audience.
+- **The server's clock leads.** A player hears their own note at once; the server judges it by the song time they pressed it at,
+  within `Grade.WINDOW_MS`, and passes it to listeners about half a second later. In a jam it sounds one bar later. Never send a
+  note to play "now".
+- **One player fact is stored**: who owns a desk (`band/StageStore`, `neronotes:stages`, a random desk id and a UUID, never a
+  place). Erased, exported as a count, and purged with the rest. Members, scores, invitations, audiences and who tipped are memory
+  only; never save, log or show who paid.
+- **Listeners are ordinary mobs** in the tag `neronotes:audience`. They are steered by walk targets only, never teleported or
+  tagged, and always walk home.
+- **The Cue Box is the tie to other mods** (redstone). Do not add an API for lights or effects.
+- **Art**: `tools/gen_band_assets.py` (`--check`) writes the band blocks' and instruments' models, textures and data. Edit the Python.
+- **Checks**: `:fabric:26.4.1:testBands` (`NN_BANDS=stage|concert`) plays a song in a real client; `tools/duo_bands.py` runs two
+  clients with a slow connection between them. Run them after a change to timing, the HUD or the crowd.
 
 ## Working rules
 

@@ -22,11 +22,19 @@ public final class NeoForgeNetworkPlatform implements NetworkPlatform {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayer(player, payload);
+        // NeoForge throws for somebody whose game has no such payload.
+        if (player.connection.hasChannel(payload.type())) {
+            PacketDistributor.sendToPlayer(player, payload);
+        }
     }
 
     @Override
     public void sendToServer(CustomPacketPayload payload) {
+        // Keys work on any server, also on one without this mod.
+        var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+        if (connection == null || !connection.hasChannel(payload.type())) {
+            return;
+        }
         //? if >=1.21.6 {
         ClientPacketDistributor.sendToServer(payload);
         //?} else {

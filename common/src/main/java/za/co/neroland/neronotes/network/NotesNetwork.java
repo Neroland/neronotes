@@ -12,6 +12,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.band.NotePlay;
+import za.co.neroland.neronotes.band.Stages;
 import za.co.neroland.neronotes.score.Score;
 import za.co.neroland.neronotes.score.ScoreCodec;
 import za.co.neroland.neronotes.score.ScoreFormatException;
@@ -136,6 +138,32 @@ public final class NotesNetwork {
         SERVERBOUND.add(new ServerboundPayloadSpec<>(
                 ExchangerActionPayload.TYPE, ExchangerActionPayload.STREAM_CODEC,
                 ExchangerServerHandlers::handleAction));
+        // 0.15.0: instruments.
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                PerformerNotePayload.TYPE, PerformerNotePayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().performerNote(payload)));
+        SERVERBOUND.add(new ServerboundPayloadSpec<>(
+                PlayNotePayload.TYPE, PlayNotePayload.STREAM_CODEC, NotePlay::onNote));
+        // 0.15.0: stages.
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                StageStatePayload.TYPE, StageStatePayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().stage(payload)));
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                StageScorePayload.TYPE, StageScorePayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().score(payload)));
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                StageHitPayload.TYPE, StageHitPayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().hit(payload)));
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                JamEchoPayload.TYPE, JamEchoPayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().echo(payload)));
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                DeskPlayersPayload.TYPE, DeskPlayersPayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().deskPlayers(payload)));
+        SERVERBOUND.add(new ServerboundPayloadSpec<>(
+                PlayHitPayload.TYPE, PlayHitPayload.STREAM_CODEC, Stages::onHit));
+        SERVERBOUND.add(new ServerboundPayloadSpec<>(
+                JamNotePayload.TYPE, JamNotePayload.STREAM_CODEC, Stages::onJamNote));
         NeroNotesCommon.LOGGER.debug(
                 "[NeroNotes] network channel {} declared {} clientbound / {} serverbound payload(s)",
                 CHANNEL_ID, CLIENTBOUND.size(), SERVERBOUND.size());

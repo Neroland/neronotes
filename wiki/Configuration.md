@@ -5,7 +5,7 @@ Core's config framework (validated, hot-reloadable, synced).
 
 **Server-authoritative vs. client-local.** Every gameplay key is **server-authoritative**: in
 multiplayer the server's values win, and clients never decide what they may play, publish or own.
-The only **client-local** keys are the four audio-comfort/privacy ones at the bottom — those are
+The only **client-local** keys are the comfort and privacy ones at the bottom — those are
 yours on your own machine and the server never overrides them.
 
 ## Server-authoritative keys
@@ -51,6 +51,17 @@ yours on your own machine and the server never overrides them.
 | `exchanger.enabled` | `true` | Whether the Disk Exchanger machine is enabled. |
 | `exchanger.library_copy_price` | `25` | Credits one library copy costs when NeroEconomy is installed (0 = free). |
 
+### Concerts
+
+See [Live bands and concerts](Live-Bands-and-Concerts.md#concerts).
+
+| Key | Default (range) | Meaning |
+| --- | --- | --- |
+| `concert.crowd_enabled` | `true` | Whether villagers and others who like music come to concerts. |
+| `concert.max_listeners` | `24` (0–64) | The most listeners one stage draws. |
+| `concert.listener_range` | `32` (8–64) | How far from the stage they come, in blocks. |
+| `concert.tip_amount` | `0` (0–1000) | Credits one tip costs, shared evenly by the band. `0` turns tips off. Needs a mod that provides money, such as NeroEconomy. |
+
 ### Data protection
 
 | Key | Default (range) | Meaning |
@@ -66,7 +77,7 @@ yours on your own machine and the server never overrides them.
 
 ## Client-local keys
 
-Exactly four kinds, and no more — audio comfort and the crash-reporting opt-out:
+Comfort and the crash-reporting opt-out, and nothing else:
 
 | Key | Default (range) | Meaning |
 | --- | --- | --- |
@@ -78,5 +89,7 @@ Exactly four kinds, and no more — audio comfort and the crash-reporting opt-ou
 | `client.volume.glassy_pluck` | `1.0` (0–1) | Volume multiplier for the Glassy Pluck voice family. |
 | `client.volume.percussion` | `1.0` (0–1) | Volume multiplier for the Percussion voice family. |
 | `client.volume.synth_texture` | `1.0` (0–1) | Volume multiplier for the Synth Texture voice family. |
+| `client.volume.crowd` | `1.0` (0–1) | Volume of clapping and cheering at concerts. |
+| `client.reduced_effects` | `false` | Beat Lights shine steadily instead of flashing. |
 | `client.glow_intensity` | `1.0` (0–1) | Intensity of the neon edge-light flare on Resonant Blocks and Resonators. |
 | `client.mute_other_bases` | `false` | Mute playback from channels owned by other players — the shared-server comfort switch. A local audio preference only; it grants and removes no permissions. |

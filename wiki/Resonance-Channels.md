@@ -2,8 +2,7 @@
 
 The **resonance signal** is how NeroNotes carries music around a base: emitters broadcast note and
 transport events (`note_on`, and `play` / `stop` / `seek`) on a **channel**, and nearby listeners
-hear them rendered client-side from the mod's registered sounds (all of which alias vanilla sound
-events in this release — no custom audio ships yet). Music is data, not audio — the server never
+hear them rendered client-side from the mod's registered sounds. Music is data, not audio — the server never
 streams sound. Note lengths are carried in every score, but this release voices notes as
 `note_on` one-shots; sustained `note_off` pairs are a later release.
 

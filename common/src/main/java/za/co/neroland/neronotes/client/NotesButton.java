@@ -25,6 +25,15 @@ public class NotesButton extends Button {
         this.selected = selected;
     }
 
+    /** Shows or hides the button. */
+    public void show(boolean shown) {
+        //? if >=26.4 {
+        setVisible(shown);
+        //?} else {
+        /*this.visible = shown;
+        *///?}
+    }
+
     //? if >=26.1 {
     @Override
     //? if >=26.4 {

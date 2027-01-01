@@ -1,6 +1,7 @@
 package za.co.neroland.neronotes.link;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -17,6 +18,11 @@ import net.minecraft.world.item.ItemStack;
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.band.Stage;
+import za.co.neroland.neronotes.band.StagePhase;
+import za.co.neroland.neronotes.band.StageSummary;
+import za.co.neroland.neronotes.band.Stages;
+import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
 import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.item.CustomDiskItem;
 import za.co.neroland.neronotes.item.DiskContents;
@@ -52,7 +58,8 @@ public final class NotesLinkSnapshots implements LinkSnapshotProvider {
             NotesLinkModule.SECTION_LIBRARY,
             NotesLinkModule.SECTION_DISKS,
             NotesLinkModule.SECTION_CHANNELS,
-            NotesLinkModule.SECTION_NOW_PLAYING);
+            NotesLinkModule.SECTION_NOW_PLAYING,
+            NotesLinkModule.SECTION_STAGES);
 
     @Override
     public String moduleId() {
@@ -84,6 +91,7 @@ public final class NotesLinkSnapshots implements LinkSnapshotProvider {
                 case NotesLinkModule.SECTION_DISKS -> disks(server, playerId);
                 case NotesLinkModule.SECTION_CHANNELS -> channels(server, playerId, false);
                 case NotesLinkModule.SECTION_NOW_PLAYING -> channels(server, playerId, true);
+                case NotesLinkModule.SECTION_STAGES -> stages(server, playerId);
                 default -> new JsonObject();   // Unknown section: nothing to say.
             };
         } catch (RuntimeException e) {
@@ -258,6 +266,46 @@ public final class NotesLinkSnapshots implements LinkSnapshotProvider {
             row.addProperty("trusted_count", channel.trusted().size());
         }
         rows.add(row);
+    }
+
+    // --- stages --------------------------------------------------------------
+
+    /** The requester's own loaded desks, then the desk of the band they are in when that is somebody else's. */
+    private static JsonObject stages(MinecraftServer server, UUID playerId) {
+        JsonObject root = envelope(server, playerId);
+        JsonArray rows = new JsonArray();
+        for (StageDeskBlockEntity desk : Stages.ownedBy(playerId)) {
+            rows.add(stageRow(desk.view(true)));
+        }
+        Stage playing = Stages.of(playerId);
+        if (playing != null && !playing.desk().owns(playerId)) {
+            rows.add(stageRow(playing.desk().view(false)));
+        }
+        root.add("stages", rows);
+        return root;
+    }
+
+    /** One stage. The tips are the owner's business, so only the owner's row has them. */
+    static JsonObject stageRow(StageSummary stage) {
+        JsonObject row = new JsonObject();
+        row.addProperty("id", stage.id());
+        row.addProperty("role", stage.own() ? "owner" : "band");
+        row.addProperty("mode", stage.mode().name().toLowerCase(Locale.ROOT));
+        row.addProperty("state", stage.phase().name().toLowerCase(Locale.ROOT));
+        row.addProperty("open", stage.open());
+        row.addProperty("concert", stage.concert());
+        row.addProperty("songs", stage.songs());
+        row.addProperty("players", stage.players());
+        if (!stage.title().isEmpty()) {
+            row.addProperty("song", stage.title());
+        }
+        if (stage.concert() && stage.phase() != StagePhase.IDLE) {
+            row.addProperty("applause", stage.applause());
+        }
+        if (stage.own()) {
+            row.addProperty("tips", stage.tips());
+        }
+        return row;
     }
 
     // --- helpers ------------------------------------------------------------

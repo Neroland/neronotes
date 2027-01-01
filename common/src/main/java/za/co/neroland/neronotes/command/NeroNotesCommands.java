@@ -19,6 +19,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import za.co.neroland.nerolandcore.data.PlayerDataErasure;
+import za.co.neroland.neronotes.band.Stage;
+import za.co.neroland.neronotes.band.Stages;
 import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.data.DataExport;
 import za.co.neroland.neronotes.integration.NotesMilestones;
@@ -93,6 +95,11 @@ public final class NeroNotesCommands {
                         .then(Commands.literal("soundforge")
                                 .then(Commands.literal("return")
                                         .executes(ctx -> soundforgeReturn(ctx.getSource()))))
+                        .then(Commands.literal("band")
+                                .then(Commands.literal("accept")
+                                        .executes(ctx -> band(ctx.getSource(), true)))
+                                .then(Commands.literal("leave")
+                                        .executes(ctx -> band(ctx.getSource(), false))))
                         .then(Commands.literal("library")
                                 .then(Commands.literal("browse")
                                         .executes(ctx -> browse(ctx.getSource(), 1))
@@ -131,6 +138,27 @@ public final class NeroNotesCommands {
                                         .executes(ctx -> eraseMeWarn(ctx.getSource()))
                                         .then(Commands.literal("confirm")
                                                 .executes(ctx -> eraseMeConfirm(ctx.getSource()))))));
+    }
+
+    /** Joins the band that invited the player, or leaves the one they are in. */
+    private static int band(CommandSourceStack source, boolean accept) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendSystemMessage(Component.translatable("neronotes.command.player_only"));
+            return 0;
+        }
+        Stage stage = accept ? Stages.inviting(player) : Stages.of(player.getUUID());
+        String refused = "neronotes.command.band.nothing";
+        if (stage != null && accept) {
+            refused = stage.join(player);
+        } else if (stage != null) {
+            stage.leave(player.getUUID());
+            refused = null;
+        }
+        if (refused != null) {
+            player.sendSystemMessage(Component.translatable(refused));
+        }
+        return refused == null ? 1 : 0;
     }
 
     private static int soundforgeReturn(CommandSourceStack source) {

@@ -19,7 +19,9 @@ public final class FabricNetworkPlatform implements NetworkPlatform {
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
         //? if >=1.20.5 {
-        ServerPlayNetworking.send(player, payload);
+        if (ServerPlayNetworking.canSend(player, payload.type())) {
+            ServerPlayNetworking.send(player, payload);
+        }
         //?} else {
         /*var id = payload.type().id();
         if (!ServerPlayNetworking.canSend(player, id)) {

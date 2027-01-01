@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 //?}
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 
 import za.co.neroland.neronotes.menu.DiskExchangerMenu;
@@ -282,8 +283,11 @@ public class DiskExchangerScreen extends AbstractContainerScreen<DiskExchangerMe
 
         List<LibraryPagePayload.PageEntry> rows = entries();
         if (rows.isEmpty()) {
-            g.text(font, Component.translatable("neronotes.exchanger.empty"),
-                    lx + 4, ly + 4, SUBTLE, false);
+            int line = ly + 4;
+            for (FormattedCharSequence text : font.split(Component.translatable("neronotes.exchanger.empty"), LIST_W - 8)) {
+                g.text(font, text, lx + 4, line, SUBTLE, false);
+                line += font.lineHeight + 1;
+            }
             return;
         }
         for (int i = 0; i < VISIBLE_ROWS; i++) {

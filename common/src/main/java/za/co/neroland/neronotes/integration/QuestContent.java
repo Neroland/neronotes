@@ -73,6 +73,21 @@ public final class QuestContent {
     /** {@link NotesMilestones#FIRST_BROADCAST} as a datapack-friendly string. */
     public static final String GATE_FIRST_BROADCAST = "neronotes:first_broadcast";
 
+    /** The player finished their part of a song on a stage. */
+    public static final String GATE_FIRST_SONG = "neronotes:first_song";
+
+    /** The player finished a song with another player in the band. */
+    public static final String GATE_PLAYED_TOGETHER = "neronotes:played_together";
+
+    /** The player finished their part with at least 95 percent of the notes. */
+    public static final String GATE_FLAWLESS = "neronotes:flawless";
+
+    /** The player played a song for a crowd. */
+    public static final String GATE_FIRST_CONCERT = "neronotes:first_concert";
+
+    /** The player played a song for a full house: twelve listeners, or as many as the server allows. */
+    public static final String GATE_FULL_HOUSE = "neronotes:full_house";
+
     /** The blank resonant disk item id. */
     public static final String ITEM_BLANK_DISK = "neronotes:blank_disk";
 
