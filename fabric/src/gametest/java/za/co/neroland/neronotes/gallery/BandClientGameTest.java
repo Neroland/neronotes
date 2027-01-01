@@ -29,6 +29,10 @@ public final class BandClientGameTest implements FabricClientGameTest {
         if (!Boolean.getBoolean("neroland.bands")) {
             return; // another client game test run of this source set
         }
+        if (String.valueOf(System.getenv("NN_BANDS")).startsWith("duo")) {
+            DuoScript.run(context, "duo-host".equals(System.getenv("NN_BANDS")));
+            return;
+        }
         Path out = Path.of(System.getProperty("neroland.bands.outDir"));
         try (TestSingleplayerContext world = context.worldBuilder()
                 .adjustSettings(settings -> {

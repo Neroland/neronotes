@@ -119,7 +119,7 @@ final class StageScript {
     }
 
     /** The lane of the next note of the player's part, once it is due. */
-    private static int due(Set<Integer> struck) {
+    static int due(Set<Integer> struck) {
         StageView stage = StageClient.own();
         Song.Part part = stage == null || !stage.playing() ? null : stage.part();
         if (part == null) {
@@ -133,11 +133,11 @@ final class StageScript {
         return -1;
     }
 
-    private static StageDeskBlockEntity desk(ServerLevel level, BlockPos pos) {
+    static StageDeskBlockEntity desk(ServerLevel level, BlockPos pos) {
         return (StageDeskBlockEntity) level.getBlockEntity(pos);
     }
 
-    private static void press(ClientGameTestContext context, int button) {
+    static void press(ClientGameTestContext context, int button) {
         context.runOnClient(mc -> mc.gameMode.handleInventoryButtonClick(mc.player.containerMenu.containerId, button));
         context.waitTicks(3);
     }

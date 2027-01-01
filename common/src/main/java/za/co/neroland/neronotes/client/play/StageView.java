@@ -410,7 +410,7 @@ public final class StageView {
         return clock.now(System.nanoTime());
     }
 
-    double beatMs() {
+    public double beatMs() {
         return jam() || song == null ? new JamClock(Math.max(JamClock.SLOWEST, state.tempo())).beat() : song.beatMs();
     }
 
