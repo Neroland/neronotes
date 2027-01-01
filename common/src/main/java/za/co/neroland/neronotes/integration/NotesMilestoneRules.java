@@ -25,6 +25,9 @@ public final class NotesMilestoneRules {
     /** A song played this well, in percent, counts as flawless. */
     private static final int FLAWLESS = 95;
 
+    /** A concert counts as a deed for whoever played at least one of its songs this well, in percent. */
+    private static final int PLAYED = 50;
+
     private NotesMilestoneRules() {
     }
 
@@ -50,6 +53,11 @@ public final class NotesMilestoneRules {
             }
         }
         return gates;
+    }
+
+    /** Whether one finished song is enough for its concert to count for this player. */
+    public static boolean counts(int percent, boolean concert) {
+        return concert && percent >= PLAYED;
     }
 
     /** Whether {@code count} has reached {@code rung}. */

@@ -3,9 +3,9 @@
 Player- and contributor-facing documentation for **NeroNotes**, part of the
 Neroland ecosystem. Built on **Neroland Core**.
 
-NeroNotes requires **Neroland Core 1.41.1 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar. The 1.21 series and 26.1 through 26.4.1 are supported on all three loaders.
+NeroNotes requires **Neroland Core 1.42.0 or newer** (below 2.0). The 1.20 series is supported through 1.20.6 on Fabric, through 1.20.4 and on 1.20.6 on Forge, and on 1.20.4 through 1.20.6 on NeoForge. NeoForge 1.20.1 uses the Forge 1.20.1 jar. The 1.21 series and 26.1 through 26.4.1 are supported on all three loaders.
 
-> **Status:** version `0.15.0`. You can compose, press, play, publish and copy songs, and now also play them live: seven
+> **Status:** version `0.16.0`. You can compose, press, play, publish and copy songs, and now also play them live: seven
 > instruments you hold in your hand, stages for up to four parts, jam sessions, and concerts that villagers come to.
 >
 > **What is not there:** real audio or MIDI import, placing notes as blocks (the sequencer is a screen), recording a live
@@ -42,6 +42,7 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
   milestone events pack makers can build quests on, the bundled NeroQuests "Resonance" chapter and
   the personal milestone gates it reads, the ids a quest pack can reference, NeroEconomy
   pricing for library copies, and how everything degrades silently when a companion mod is absent.
+- [Trophy Seasons](Trophy-Seasons.md) — how your concerts count towards the season challenges of NeroTrophies.
 - [Companion link module (NeroLink)](Companion-Link-Module.md) — what a paired companion app can
   see (the library, your own disks, channels and stages, what is playing) and do (play/stop on your own
   channels only), the anonymity guarantees, and the `link.module_enabled` switch.

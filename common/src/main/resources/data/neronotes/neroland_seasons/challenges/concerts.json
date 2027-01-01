@@ -1,0 +1,13 @@
+{
+  "icon": "neronotes:pulse_keytar",
+  "requires_mods": [
+    "neronotes"
+  ],
+  "deed": "neronotes:concert_given",
+  "steps": [
+    1,
+    4,
+    10
+  ],
+  "daily": 2
+}

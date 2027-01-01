@@ -117,6 +117,8 @@ through Neroland Core. They are off until a server sets `concert.tip_amount`.
 
 ## NeroTrophies
 
+Finished concerts count towards a season challenge: see [Trophy Seasons](Trophy-Seasons.md).
+
 With NeroTrophies installed, five trophies mark your life on stage: Garage Band, Better Together, Live Tonight, Not a Note
 Missed and Full House.
 

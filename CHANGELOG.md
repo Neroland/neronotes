@@ -5,6 +5,19 @@ All notable changes to **NeroNotes** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - 2027-01-01
+
+### Added
+
+- Concerts count towards NeroTrophies' Trophy Seasons with a new season challenge, Play concerts. A concert counts when its
+  last song is over, for everybody in the band who hit at least half of their notes in one of its songs.
+- Wiki page Trophy Seasons.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
+- Updated NeoForge to its latest builds.
+
 ## [0.15.0] - 2027-01-01
 
 ### Added

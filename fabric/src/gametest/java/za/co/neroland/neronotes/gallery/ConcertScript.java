@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -16,17 +17,22 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import za.co.neroland.nerolandcore.deed.Deeds;
 import za.co.neroland.nerolandcore.economy.CurrencyApi;
 import za.co.neroland.nerolandcore.economy.CurrencyProvider;
 import za.co.neroland.nerolandcore.economy.InMemoryCurrencyProvider;
+import za.co.neroland.neronotes.band.Stage;
 import za.co.neroland.neronotes.band.StageMode;
+import za.co.neroland.neronotes.band.StagePhase;
 import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
 import za.co.neroland.neronotes.client.play.StageClient;
 import za.co.neroland.neronotes.command.GalleryDemoScore;
 import za.co.neroland.neronotes.config.NeroNotesConfig;
+import za.co.neroland.neronotes.integration.NotesDeeds;
 import za.co.neroland.neronotes.item.CustomDiskItem;
 import za.co.neroland.neronotes.item.DiskContents;
 import za.co.neroland.neronotes.item.NeroNotesItems;
@@ -42,6 +48,12 @@ final class ConcertScript {
     }
 
     static void run(ClientGameTestContext context, TestSingleplayerContext world, Path out) {
+        AtomicInteger counted = new AtomicInteger();
+        Deeds.listen((server, deed) -> {
+            if (deed.id().equals(NotesDeeds.CONCERT_GIVEN)) {
+                counted.incrementAndGet();
+            }
+        });
         BlockPos at = context.computeOnClient(mc -> mc.player.blockPosition());
         BlockPos desk = at.offset(0, 0, 4);
         StageScript.command(world, "time set 5000");
@@ -85,6 +97,7 @@ final class ConcertScript {
         int most = 0;
         int applause = 0;
         int highest = 0;
+        int near = 0;
         for (int tick = 0; tick < 520; tick++) {
             int lane = context.computeOnClient(mc -> StageScript.due(struck));
             if (lane >= 0) {
@@ -96,6 +109,8 @@ final class ConcertScript {
             most = Math.max(most, now[0]);
             applause = Math.max(applause, now[1]);
             if (tick % 20 == 0) {
+                near = Math.max(near, world.getServer().computeOnServer(server ->
+                        villagers(server.overworld(), desk, 11).size()));
                 highest = Math.max(highest, world.getServer().computeOnServer(server -> (int) villagers(server.overworld(), desk, 12)
                         .stream().filter(mob -> mob.getY() > at.getY() + 0.05).count()));
             }
@@ -103,15 +118,48 @@ final class ConcertScript {
                 BandClientGameTest.shoot(context, out, "concert_" + tick);
             }
         }
-        int near = world.getServer().computeOnServer(server -> villagers(server.overworld(), desk, 11).size());
         System.out.println("[bands] concert: most listeners " + most + ", applause " + applause + ", near " + near
                 + ", bobbing at once " + highest);
-        world.getServer().runOnServer(server -> StageScript.desk(server.overworld(), desk).stage().stop());
+        // The song runs by the real clock: on a busy computer it may be over already.
+        int over = world.getServer().computeOnServer(server -> {
+            Stage stage = StageScript.desk(server.overworld(), desk).stage();
+            if (stage.phase() == StagePhase.IDLE) {
+                return 1;
+            }
+            stage.stop();
+            return 0;
+        });
         context.waitTicks(300);
         int left = world.getServer().computeOnServer(server -> villagers(server.overworld(), desk, 11).size());
         System.out.println("[bands] after the concert: near " + left);
         BandClientGameTest.check(most >= 12, "too few listeners came");
         BandClientGameTest.check(left < near / 2, "the listeners did not go home");
+        BandClientGameTest.check(counted.get() == over, "only a concert that reaches its end may count");
+        toTheEnd(context, world, desk);
+        System.out.println("[bands] concerts that counted: " + counted.get());
+        BandClientGameTest.check(counted.get() == over + 1, "a concert played to its end did not count once");
+    }
+
+    /** One song, played to its end with no hand on the desk. */
+    private static void toTheEnd(ClientGameTestContext context, TestSingleplayerContext world, BlockPos desk) {
+        world.getServer().runOnServer(server -> {
+            StageDeskBlockEntity entity = StageScript.desk(server.overworld(), desk);
+            entity.disks().setItem(1, ItemStack.EMPTY);
+            BandClientGameTest.check(entity.stage().start() == null, "the second concert did not start");
+        });
+        Set<Integer> struck = new HashSet<>();
+        for (int tick = 0; tick < 1200; tick++) {
+            int lane = context.computeOnClient(mc -> StageScript.due(struck));
+            if (lane >= 0) {
+                context.getInput().pressKey(InputConstants.getKey("key.keyboard." + (lane + 1)).getValue());
+            }
+            context.waitTicks(1);
+            if (world.getServer().computeOnServer(server ->
+                    StageScript.desk(server.overworld(), desk).stage().phase() == StagePhase.IDLE)) {
+                return;
+            }
+        }
+        throw new AssertionError("the second concert never ended");
     }
 
     private static List<Mob> villagers(ServerLevel level, BlockPos desk, double within) {

@@ -9,7 +9,7 @@ NeroNotes actually consumes — verified against the source — and how the depe
 The compiled-against Core version lives in `gradle.properties`:
 
 ```properties
-nerolandcore_version=1.41.1
+nerolandcore_version=1.42.0
 ```
 
 **The manifest version ranges are DERIVED from that property — never hardcoded.** A hardcoded
@@ -86,6 +86,11 @@ All packages below are `za.co.neroland.nerolandcore.*`.
   or the `approve` command when operator approval is on) and `neronotes:first_broadcast` (from
   `ResonanceService.subscribe`, for the channel owner, when a non-owner listens), and since 0.15.0 `first_song`, `played_together`, `flawless`, `first_concert` and `full_house`
   (from `band/Stage`). None has `requires`; none is ever checked — `isOpen`/`tryOpen` are not called anywhere.
+
+### `deed` — what players do again and again
+
+- **`Deeds.report`** (Core 1.42.0) — `integration/NotesDeeds` reports `neronotes:concert_given` from `band/Stage` when the
+  last song of a concert is over, for each player still in the band who played well enough. Nothing is stored here.
 
 ### `economy` — tips
 
