@@ -249,6 +249,11 @@ public final class ClientPlaybackEngine {
     }
 
     /** Whether the local player turned down music that is not their own. */
+    /** Whether this player turned other bases' music off. */
+    public static boolean mutesOthers() {
+        return NeroNotesConfig.MUTE_OTHER_BASES.get();
+    }
+
     public static boolean isMuted(UUID owner) {
         return isMuted(Minecraft.getInstance(), owner);
     }

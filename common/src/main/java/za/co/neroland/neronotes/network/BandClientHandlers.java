@@ -17,6 +17,17 @@ public final class BandClientHandlers {
         void use(Instrument instrument);
 
         void performerNote(PerformerNotePayload payload);
+
+        /** How a stage stands. */
+        void stage(StageStatePayload payload);
+
+        void score(StageScorePayload payload);
+
+        void hit(StageHitPayload payload);
+
+        void echo(JamEchoPayload payload);
+
+        void deskPlayers(DeskPlayersPayload payload);
     }
 
     private static final Client NONE = new Client() {
@@ -27,6 +38,31 @@ public final class BandClientHandlers {
 
         @Override
         public void performerNote(PerformerNotePayload payload) {
+            // No client here.
+        }
+
+        @Override
+        public void stage(StageStatePayload payload) {
+            // No client here.
+        }
+
+        @Override
+        public void score(StageScorePayload payload) {
+            // No client here.
+        }
+
+        @Override
+        public void hit(StageHitPayload payload) {
+            // No client here.
+        }
+
+        @Override
+        public void echo(JamEchoPayload payload) {
+            // No client here.
+        }
+
+        @Override
+        public void deskPlayers(DeskPlayersPayload payload) {
             // No client here.
         }
     };

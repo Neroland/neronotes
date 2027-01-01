@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "N": "minecraft:note_block"
+  },
+  "pattern": [
+    "PGP",
+    "PNP"
+  ],
+  "result": {
+    "id": "neronotes:stage_monitor",
+    "count": 2
+  }
+}

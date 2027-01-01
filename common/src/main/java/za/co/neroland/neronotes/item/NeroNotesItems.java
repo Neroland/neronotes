@@ -41,6 +41,26 @@ public final class NeroNotesItems {
         RESONANT_BLOCK_ITEMS = Collections.unmodifiableMap(items);
     }
 
+    public static final RegistrationProvider.RegistryEntry<Item> STAGE_DESK =
+            ITEMS.register("stage_desk", key -> new NotesBlockItem(NeroNotesBlocks.STAGE_DESK.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix(),
+                    "neronotes.tooltip.stage_desk", "neronotes.tooltip.stage_desk.use"));
+
+    public static final RegistrationProvider.RegistryEntry<Item> STAGE_MONITOR =
+            ITEMS.register("stage_monitor", key -> new NotesBlockItem(NeroNotesBlocks.STAGE_MONITOR.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix(),
+                    "neronotes.tooltip.stage_monitor", "neronotes.tooltip.stage_monitor.use"));
+
+    public static final RegistrationProvider.RegistryEntry<Item> BEAT_LIGHT =
+            ITEMS.register("beat_light", key -> new NotesBlockItem(NeroNotesBlocks.BEAT_LIGHT.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix(),
+                    "neronotes.tooltip.beat_light", "neronotes.tooltip.beat_light.use"));
+
+    public static final RegistrationProvider.RegistryEntry<Item> CUE_BOX =
+            ITEMS.register("cue_box", key -> new NotesBlockItem(NeroNotesBlocks.CUE_BOX.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix(),
+                    "neronotes.tooltip.cue_box", "neronotes.tooltip.cue_box.use"));
+
     public static final RegistrationProvider.RegistryEntry<Item> RESONATOR =
             ITEMS.register("resonator", key -> new NotesBlockItem(NeroNotesBlocks.RESONATOR.get(),
                     new Item.Properties().setId(key).useBlockDescriptionPrefix(),

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import za.co.neroland.nerolandcore.data.ErasureConformance;
 import za.co.neroland.nerolandcore.data.PlayerDataEraser;
 import za.co.neroland.nerolandcore.data.PlayerDataErasure;
+import za.co.neroland.neronotes.band.StageStore;
 import za.co.neroland.neronotes.library.LibraryTable;
 import za.co.neroland.neronotes.signal.ChannelKey;
 import za.co.neroland.neronotes.signal.ChannelTable;
@@ -17,6 +18,7 @@ import za.co.neroland.neronotes.soundforge.SoundforgeSessionTable;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -81,6 +83,12 @@ class NeroNotesErasureConformanceTest {
         assertTrue(activity.touch(author, 1_000L));
         assertTrue(activity.touch(bystander, 1_000L));
 
+        StageStore stages = new StageStore();
+        UUID authorDesk = UUID.randomUUID();
+        UUID bystanderDesk = UUID.randomUUID();
+        stages.own(authorDesk, author);
+        stages.own(bystanderDesk, bystander);
+
         // --- The eraser under test: the same operations NeroNotesData.eraseFor
         // --- performs against the live stores.
         eraser = (server, uuid) -> {
@@ -88,6 +96,7 @@ class NeroNotesErasureConformanceTest {
             sessions.purgePlayer(uuid);
             channels.purgePlayer(uuid);
             activity.purgePlayer(uuid);
+            stages.purgePlayer(uuid);
         };
         PlayerDataErasure.register(eraser);
 
@@ -96,6 +105,7 @@ class NeroNotesErasureConformanceTest {
                 .probe("neronotes:soundforge_sessions", sessions::hasRow)
                 .probe("neronotes:channels", channels::hasAnyDataFor)
                 .probe("neronotes:activity", activity::hasRow)
+                .probe("neronotes:stages", stages::hasRow)
                 .run(null, author); // null server: these erasers never touch one
 
         report.assertPassed();
@@ -111,6 +121,8 @@ class NeroNotesErasureConformanceTest {
         assertTrue(sessions.hasRow(bystander));
         assertTrue(channels.hasOwnerRow(bystander));
         assertTrue(activity.hasRow(bystander));
+        assertEquals(bystander, stages.owner(bystanderDesk));
+        assertNull(stages.owner(authorDesk), "the desk stays, without an owner");
 
         // "Sever the link, keep the work": the author's entries still exist,
         // anonymous, authorless and playable — only the person is gone.

@@ -136,7 +136,7 @@ public final class NeroNotesConfig {
     // ------------------------------------------------------------------
     // Client-local keys (serverAuthoritative = false) — EXACTLY these:
     // telemetryEnabled, per-voice-family volume, glow intensity,
-    // mute other players' bases.
+    // mute other players' bases, reduced effects.
     // ------------------------------------------------------------------
 
     /** Crash telemetry — on by default, client-local opt-out (never server-synced). See PRIVACY.md. */
@@ -178,6 +178,11 @@ public final class NeroNotesConfig {
     public static final ConfigValue<Double> VOLUME_SYNTH_TEXTURE = SCHEMA.doubleRange(
             "client.volume.synth_texture", 1.0, 0.0, 1.0, false,
             "Client volume multiplier for the synth-texture voice family.");
+
+    /** Steady stage lights instead of flashing ones. */
+    public static final ConfigValue<Boolean> REDUCED_EFFECTS = SCHEMA.bool(
+            "client.reduced_effects", false, false,
+            "Beat Lights near you shine steadily instead of flashing (client-local).");
 
     /** Neon edge-light glow intensity (Stage 3 visuals). */
     public static final ConfigValue<Double> GLOW_INTENSITY = SCHEMA.doubleRange(

@@ -84,6 +84,27 @@ public enum Instrument {
         return null;
     }
 
+    /** The pad of the drums that stands for a pitch: the nearest that is the same drum (kick, snare or hat). */
+    public static int drumPad(int pitch) {
+        int best = 0;
+        for (int pad = 1; pad < DRUM_PADS.length; pad++) {
+            if (drumDistance(pad, pitch) < drumDistance(best, pitch)) {
+                best = pad;
+            }
+        }
+        return best;
+    }
+
+    private static int drumDistance(int pad, int pitch) {
+        int other = drum(DRUM_PADS[pad]) == drum(pitch) ? 0 : 128;
+        return other + Math.abs(DRUM_PADS[pad] - pitch);
+    }
+
+    /** Which drum the Plasma Kick voice sounds like at a pitch: kick, snare or hat, as in {@code tools/gen_sounds.py}. */
+    private static int drum(int pitch) {
+        return pitch < 42 ? 0 : pitch < 52 ? 1 : 2;
+    }
+
     /** How many octaves of a key this instrument reaches, at least one. */
     public int octaves(int key) {
         return drums() ? 1 : Math.max(1, (highest - lowestRoot(key)) / 12);

@@ -52,6 +52,10 @@ public final class NeroNotesCreativeTab {
                             accept(output, () -> NeroNotesItems.RESONANT_BLOCK_ITEMS.get(family).get());
                         }
                         accept(output, () -> NeroNotesItems.RESONATOR.get());
+                        accept(output, () -> NeroNotesItems.STAGE_DESK.get());
+                        accept(output, () -> NeroNotesItems.STAGE_MONITOR.get());
+                        accept(output, () -> NeroNotesItems.BEAT_LIGHT.get());
+                        accept(output, () -> NeroNotesItems.CUE_BOX.get());
                         accept(output, () -> NeroNotesItems.HARMONIC_GATE.get());
                         accept(output, () -> NeroNotesItems.TRANSPORT_LECTERN.get());
                         accept(output, () -> NeroNotesItems.PATTERN_WALL.get());

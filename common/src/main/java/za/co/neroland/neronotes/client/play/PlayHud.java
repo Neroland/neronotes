@@ -20,8 +20,8 @@ public final class PlayHud {
 
     static final int PAD_WIDTH = 31;
     private static final int PAD_HEIGHT = 24;
-    private static final int GAP = 2;
-    private static final int INSET = 5;
+    static final int GAP = 2;
+    static final int INSET = 5;
     private static final int WIDTH = Scale.NOTES * PAD_WIDTH + (Scale.NOTES - 1) * GAP + 2 * INSET;
     private static final int HEIGHT = PAD_HEIGHT + 2 * 11 + 2 * INSET - 1;
     /** Above the hotbar, the hearts and the name of the held item. */
@@ -37,9 +37,13 @@ public final class PlayHud {
             return;
         }
         Font font = minecraft.font;
+        StageView stage = StageClient.own();
         int accent = instrument.family().accentColour();
         int left = (graphics.guiWidth() - WIDTH) / 2;
         int top = graphics.guiHeight() - ABOVE - HEIGHT;
+        if (stage != null) {
+            StageHud.render(graphics, stage, left, WIDTH, top - 2, accent);
+        }
         graphics.fill(left - 1, top - 1, left + WIDTH + 1, top + HEIGHT + 1, EDGE);
         graphics.fill(left, top, left + WIDTH, top + HEIGHT, PANEL);
         graphics.fill(left, top, left + WIDTH, top + 1, accent);

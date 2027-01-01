@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "L": "minecraft:redstone_lamp"
+  },
+  "pattern": [
+    " G ",
+    "GLG",
+    " P "
+  ],
+  "result": {
+    "id": "neronotes:beat_light",
+    "count": 4
+  }
+}

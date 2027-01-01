@@ -437,8 +437,24 @@ public final class ResonanceService {
         }
     }
 
+    /**
+     * A stage starts playing. It takes one place among the channels that may play near each other, so a hall of
+     * stages is held to the same limit as a hall of Resonators.
+     */
+    public static boolean tryStartStage(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return GUARD.tryStartPlaying(stageKey(level, pos), anchorOf(level, Vec3.atCenterOf(pos)), capChunkRadius());
+    }
+
+    public static void stopStage(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        GUARD.stopPlaying(stageKey(level, pos));
+    }
+
+    private static ChannelKey stageKey(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return new ChannelKey(dimensionId(level), new UUID(0L, pos.asLong()), "stage");
+    }
+
     /** Configured emit range in blocks, defensively clamped to the schema bounds. */
-    private static int emitRangeBlocks() {
+    public static int emitRangeBlocks() {
         int range = NeroNotesConfig.EMIT_RANGE_BLOCKS.get();
         return Math.max(16, Math.min(range, 128));
     }

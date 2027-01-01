@@ -305,12 +305,264 @@ def instruments(out):
         out.recipe(name, pattern, {"P": "#c:plates/nero_alloy", "F": "neronotes:resonant_block_" + family, **own}, category="equipment")
 
 
+# ---------------------------------------------------------------- stage blocks
+
+DYES = {"white": (236, 240, 244), "orange": (255, 138, 24), "magenta": (226, 74, 214), "light_blue": (74, 196, 255),
+        "yellow": (255, 218, 42), "lime": (138, 240, 40), "pink": (255, 140, 190), "gray": (116, 126, 138),
+        "light_gray": (178, 188, 196), "cyan": (0, 214, 214), "purple": (156, 58, 238), "blue": (58, 92, 255),
+        "brown": (168, 102, 52), "green": (70, 186, 52), "red": (255, 46, 50), "black": (58, 58, 72)}
+PARTS = ((255, 41, 117), (0, 229, 255), (57, 255, 20), (255, 140, 0))
+DIGITS = {1: ("010", "110", "010", "010", "111"), 2: ("111", "001", "111", "100", "111"),
+          3: ("111", "001", "011", "001", "111"), 4: ("101", "101", "111", "001", "001")}
+TURNS = {"north": 0, "east": 90, "south": 180, "west": 270}
+SIX = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
+       "west": {"x": 90, "y": 270}, "east": {"x": 90, "y": 90}}
+
+
+def canvas(base, seed, amount=5):
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            k = rng.randint(-amount, amount)
+            img.putpixel((x, y), tuple(max(0, min(255, c + k)) for c in base) + (255,))
+    return img
+
+
+def rect(img, left, top, right, bottom, colour):
+    for y in range(top, bottom + 1):
+        for x in range(left, right + 1):
+            img.putpixel((x, y), tuple(colour) + (255,))
+
+
+def frame(img, colour, low):
+    rect(img, 0, 0, 15, 0, colour)
+    rect(img, 0, 0, 0, 15, colour)
+    rect(img, 0, 15, 15, 15, low)
+    rect(img, 15, 0, 15, 15, low)
+
+
+def stage_shell():
+    img = canvas((36, 38, 50), "stage shell")
+    frame(img, (58, 62, 80), (18, 19, 26))
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        rect(img, x, y, x, y, (96, 104, 126))
+    rect(img, 3, 7, 12, 7, (22, 23, 31))
+    rect(img, 3, 8, 12, 8, (52, 56, 72))
+    return img
+
+
+def stage_metal():
+    img = canvas((118, 126, 144), "stage metal", 7)
+    for y in range(0, 16, 4):
+        rect(img, 0, y, 15, y, (146, 154, 172))
+        rect(img, 0, y + 3, 15, y + 3, (90, 96, 114))
+    return img
+
+
+def console(playing):
+    """The desk seen from above, its low edge at the bottom: a level display over four channels of faders."""
+    img = canvas((30, 32, 43), "stage console", 3)
+    frame(img, (70, 76, 96), (16, 17, 23))
+    rect(img, 2, 1, 13, 5, (9, 12, 18))
+    for part, colour in enumerate(PARTS):
+        left = 2 + part * 3
+        for bar in range(2):
+            high = (3, 4, 2, 4, 3, 2, 4, 3)[part * 2 + bar] if playing else 1
+            for y in range(high):
+                rect(img, left + bar, 5 - y, left + bar, 5 - y, mix(colour, (255, 255, 255), 0.35 if y == high - 1 else 0))
+        rect(img, left, 7, left + 1, 7, colour if playing else mix(colour, (20, 20, 28), 0.55))
+        rect(img, left, 9, left, 13, (12, 13, 18))
+        at = (10, 12, 9, 11)[part]
+        rect(img, left - (1 if part else 0), at, left + 1, at, (206, 214, 228))
+    return img
+
+
+def desk_front(playing):
+    img = stage_shell()
+    rect(img, 2, 4, 13, 11, (16, 17, 23))
+    for x in range(3, 13):
+        rect(img, x, 5, x, 10, PARTS[(x - 3) * 4 // 10] if playing and (x * 7) % 5 > 1 else (44, 48, 62))
+        rect(img, x, 5, x, 5 + (x * 5) % 4, (24, 26, 34))
+    return img
+
+
+def monitor_front(part):
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), ((22, 24, 32) if (x + y) % 2 else (58, 64, 80)) + (255,))
+    frame(img, (84, 92, 112), (34, 37, 48))
+    colour = PARTS[part - 1]
+    rect(img, 5, 4, 10, 12, (12, 13, 18))
+    for y, row in enumerate(DIGITS[part]):
+        for x, bit in enumerate(row):
+            if bit == "1":
+                rect(img, 6 + x, 6 + y, 6 + x, 6 + y, mix(colour, (255, 255, 255), 0.25))
+    rect(img, 2, 14, 13, 14, colour)
+    return img
+
+
+def lens(colour, lit):
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            far = min(1.0, ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5 / 9)
+            ring = 0.08 if int(far * 9) % 3 == 0 else 0
+            tone = mix(colour, (255, 255, 255), max(0, 0.75 - far) + ring) if lit else mix(mix(colour, (16, 17, 23), 0.62), (255, 255, 255), ring)
+            img.putpixel((x, y), tone + (255,))
+    return img
+
+
+def cue_front(powered):
+    img = stage_shell()
+    rect(img, 2, 3, 13, 9, (10, 12, 18))
+    light = (255, 64, 64) if powered else (112, 26, 32)
+    for beat in range(4):
+        left = 3 + beat * 3
+        on = powered and beat == 0
+        rect(img, left, 4, left, 8, (255, 232, 232) if on else light)
+        rect(img, left + 1, 6, left + 1, 6, light)
+    rect(img, 6, 11, 9, 13, (20, 21, 28))
+    rect(img, 7, 11, 8, 12, light)
+    return img
+
+
+def cue_side(powered):
+    img = stage_shell()
+    rect(img, 6, 5, 9, 10, (16, 17, 23))
+    rect(img, 7, 6, 8, 9, (255, 64, 64) if powered else (112, 26, 32))
+    return img
+
+
+def part_box(start, end, texture, turn=None, hide=(), **faces):
+    """A box of a block model: every face shows the piece of its 16 by 16 texture that lies there."""
+    (x0, y0, z0), (x1, y1, z1) = start, end
+    spots = {"north": (16 - x1, 16 - y1, 16 - x0, 16 - y0), "south": (x0, 16 - y1, x1, 16 - y0),
+             "west": (z0, 16 - y1, z1, 16 - y0), "east": (16 - z1, 16 - y1, 16 - z0, 16 - y0),
+             "up": (x0, z0, x1, z1), "down": (x0, 16 - z1, x1, 16 - z0)}
+    element = {"from": list(start), "to": list(end)}
+    if turn:
+        element["rotation"] = {"angle": turn[1], "axis": turn[0], "origin": list(turn[2])}
+    element["faces"] = {}
+    for side, uv in spots.items():
+        if side in hide:
+            continue
+        chosen = faces.get(side, texture)
+        if isinstance(chosen, dict):
+            element["faces"][side] = chosen
+        else:
+            element["faces"][side] = {"uv": list(uv), "texture": "#" + chosen}
+    return element
+
+
+def block_model(out, name, boxes, particle="stage_shell", **textures):
+    named = {key: "neronotes:block/" + value for key, value in textures.items()}
+    named["particle"] = "neronotes:block/" + particle
+    out.json(ASSETS / "models" / "block" / (name + ".json"), {"parent": "minecraft:block/block", "textures": named, "elements": boxes})
+
+
+def block_files(out, name, variants, pattern, key, count=1):
+    out.json(ASSETS / "blockstates" / (name + ".json"), {"variants": variants})
+    entry = [{"type": "minecraft:item", "name": "neronotes:" + name}]
+    sequence = "neronotes:blocks/" + name
+    path = Path("data") / "neronotes" / "loot_table" / "blocks" / (name + ".json")
+    out.json(RESOURCES / path, {"type": "minecraft:block", "pools": [{
+        "rolls": 1.0, "bonus_rolls": 0.0, "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": entry}],
+        "random_sequence": sequence})
+    out.json(RESOURCES.parent / "resources-26.3" / path, {"type": "minecraft:block", "pools": [{
+        "condition": {"type": "minecraft:survives_explosion"}, "entries": entry, "rolls": 1}], "random_sequence": sequence})
+    out.recipe(name, pattern, key, count)
+
+
+def turned(model, turn):
+    variant = {"model": "neronotes:block/" + model}
+    variant.update({axis: degrees for axis, degrees in turn.items() if degrees})
+    return variant
+
+
+def stage_blocks(out):
+    plate, glass = "#c:plates/nero_alloy", "#nerolandcore:materials/plasma_glass"
+    out.block_texture("stage_shell", stage_shell())
+    out.block_texture("stage_metal", stage_metal())
+    top = {"uv": [0, 0, 16, 16], "texture": "#top", "rotation": 180}
+
+    variants = {}
+    for playing in (False, True):
+        tail = "_playing" if playing else ""
+        out.block_texture("stage_desk_top" + tail, console(playing))
+        out.block_texture("stage_desk_front" + tail, desk_front(playing))
+        tilt = ("x", -22.5, (8, 10, 8))
+        block_model(out, "stage_desk" + tail, [
+            part_box((1, 0, 3), (4, 7, 14), "metal"), part_box((12, 0, 3), (15, 7, 14), "metal"),
+            part_box((4, 2, 11), (12, 7, 13), "shell"),
+            part_box((0.5, 5.5, 2), (15.5, 9, 14), "shell", north="front"),
+            part_box((0, 9, 0.5), (16, 11, 15.5), "shell", turn=tilt, up=top),
+            part_box((1, 9, 10), (15, 11.5, 14), "shell"),
+        ], shell="stage_shell", metal="stage_metal", top="stage_desk_top" + tail, front="stage_desk_front" + tail)
+        for side, degrees in TURNS.items():
+            variants[f"facing={side},playing={str(playing).lower()}"] = turned("stage_desk" + tail, {"y": degrees})
+    block_files(out, "stage_desk", variants, ("GGG", "PRP", "P P"), {"P": plate, "G": glass, "R": "neronotes:resonator"})
+    out.item("stage_desk", "neronotes:block/stage_desk")
+    out.json(ASSETS / "models" / "item" / "stage_desk.json", {"parent": "neronotes:block/stage_desk"})
+
+    variants = {}
+    for part in range(1, 5):
+        out.block_texture(f"stage_monitor_{part}", monitor_front(part))
+        block_model(out, f"stage_monitor_{part}", [
+            part_box((1, 0, 4.8), (15, 2, 14), "shell"), part_box((1.5, 2, 6.8), (14.5, 4, 14), "shell"),
+            part_box((1.5, 4, 8.8), (14.5, 6, 14), "shell"), part_box((1.5, 6, 10.8), (14.5, 8, 14), "shell"),
+            part_box((1, 0, 13), (15, 9, 15), "shell"),
+            part_box((1, 4.5, 1.5), (15, 5.5, 12.5), "metal", turn=("x", -45, (8, 5, 7)), up=top),
+        ], shell="stage_shell", metal="stage_metal", top=f"stage_monitor_{part}")
+        for side, degrees in TURNS.items():
+            variants[f"facing={side},part={part}"] = turned(f"stage_monitor_{part}", {"y": degrees})
+    block_files(out, "stage_monitor", variants, ("PGP", "PNP"), {"P": plate, "G": glass, "N": "minecraft:note_block"}, 2)
+    out.item("stage_monitor", "neronotes:block/stage_monitor_1")
+    out.json(ASSETS / "models" / "item" / "stage_monitor.json", {"parent": "neronotes:block/stage_monitor_1"})
+
+    variants = {}
+    for dye, colour in DYES.items():
+        for lit in (False, True):
+            name = f"beat_light_{'glow' if lit else 'lens'}_{dye}"
+            out.block_texture(name, lens(colour, lit))
+            model = f"beat_light_{dye}" + ("_lit" if lit else "")
+            block_model(out, model, [
+                part_box((3, 0, 3), (13, 2, 13), "metal"), part_box((4, 2, 4), (12, 5, 12), "shell"),
+                part_box((3, 5, 3), (13, 6, 13), "metal"),
+                part_box((4, 6, 4), (12, 9, 12), "lens", hide=("down",)),
+                part_box((5, 9, 5), (11, 10, 11), "lens", hide=("down",)),
+            ], shell="stage_shell", metal="stage_metal", lens=name)
+            for side, turn in SIX.items():
+                variants[f"color={dye},facing={side},lit={str(lit).lower()}"] = turned(model, turn)
+    block_files(out, "beat_light", variants, (" G ", "GLG", " P "), {"P": plate, "G": glass, "L": "minecraft:redstone_lamp"}, 4)
+    out.item("beat_light", "neronotes:block/beat_light_cyan_lit")
+    out.json(ASSETS / "models" / "item" / "beat_light.json", {"parent": "neronotes:block/beat_light_cyan_lit"})
+
+    variants = {}
+    for powered in (False, True):
+        tail = "_on" if powered else ""
+        out.block_texture("cue_box_front" + tail, cue_front(powered))
+        out.block_texture("cue_box_side" + tail, cue_side(powered))
+        block_model(out, "cue_box" + tail, [
+            part_box((1, 0, 1), (15, 2, 15), "metal"), part_box((2, 2, 2), (14, 11, 14), "side", north="front", up="shell"),
+            part_box((1, 11, 1), (15, 12, 15), "metal"), part_box((6, 12, 6), (10, 14, 10), "side"),
+        ], shell="stage_shell", metal="stage_metal", front="cue_box_front" + tail, side="cue_box_side" + tail)
+        for side, degrees in TURNS.items():
+            variants[f"facing={side},powered={str(powered).lower()}"] = turned("cue_box" + tail, {"y": degrees})
+    block_files(out, "cue_box", variants, ("PGP", "RNR", "PCP"), {
+        "P": plate, "G": glass, "R": "minecraft:redstone", "N": "minecraft:note_block", "C": "minecraft:comparator"})
+    out.item("cue_box", "neronotes:block/cue_box")
+    out.json(ASSETS / "models" / "item" / "cue_box.json", {"parent": "neronotes:block/cue_box"})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="compare instead of writing")
     arguments = parser.parse_args()
     out = Output()
     instruments(out)
+    stage_blocks(out)
     stale = [path for path, data in out.files.items() if not path.is_file() or path.read_bytes() != data]
     if arguments.check:
         for path in stale:

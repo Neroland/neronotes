@@ -43,9 +43,12 @@ public final class BandClientGameTest implements FabricClientGameTest {
             world.getServer().runCommand("weather clear");
 
             context.waitTicks(20);
-            for (Instrument instrument : Instrument.values()) {
-                play(context, world, instrument, out);
+            if (!"stage".equals(System.getenv("NN_BANDS"))) {
+                for (Instrument instrument : Instrument.values()) {
+                    play(context, world, instrument, out);
+                }
             }
+            StageScript.run(context, world, out);
         }
     }
 
@@ -74,11 +77,11 @@ public final class BandClientGameTest implements FabricClientGameTest {
         check(context.computeOnClient(mc -> Playing.instrument() == null), instrument.id() + " does not stop");
     }
 
-    private static void shoot(ClientGameTestContext context, Path out, String name) {
+    static void shoot(ClientGameTestContext context, Path out, String name) {
         context.takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix().withSize(1280, 720).withDestinationDir(out));
     }
 
-    private static void check(boolean passed, String problem) {
+    static void check(boolean passed, String problem) {
         if (!passed) {
             throw new AssertionError(problem);
         }

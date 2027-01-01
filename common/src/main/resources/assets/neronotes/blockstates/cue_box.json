@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "neronotes:block/cue_box"
+    },
+    "facing=east,powered=false": {
+      "model": "neronotes:block/cue_box",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "neronotes:block/cue_box",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "neronotes:block/cue_box",
+      "y": 270
+    },
+    "facing=north,powered=true": {
+      "model": "neronotes:block/cue_box_on"
+    },
+    "facing=east,powered=true": {
+      "model": "neronotes:block/cue_box_on",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "neronotes:block/cue_box_on",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "neronotes:block/cue_box_on",
+      "y": 270
+    }
+  }
+}

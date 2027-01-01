@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "R": "minecraft:redstone",
+    "N": "minecraft:note_block",
+    "C": "minecraft:comparator"
+  },
+  "pattern": [
+    "PGP",
+    "RNR",
+    "PCP"
+  ],
+  "result": {
+    "id": "neronotes:cue_box"
+  }
+}

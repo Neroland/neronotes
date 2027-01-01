@@ -70,6 +70,7 @@ public final class NeroNotesData {
         SoundforgeSessionStore.get(server).purgePlayerAndBackup(server, player);
         ChannelStore.get(server).purgePlayerAndBackup(server, player);
         ActivityStore.get(server).purgePlayerAndBackup(server, player);
+        za.co.neroland.neronotes.band.StageStore.get(server).purgePlayerAndBackup(server, player);
         // Live runtime state (subscriptions are runtime-only; deleted channels
         // silence any Resonator still bound to them on its next emit).
         NeroNotesCommon.onPlayerLeft(player);

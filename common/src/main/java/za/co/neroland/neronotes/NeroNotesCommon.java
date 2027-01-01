@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import net.minecraft.server.MinecraftServer;
 
 import za.co.neroland.neronotes.band.NotePlay;
+import za.co.neroland.neronotes.band.Stages;
 import za.co.neroland.neronotes.block.NeroNotesBlocks;
 import za.co.neroland.neronotes.block.ResonantBlockIndex;
 import za.co.neroland.neronotes.block.ResonatorIndex;
@@ -121,6 +122,7 @@ public final class NeroNotesCommon {
     public static void onPlayerLeft(java.util.UUID player) {
         ResonanceService.unsubscribeAll(player);
         NotePlay.forget(player);
+        Stages.forget(player);
     }
 
     /**
@@ -136,6 +138,7 @@ public final class NeroNotesCommon {
     public static void onServerStopped(MinecraftServer server) {
         ResonanceService.clearRuntime();
         NotePlay.clear();
+        Stages.clear();
         ResonantBlockIndex.clear();
         ResonatorIndex.clear();
         NotesLinkModule.forgetServer(server);

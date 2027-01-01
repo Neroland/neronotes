@@ -9,6 +9,7 @@ import za.co.neroland.neronotes.instrument.Instrument;
 import za.co.neroland.neronotes.instrument.Scale;
 import za.co.neroland.neronotes.item.InstrumentItem;
 import za.co.neroland.neronotes.network.PlayNotePayload;
+import za.co.neroland.neronotes.network.StageStatePayload;
 import za.co.neroland.neronotes.platform.Services;
 
 /** What the local player is playing: the instrument in the hand, its octave and its scale. Client memory only. */
@@ -68,9 +69,10 @@ public final class Playing {
         return scale;
     }
 
-    /** The root of the scale: C when playing alone. */
+    /** The root of the scale: the band's key in a jam, C otherwise. */
     static int key() {
-        return 0;
+        StageView stage = StageClient.own();
+        return stage != null && stage.jam() ? stage.state().key() : 0;
     }
 
     static int octave() {
@@ -84,7 +86,13 @@ public final class Playing {
     }
 
     static void nextScale() {
-        scale = scale.next();
+        StageView stage = StageClient.own();
+        scale = stage != null && stage.jam() ? scale.next(stage.state().is(StageStatePayload.MINOR)) : scale.next();
+    }
+
+    /** A jam has one key: switches to a scale that fits it. */
+    static void fit(boolean minor) {
+        scale = scale.fitting(minor);
     }
 
     static int pitch(int pad) {
@@ -103,6 +111,10 @@ public final class Playing {
         }
         lit[pad] = LIT;
         int pitch = pitch(pad);
+        StageView stage = StageClient.own();
+        if (stage != null && stage.strike(instrument, pad, pitch)) {
+            return;
+        }
         PerformerNotes.own(minecraft.player, instrument, pitch);
         Services.network().sendToServer(
                 new PlayNotePayload(pitch));

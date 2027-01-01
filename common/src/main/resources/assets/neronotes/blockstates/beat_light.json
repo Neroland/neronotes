@@ -1,0 +1,836 @@
+{
+  "variants": {
+    "color=white,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_white"
+    },
+    "color=white,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_white",
+      "x": 180
+    },
+    "color=white,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_white",
+      "x": 90
+    },
+    "color=white,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_white",
+      "x": 90,
+      "y": 180
+    },
+    "color=white,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_white",
+      "x": 90,
+      "y": 270
+    },
+    "color=white,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_white",
+      "x": 90,
+      "y": 90
+    },
+    "color=white,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit"
+    },
+    "color=white,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit",
+      "x": 180
+    },
+    "color=white,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit",
+      "x": 90
+    },
+    "color=white,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=white,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=white,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_white_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=orange,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_orange"
+    },
+    "color=orange,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_orange",
+      "x": 180
+    },
+    "color=orange,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_orange",
+      "x": 90
+    },
+    "color=orange,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_orange",
+      "x": 90,
+      "y": 180
+    },
+    "color=orange,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_orange",
+      "x": 90,
+      "y": 270
+    },
+    "color=orange,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_orange",
+      "x": 90,
+      "y": 90
+    },
+    "color=orange,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit"
+    },
+    "color=orange,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit",
+      "x": 180
+    },
+    "color=orange,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit",
+      "x": 90
+    },
+    "color=orange,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=orange,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=orange,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_orange_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=magenta,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_magenta"
+    },
+    "color=magenta,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_magenta",
+      "x": 180
+    },
+    "color=magenta,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_magenta",
+      "x": 90
+    },
+    "color=magenta,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_magenta",
+      "x": 90,
+      "y": 180
+    },
+    "color=magenta,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_magenta",
+      "x": 90,
+      "y": 270
+    },
+    "color=magenta,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_magenta",
+      "x": 90,
+      "y": 90
+    },
+    "color=magenta,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit"
+    },
+    "color=magenta,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit",
+      "x": 180
+    },
+    "color=magenta,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit",
+      "x": 90
+    },
+    "color=magenta,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=magenta,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=magenta,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_magenta_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=light_blue,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue"
+    },
+    "color=light_blue,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue",
+      "x": 180
+    },
+    "color=light_blue,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue",
+      "x": 90
+    },
+    "color=light_blue,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue",
+      "x": 90,
+      "y": 180
+    },
+    "color=light_blue,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue",
+      "x": 90,
+      "y": 270
+    },
+    "color=light_blue,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_light_blue",
+      "x": 90,
+      "y": 90
+    },
+    "color=light_blue,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit"
+    },
+    "color=light_blue,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit",
+      "x": 180
+    },
+    "color=light_blue,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit",
+      "x": 90
+    },
+    "color=light_blue,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=light_blue,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=light_blue,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_light_blue_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=yellow,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_yellow"
+    },
+    "color=yellow,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_yellow",
+      "x": 180
+    },
+    "color=yellow,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_yellow",
+      "x": 90
+    },
+    "color=yellow,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_yellow",
+      "x": 90,
+      "y": 180
+    },
+    "color=yellow,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_yellow",
+      "x": 90,
+      "y": 270
+    },
+    "color=yellow,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_yellow",
+      "x": 90,
+      "y": 90
+    },
+    "color=yellow,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit"
+    },
+    "color=yellow,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit",
+      "x": 180
+    },
+    "color=yellow,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit",
+      "x": 90
+    },
+    "color=yellow,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=yellow,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=yellow,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_yellow_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=lime,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_lime"
+    },
+    "color=lime,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_lime",
+      "x": 180
+    },
+    "color=lime,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_lime",
+      "x": 90
+    },
+    "color=lime,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_lime",
+      "x": 90,
+      "y": 180
+    },
+    "color=lime,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_lime",
+      "x": 90,
+      "y": 270
+    },
+    "color=lime,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_lime",
+      "x": 90,
+      "y": 90
+    },
+    "color=lime,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit"
+    },
+    "color=lime,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit",
+      "x": 180
+    },
+    "color=lime,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit",
+      "x": 90
+    },
+    "color=lime,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=lime,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=lime,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_lime_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=pink,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_pink"
+    },
+    "color=pink,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_pink",
+      "x": 180
+    },
+    "color=pink,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_pink",
+      "x": 90
+    },
+    "color=pink,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_pink",
+      "x": 90,
+      "y": 180
+    },
+    "color=pink,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_pink",
+      "x": 90,
+      "y": 270
+    },
+    "color=pink,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_pink",
+      "x": 90,
+      "y": 90
+    },
+    "color=pink,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit"
+    },
+    "color=pink,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit",
+      "x": 180
+    },
+    "color=pink,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit",
+      "x": 90
+    },
+    "color=pink,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=pink,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=pink,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_pink_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=gray,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_gray"
+    },
+    "color=gray,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_gray",
+      "x": 180
+    },
+    "color=gray,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_gray",
+      "x": 90
+    },
+    "color=gray,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_gray",
+      "x": 90,
+      "y": 180
+    },
+    "color=gray,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_gray",
+      "x": 90,
+      "y": 270
+    },
+    "color=gray,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_gray",
+      "x": 90,
+      "y": 90
+    },
+    "color=gray,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit"
+    },
+    "color=gray,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit",
+      "x": 180
+    },
+    "color=gray,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit",
+      "x": 90
+    },
+    "color=gray,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=gray,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=gray,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_gray_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=light_gray,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray"
+    },
+    "color=light_gray,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray",
+      "x": 180
+    },
+    "color=light_gray,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray",
+      "x": 90
+    },
+    "color=light_gray,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray",
+      "x": 90,
+      "y": 180
+    },
+    "color=light_gray,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray",
+      "x": 90,
+      "y": 270
+    },
+    "color=light_gray,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_light_gray",
+      "x": 90,
+      "y": 90
+    },
+    "color=light_gray,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit"
+    },
+    "color=light_gray,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit",
+      "x": 180
+    },
+    "color=light_gray,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit",
+      "x": 90
+    },
+    "color=light_gray,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=light_gray,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=light_gray,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_light_gray_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=cyan,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_cyan"
+    },
+    "color=cyan,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_cyan",
+      "x": 180
+    },
+    "color=cyan,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_cyan",
+      "x": 90
+    },
+    "color=cyan,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_cyan",
+      "x": 90,
+      "y": 180
+    },
+    "color=cyan,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_cyan",
+      "x": 90,
+      "y": 270
+    },
+    "color=cyan,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_cyan",
+      "x": 90,
+      "y": 90
+    },
+    "color=cyan,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit"
+    },
+    "color=cyan,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit",
+      "x": 180
+    },
+    "color=cyan,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit",
+      "x": 90
+    },
+    "color=cyan,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=cyan,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=cyan,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_cyan_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=purple,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_purple"
+    },
+    "color=purple,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_purple",
+      "x": 180
+    },
+    "color=purple,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_purple",
+      "x": 90
+    },
+    "color=purple,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_purple",
+      "x": 90,
+      "y": 180
+    },
+    "color=purple,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_purple",
+      "x": 90,
+      "y": 270
+    },
+    "color=purple,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_purple",
+      "x": 90,
+      "y": 90
+    },
+    "color=purple,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit"
+    },
+    "color=purple,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit",
+      "x": 180
+    },
+    "color=purple,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit",
+      "x": 90
+    },
+    "color=purple,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=purple,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=purple,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_purple_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=blue,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_blue"
+    },
+    "color=blue,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_blue",
+      "x": 180
+    },
+    "color=blue,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_blue",
+      "x": 90
+    },
+    "color=blue,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_blue",
+      "x": 90,
+      "y": 180
+    },
+    "color=blue,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_blue",
+      "x": 90,
+      "y": 270
+    },
+    "color=blue,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_blue",
+      "x": 90,
+      "y": 90
+    },
+    "color=blue,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit"
+    },
+    "color=blue,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit",
+      "x": 180
+    },
+    "color=blue,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit",
+      "x": 90
+    },
+    "color=blue,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=blue,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=blue,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_blue_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=brown,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_brown"
+    },
+    "color=brown,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_brown",
+      "x": 180
+    },
+    "color=brown,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_brown",
+      "x": 90
+    },
+    "color=brown,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_brown",
+      "x": 90,
+      "y": 180
+    },
+    "color=brown,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_brown",
+      "x": 90,
+      "y": 270
+    },
+    "color=brown,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_brown",
+      "x": 90,
+      "y": 90
+    },
+    "color=brown,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit"
+    },
+    "color=brown,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit",
+      "x": 180
+    },
+    "color=brown,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit",
+      "x": 90
+    },
+    "color=brown,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=brown,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=brown,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_brown_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=green,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_green"
+    },
+    "color=green,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_green",
+      "x": 180
+    },
+    "color=green,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_green",
+      "x": 90
+    },
+    "color=green,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_green",
+      "x": 90,
+      "y": 180
+    },
+    "color=green,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_green",
+      "x": 90,
+      "y": 270
+    },
+    "color=green,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_green",
+      "x": 90,
+      "y": 90
+    },
+    "color=green,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit"
+    },
+    "color=green,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit",
+      "x": 180
+    },
+    "color=green,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit",
+      "x": 90
+    },
+    "color=green,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=green,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=green,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_green_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=red,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_red"
+    },
+    "color=red,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_red",
+      "x": 180
+    },
+    "color=red,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_red",
+      "x": 90
+    },
+    "color=red,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_red",
+      "x": 90,
+      "y": 180
+    },
+    "color=red,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_red",
+      "x": 90,
+      "y": 270
+    },
+    "color=red,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_red",
+      "x": 90,
+      "y": 90
+    },
+    "color=red,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit"
+    },
+    "color=red,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit",
+      "x": 180
+    },
+    "color=red,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit",
+      "x": 90
+    },
+    "color=red,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=red,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=red,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_red_lit",
+      "x": 90,
+      "y": 90
+    },
+    "color=black,facing=up,lit=false": {
+      "model": "neronotes:block/beat_light_black"
+    },
+    "color=black,facing=down,lit=false": {
+      "model": "neronotes:block/beat_light_black",
+      "x": 180
+    },
+    "color=black,facing=north,lit=false": {
+      "model": "neronotes:block/beat_light_black",
+      "x": 90
+    },
+    "color=black,facing=south,lit=false": {
+      "model": "neronotes:block/beat_light_black",
+      "x": 90,
+      "y": 180
+    },
+    "color=black,facing=west,lit=false": {
+      "model": "neronotes:block/beat_light_black",
+      "x": 90,
+      "y": 270
+    },
+    "color=black,facing=east,lit=false": {
+      "model": "neronotes:block/beat_light_black",
+      "x": 90,
+      "y": 90
+    },
+    "color=black,facing=up,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit"
+    },
+    "color=black,facing=down,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit",
+      "x": 180
+    },
+    "color=black,facing=north,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit",
+      "x": 90
+    },
+    "color=black,facing=south,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit",
+      "x": 90,
+      "y": 180
+    },
+    "color=black,facing=west,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit",
+      "x": 90,
+      "y": 270
+    },
+    "color=black,facing=east,lit=true": {
+      "model": "neronotes:block/beat_light_black_lit",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
