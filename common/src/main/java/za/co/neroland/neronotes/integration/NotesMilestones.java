@@ -82,6 +82,18 @@ public final class NotesMilestones {
         }
     }
 
+    /**
+     * A player finished a song with at least one hit. Opens their own record gates; only the gates are stored.
+     *
+     * @param playing how many of the band hit something
+     */
+    public static void performed(MinecraftServer server, UUID player, int playing, int percent, boolean concert,
+            int listeners, int most) {
+        for (String gate : NotesMilestoneRules.performed(playing, percent, concert, listeners, most)) {
+            ProgressionGates.open(server, player, Identifier.fromNamespaceAndPath(NeroNotesCommon.MOD_ID, gate));
+        }
+    }
+
     /** Record that {@code player} is in the Soundforge. Idempotent. */
     public static void enteredSoundforge(MinecraftServer server, UUID player) {
         ProgressionGates.open(server, player, ENTERED_SOUNDFORGE);

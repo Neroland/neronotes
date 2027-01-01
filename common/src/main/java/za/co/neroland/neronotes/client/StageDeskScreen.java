@@ -47,6 +47,7 @@ public class StageDeskScreen extends AbstractContainerScreen<StageDeskMenu> {
     private NotesButton minor;
     private NotesButton open;
     private NotesButton concert;
+    private NotesButton tip;
     private NotesButton play;
     private NotesButton join;
     private final List<NotesButton> parts = new ArrayList<>();
@@ -89,6 +90,7 @@ public class StageDeskScreen extends AbstractContainerScreen<StageDeskMenu> {
         concert = button(LEFT, 102, LEFT_W, "neronotes.stage.rehearsal", StageDeskMenu.BUTTON_CONCERT);
         play = button(LEFT, 120, LEFT_W, "neronotes.stage.start", StageDeskMenu.BUTTON_PLAY);
         join = button(RIGHT, 20, RIGHT_W, "neronotes.stage.join", StageDeskMenu.BUTTON_JOIN);
+        tip = button(RIGHT + RIGHT_W - 54, 20, 54, "neronotes.stage.tip", StageDeskMenu.BUTTON_TIP);
         for (int i = 0; i < Song.PARTS; i++) {
             NotesButton part = addRenderableWidget(new NotesButton(leftPos + RIGHT + 32 + i * 20, topPos + 37, 18, 13,
                     Component.literal(Integer.toString(i + 1)), ACCENT, pressed(StageDeskMenu.BUTTON_PART + i)));
@@ -137,6 +139,11 @@ public class StageDeskScreen extends AbstractContainerScreen<StageDeskMenu> {
         play.setMessage(Component.translatable(playing ? "neronotes.stage.stop" : "neronotes.stage.start"));
         play.active = edit || member && is(StageDeskMenu.DATA_OPEN);
         join.setMessage(Component.translatable(member ? "neronotes.stage.leave" : "neronotes.stage.join"));
+        int price = menu.value(StageDeskMenu.DATA_TIP);
+        join.setWidth(price > 0 ? RIGHT_W - 58 : RIGHT_W);
+        tip.show(price > 0);
+        tip.active = is(StageDeskMenu.DATA_TIP_NOW);
+        tip.setMessage(Component.translatable("neronotes.stage.tip", price));
         for (int i = 0; i < parts.size(); i++) {
             parts.get(i).setSelected(menu.value(StageDeskMenu.DATA_PART) == i + 1);
             parts.get(i).active = !jam;
@@ -209,6 +216,10 @@ public class StageDeskScreen extends AbstractContainerScreen<StageDeskMenu> {
     private void labels(GuiGraphicsExtractor graphics) {
         graphics.text(font, title.getString(), LEFT, 6, TITLE, false);
         graphics.text(font, Component.translatable("neronotes.stage.band").getString(), RIGHT, 6, TITLE, false);
+        if (menu.tips() > 0) {
+            String tips = Component.translatable("neronotes.stage.tips", menu.tips()).getString();
+            graphics.text(font, tips, RIGHT + RIGHT_W - font.width(tips), 6, SUBTLE, false);
+        }
         String speed = Component.translatable(jam() ? "neronotes.stage.tempo" : "neronotes.stage.speed",
                 menu.value(jam() ? StageDeskMenu.DATA_TEMPO : StageDeskMenu.DATA_SPEED)).getString();
         centre(graphics, speed, LEFT + LEFT_W / 2, 60, TITLE);

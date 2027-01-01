@@ -105,6 +105,18 @@ public final class Stages {
         }
     }
 
+    /** The nearest stage that invited this player and waits for an answer. */
+    public static @Nullable Stage inviting(ServerPlayer player) {
+        Stage nearest = null;
+        for (Stage stage : LIVE) {
+            if (stage.level() == player.level() && stage.invited(player.getUUID()) && (nearest == null
+                    || stage.pos().distSqr(player.blockPosition()) < nearest.pos().distSqr(player.blockPosition()))) {
+                nearest = stage;
+            }
+        }
+        return nearest;
+    }
+
     /** A player left the server, or asked for their data to be erased. */
     public static void forget(UUID player) {
         for (Stage stage : live()) {

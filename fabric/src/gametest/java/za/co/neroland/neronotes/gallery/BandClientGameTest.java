@@ -47,12 +47,17 @@ public final class BandClientGameTest implements FabricClientGameTest {
             world.getServer().runCommand("weather clear");
 
             context.waitTicks(20);
+            if ("concert".equals(System.getenv("NN_BANDS"))) {
+                ConcertScript.run(context, world, out);
+                return;
+            }
             if (!"stage".equals(System.getenv("NN_BANDS"))) {
                 for (Instrument instrument : Instrument.values()) {
                     play(context, world, instrument, out);
                 }
             }
             StageScript.run(context, world, out);
+            ConcertScript.run(context, world, out);
         }
     }
 

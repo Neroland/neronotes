@@ -11,6 +11,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
+import za.co.neroland.neronotes.band.CrowdRules;
 import za.co.neroland.neronotes.band.Grade;
 import za.co.neroland.neronotes.band.JamClock;
 import za.co.neroland.neronotes.band.NotePlay;
@@ -21,6 +22,7 @@ import za.co.neroland.neronotes.band.StageMode;
 import za.co.neroland.neronotes.band.StagePhase;
 import za.co.neroland.neronotes.band.Tally;
 import za.co.neroland.neronotes.client.ClientPlaybackEngine;
+import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.instrument.Instrument;
 import za.co.neroland.neronotes.network.JamEchoPayload;
 import za.co.neroland.neronotes.network.JamNotePayload;
@@ -106,6 +108,9 @@ public final class StageView {
                 result = tally;
                 resultAt = System.nanoTime();
             }
+            if (before != null && phase(before) == StagePhase.PLAYING && phase(now) == StagePhase.BREAK) {
+                applaud(now);
+            }
             clock.forget();
             heard = Double.NEGATIVE_INFINITY;
             due.clear();
@@ -132,6 +137,21 @@ public final class StageView {
                 cursor++;
             }
         }
+    }
+
+    /** The crowd claps after a song, and cheers after a good one. */
+    private void applaud(StageStatePayload now) {
+        float volume = NeroNotesConfig.VOLUME_CROWD.get().floatValue() * Math.min(1F, 0.4F + now.listeners() / 20F);
+        if (now.listeners() == 0 || volume <= 0 || !CrowdRules.claps(now.applause())
+                || !now.is(StageStatePayload.MEMBER | StageStatePayload.OWN) && ClientPlaybackEngine.mutesOthers()) {
+            return;
+        }
+        ClientPlaybackEngine.playSound(CrowdRules.cheers(now.applause()) ? StageClient.CHEER : StageClient.CLAP, volume, 1F,
+                pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0);
+    }
+
+    boolean idle() {
+        return phase(state) == StagePhase.IDLE;
     }
 
     void score(int ofSong, Score laid) {
@@ -385,7 +405,7 @@ public final class StageView {
 
     // ------------------------------------------------------------------ what the HUD asks
 
-    StageStatePayload state() {
+    public StageStatePayload state() {
         return state;
     }
 

@@ -142,16 +142,16 @@ final class StageScript {
         context.waitTicks(3);
     }
 
-    private static void use(ClientGameTestContext context, BlockPos pos) {
+    static void use(ClientGameTestContext context, BlockPos pos) {
         context.runOnClient(mc -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false)));
     }
 
-    private static void block(TestSingleplayerContext world, BlockPos pos, String block) {
+    static void block(TestSingleplayerContext world, BlockPos pos, String block) {
         command(world, "setblock %d %d %d neronotes:" + block, pos);
     }
 
-    private static void command(TestSingleplayerContext world, String format, BlockPos... places) {
+    static void command(TestSingleplayerContext world, String format, BlockPos... places) {
         Object[] numbers = new Object[places.length * 3];
         for (int i = 0; i < places.length; i++) {
             numbers[i * 3] = places[i].getX();

@@ -7,6 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import za.co.neroland.neronotes.band.CrowdRules;
 import za.co.neroland.neronotes.band.Grade;
 import za.co.neroland.neronotes.band.JamClock;
 import za.co.neroland.neronotes.band.Song;
@@ -180,6 +181,14 @@ final class StageHud {
             return;
         }
         int row = 0;
+        if (view.state().is(StageStatePayload.CONCERT) && !view.idle()) {
+            int y = top + row++ * 12;
+            graphics.fill(left, y, left + width, y + 11, PlayHud.PANEL);
+            int value = view.state().applause();
+            graphics.fill(left, y + 9, left + width * value / 100, y + 11, value >= CrowdRules.CHEER ? GOOD : FAIR);
+            String crowd = Component.translatable("neronotes.stage.hud.crowd", view.state().listeners()).getString();
+            graphics.text(font, font.plainSubstrByWidth(crowd, width - 4), left + 3, y + 1, PlayHud.TEXT, false);
+        }
         for (StageStatePayload.Performer one : view.state().band()) {
             Entity entity = minecraft.level.getEntity(one.entityId());
             if (entity == null || entity == minecraft.player) {

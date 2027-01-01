@@ -17,8 +17,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import za.co.neroland.nerolandcore.economy.CoreCurrencies;
+import za.co.neroland.nerolandcore.economy.CurrencyApi;
+import za.co.neroland.neronotes.NeroNotesCommon;
 import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
+import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.instrument.Instrument;
+import za.co.neroland.neronotes.integration.NotesMilestones;
 import za.co.neroland.neronotes.item.DiskContents;
 import za.co.neroland.neronotes.item.InstrumentItem;
 import za.co.neroland.neronotes.network.JamEchoPayload;
@@ -79,6 +84,7 @@ public final class Stage {
     private int speed = 100;
     private JamClock jam = new JamClock(JamClock.USUAL);
     private Applause applause = new Applause();
+    private final Crowd crowd;
     private boolean concert;
     private boolean changed;
     private int ticks;
@@ -87,6 +93,7 @@ public final class Stage {
         this.level = level;
         this.pos = pos.immutable();
         this.desk = desk;
+        this.crowd = new Crowd(level, this.pos);
         this.songId = level.getRandom().nextInt();
         Stages.add(this);
     }
@@ -307,6 +314,7 @@ public final class Stage {
     public void stop() {
         if (phase != StagePhase.IDLE) {
             phase = StagePhase.IDLE;
+            crowd.goHome();
             concert = false;
             song = null;
             changed = true;
@@ -346,6 +354,9 @@ public final class Stage {
         if (instrument == null || !instrument.reaches(pitch)) {
             return;
         }
+        if (concert) {
+            applause.add(Grade.OK, band.size()); // a jam has no score: playing along is enough
+        }
         send(player.getUUID(), new JamEchoPayload(pos, player.getId(), instrument.ordinal(), pitch, jam.echo(ms)));
     }
 
@@ -375,16 +386,83 @@ public final class Stage {
             } else if (phase == StagePhase.PLAYING && mode == StageMode.SONG && song != null) {
                 sweep(at);
                 if (at > song.lengthMs() + LATE_MS + Grade.WINDOW_MS) {
+                    performed();
                     phase = StagePhase.BREAK;
                     time = new StageTime(hasMore() ? -BREAK_MS : 0, System.nanoTime());
                     changed = true;
                 }
             }
         }
+        if (concert && phase != StagePhase.IDLE) {
+            gather();
+        }
+        crowd.walkHome();
         if (changed || phase == StagePhase.PLAYING && ticks % RESYNC_TICKS == 0) {
             changed = false;
             sync();
         }
+    }
+
+    private void gather() {
+        if (!NeroNotesConfig.CONCERT_CROWD.get()) {
+            return;
+        }
+        double at = phase == StagePhase.PLAYING ? time.position() : 0;
+        double farthest = 0;
+        for (UUID player : band.keySet()) {
+            if (level.getPlayerByUUID(player) instanceof ServerPlayer one) {
+                farthest = Math.max(farthest, Math.sqrt(one.distanceToSqr(Vec3.atBottomCenterOf(pos))));
+            }
+        }
+        crowd.tick(CrowdRules.front(farthest), applause.crowd(NeroNotesConfig.CONCERT_LISTENERS.get()),
+                CrowdRules.bob(at, mode == StageMode.JAM || song == null ? jam.beat() : song.beatMs()),
+                CrowdRules.cheers(applause.percent()));
+    }
+
+    /** A song is over: what each player did in it counts towards their own milestones. */
+    private void performed() {
+        int playing = 0;
+        for (Member member : band.values()) {
+            playing += member.tally.hits() > 0 ? 1 : 0;
+        }
+        for (Map.Entry<UUID, Member> entry : band.entrySet()) {
+            if (entry.getValue().tally.hits() > 0) {
+                NotesMilestones.performed(level.getServer(), entry.getKey(), playing, entry.getValue().tally.percent(),
+                        concert, crowd.size(), NeroNotesConfig.CONCERT_LISTENERS.get());
+            }
+        }
+    }
+
+    boolean hears(UUID mob) {
+        return crowd.has(mob);
+    }
+
+    /** What a tip costs here right now, or 0 when nobody can give one. */
+    public static int tipAmount() {
+        return CurrencyApi.hasRealProvider() ? NeroNotesConfig.CONCERT_TIP.get() : 0;
+    }
+
+    /** One tip from somebody in the audience, shared by the band. Only the sum is kept; the band is never told who. */
+    public @Nullable String tip(ServerPlayer giver) {
+        int amount = tipAmount();
+        UUID from = giver.getUUID();
+        if (amount <= 0 || !concert || phase == StagePhase.IDLE || band.isEmpty() || band.containsKey(from)) {
+            return "neronotes.stage.tip.not_now";
+        }
+        if (CurrencyApi.getBalance(from, CoreCurrencies.CREDITS) < amount) {
+            return "neronotes.stage.tip.too_little";
+        }
+        List<UUID> players = List.copyOf(band.keySet());
+        int[] shares = CrowdRules.share(amount, players.size());
+        int paid = 0;
+        for (int i = 0; i < shares.length; i++) {
+            if (shares[i] > 0 && CurrencyApi.transfer(from, players.get(i), CoreCurrencies.CREDITS, shares[i],
+                    NeroNotesCommon.MOD_ID, "concert_tip")) {
+                paid += shares[i];
+            }
+        }
+        desk.tipped(paid);
+        return paid > 0 ? "neronotes.stage.tip.thanks" : "neronotes.stage.tip.too_little";
     }
 
     private boolean hasMore() {
@@ -490,7 +568,7 @@ public final class Stage {
     }
 
     private int listeners() {
-        return 0;
+        return Math.min(255, crowd.size());
     }
 
     /** The desk's settings changed. */
@@ -520,6 +598,8 @@ public final class Stage {
             phase = StagePhase.IDLE;
             ResonanceService.stopStage(level, pos);
         }
+        concert = false;
+        crowd.forget();
         Stages.remove(this);
         band.keySet().forEach(Stages::left);
         band.clear();
@@ -534,6 +614,6 @@ public final class Stage {
 
     /** Nobody plays, nobody is invited and nobody listens. */
     public boolean idle() {
-        return band.isEmpty() && invited.isEmpty() && viewers.isEmpty() && phase == StagePhase.IDLE;
+        return band.isEmpty() && invited.isEmpty() && viewers.isEmpty() && phase == StagePhase.IDLE && crowd.gone();
     }
 }

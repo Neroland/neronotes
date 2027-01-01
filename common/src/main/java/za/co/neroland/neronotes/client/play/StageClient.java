@@ -25,6 +25,9 @@ public final class StageClient {
 
     static final Identifier COUNT = Identifier.fromNamespaceAndPath(NeroNotesCommon.MOD_ID, "stage.count");
 
+    static final Identifier CLAP = Identifier.fromNamespaceAndPath(NeroNotesCommon.MOD_ID, "crowd.clap");
+    static final Identifier CHEER = Identifier.fromNamespaceAndPath(NeroNotesCommon.MOD_ID, "crowd.cheer");
+
     private static final Map<BlockPos, StageView> STAGES = new HashMap<>();
     /** Scores come before the first word about a stage does. */
     private static final Map<BlockPos, StageScorePayload> EARLY = new HashMap<>();

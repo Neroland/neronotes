@@ -58,6 +58,8 @@ public class StageDeskBlockEntity extends BlockEntity {
     private boolean minor;
     private boolean open = true;
     private boolean concert;
+    /** All tips ever given here, as one sum: never who gave them. */
+    private long tips;
     private @Nullable Stage stage;
 
     public StageDeskBlockEntity(BlockPos pos, BlockState state) {
@@ -156,6 +158,17 @@ public class StageDeskBlockEntity extends BlockEntity {
     public void concert(boolean value) {
         concert = value;
         settingsChanged();
+    }
+
+    public long tips() {
+        return tips;
+    }
+
+    public void tipped(int amount) {
+        if (amount > 0) {
+            tips += amount;
+            setChanged();
+        }
     }
 
     private void settingsChanged() {
@@ -265,6 +278,7 @@ public class StageDeskBlockEntity extends BlockEntity {
         output.putBoolean("minor", minor);
         output.putBoolean("open", open);
         output.putBoolean("concert", concert);
+        output.putLong("tips", tips);
     }
 
     //? if >=1.21.6 {
@@ -292,6 +306,7 @@ public class StageDeskBlockEntity extends BlockEntity {
         minor = input.getBooleanOr("minor", false);
         open = input.getBooleanOr("open", true);
         concert = input.getBooleanOr("concert", false);
+        tips = Math.max(0, input.getLongOr("tips", 0));
     }
 
     private NonNullList<ItemStack> items() {

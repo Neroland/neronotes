@@ -38,6 +38,7 @@ public class StageDeskMenu extends AbstractContainerMenu {
     public static final int BUTTON_OPEN = 6;
     public static final int BUTTON_PLAY = 7;
     public static final int BUTTON_CONCERT = 8;
+    public static final int BUTTON_TIP = 9;
     public static final int BUTTON_JOIN = 10;
     public static final int BUTTON_PART = 11;
     public static final int BUTTON_INVITE = 20;
@@ -56,7 +57,15 @@ public class StageDeskMenu extends AbstractContainerMenu {
     public static final int DATA_PART = 10;
     /** One bit for each part somebody plays. */
     public static final int DATA_TAKEN = 11;
-    private static final int DATA_COUNT = 12;
+    /** What a tip costs; 0 when tips are off. */
+    public static final int DATA_TIP = 12;
+    public static final int DATA_TIP_NOW = 13;
+    /** The sum of all tips in two halves of 15 bits, for the owner only. */
+    public static final int DATA_TIPS_LOW = 14;
+    public static final int DATA_TIPS_HIGH = 15;
+    private static final int DATA_COUNT = 16;
+    private static final int HALF = 0x7FFF;
+    private static final int TIP_TICKS = 10;
 
     public static final int INVENTORY_Y = 140;
     private static final int LOOK_TICKS = 10;
@@ -66,6 +75,7 @@ public class StageDeskMenu extends AbstractContainerMenu {
     private final @Nullable ServerPlayer viewer;
     private List<DeskPlayersPayload.Row> rows = List.of();
     private int ticks;
+    private int tipped = -TIP_TICKS;
 
     public StageDeskMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, null, null);
@@ -123,6 +133,11 @@ public class StageDeskMenu extends AbstractContainerMenu {
         return data.get(index);
     }
 
+    /** All tips so far, as far as this viewer may see them. */
+    public int tips() {
+        return value(DATA_TIPS_LOW) | value(DATA_TIPS_HIGH) << 15;
+    }
+
     private void refresh() {
         if (desk == null || viewer == null) {
             return;
@@ -145,6 +160,11 @@ public class StageDeskMenu extends AbstractContainerMenu {
         data.set(DATA_MEMBER, stage != null && stage.has(viewer.getUUID()) ? 1 : 0);
         data.set(DATA_PART, part + 1);
         data.set(DATA_TAKEN, taken);
+        data.set(DATA_TIP, Stage.tipAmount());
+        data.set(DATA_TIP_NOW, stage != null && stage.concert() && !stage.has(viewer.getUUID()) ? 1 : 0);
+        int tips = desk.mayEdit(viewer) ? (int) Math.min(desk.tips(), HALF << 15 | HALF) : 0;
+        data.set(DATA_TIPS_LOW, tips & HALF);
+        data.set(DATA_TIPS_HIGH, tips >> 15);
     }
 
     @Override
@@ -188,6 +208,11 @@ public class StageDeskMenu extends AbstractContainerMenu {
                 desk.stage().leave(viewer.getUUID());
             } else {
                 refused = desk.stage().join(viewer);
+            }
+        } else if (id == BUTTON_TIP) {
+            if (desk.running() != null && ticks - tipped >= TIP_TICKS) {
+                tipped = ticks;
+                refused = desk.running().tip(viewer);
             }
         } else if (id >= BUTTON_PART && id < BUTTON_PART + Song.PARTS) {
             refused = desk.stage().take(viewer, id - BUTTON_PART);
