@@ -21,7 +21,6 @@ import za.co.neroland.neronotes.command.NeroNotesCommands;
 import za.co.neroland.neronotes.data.RetentionSweep;
 import za.co.neroland.neronotes.link.NotesLinkModule;
 import za.co.neroland.neronotes.network.NotesNetwork;
-import za.co.neroland.neronotes.signal.ResonanceService;
 
 /** NeoForge entry point for NeroNotes. */
 @Mod(NeroNotesCommon.MOD_ID)
@@ -74,7 +73,7 @@ public final class NeroNotesNeoForge {
         // server-tracked subscriber map never accumulates departed players.
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-                ResonanceService.unsubscribeAll(serverPlayer.getUUID());
+                NeroNotesCommon.onPlayerLeft(serverPlayer.getUUID());
             }
         });
         // Server lifecycle: clear ALL static server-side runtime state (the

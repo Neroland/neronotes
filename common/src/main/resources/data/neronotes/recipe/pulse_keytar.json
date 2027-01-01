@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_high_lead",
+    "Q": "minecraft:quartz",
+    "N": "minecraft:redstone"
+  },
+  "pattern": [
+    "  N",
+    "QF ",
+    "PQ "
+  ],
+  "result": {
+    "id": "neronotes:pulse_keytar"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#c:plates/nero_alloy",
+    "F": "neronotes:resonant_block_low_drone",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "C  ",
+    "CFP",
+    "  P"
+  ],
+  "result": {
+    "id": "neronotes:reactor_horn"
+  }
+}

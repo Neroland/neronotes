@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.instrument.Instrument;
 import za.co.neroland.neronotes.voice.VoiceFamily;
 
 /**
@@ -60,6 +61,9 @@ public final class NeroNotesCreativeTab {
                         accept(output, () -> NeroNotesItems.DISK_EXCHANGER.get());
                         accept(output, () -> NeroNotesItems.BLANK_DISK.get());
                         accept(output, () -> NeroNotesItems.CUSTOM_DISK.get());
+                        for (Instrument instrument : Instrument.values()) {
+                            accept(output, () -> NeroNotesItems.INSTRUMENTS.get(instrument).get());
+                        }
                     })
                     .build());
 

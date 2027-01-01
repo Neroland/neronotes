@@ -3,17 +3,16 @@ package za.co.neroland.neronotes.fabric;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
-import za.co.neroland.neronotes.client.ClientExchangerState;
-import za.co.neroland.neronotes.client.ClientPlaybackEngine;
-import za.co.neroland.neronotes.client.ClientSequencerState;
-import za.co.neroland.neronotes.client.DiskExchangerScreen;
-import za.co.neroland.neronotes.client.DiskPressScreen;
-import za.co.neroland.neronotes.client.SequencerScreen;
-import za.co.neroland.neronotes.menu.NeroNotesMenus;
+import za.co.neroland.neronotes.client.NotesClient;
 import za.co.neroland.neronotes.network.NotesNetwork;
 
 /** Fabric client entry point for NeroNotes. */
@@ -27,29 +26,36 @@ public final class NeroNotesFabricClient implements ClientModInitializer {
         for (NotesNetwork.ClientboundPayloadSpec<?> spec : NotesNetwork.clientboundPayloads()) {
             registerReceiver(spec);
         }
-        // Stage 3: the synchronised playback engine replaces the debug sinks.
-        ClientPlaybackEngine.install();
-        // Stage 5: sequencer session sink + the menu screens (registries are
-        // populated eagerly on Fabric, so the menu types resolve here).
-        ClientSequencerState.install();
-        // Stage 6: the Exchanger's library-page sink + screen.
-        ClientExchangerState.install();
-        //? if >=26.4 {
-        menuScreen(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-        menuScreen(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-        menuScreen(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        //?} else {
-        /*MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-        MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-        MenuScreens.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        *///?}
-        // Leaving a world: drop every client-side cache (playheads, sequencer
-        // session, exchanger page) so nothing from one world leaks into the next.
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            ClientPlaybackEngine.clearClientState();
-            ClientSequencerState.clear();
-            ClientExchangerState.clear();
+        NotesClient.install();
+        // Registries are populated eagerly on Fabric, so the menu types resolve here.
+        NotesClient.screens(new NotesClient.Screens() {
+            @Override
+            public <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void add(MenuType<M> type,
+                    MenuScreens.ScreenConstructor<M, S> constructor) {
+                //? if >=26.4 {
+                menuScreen(type, constructor);
+                //?} else {
+                /*MenuScreens.register(type, constructor);
+                *///?}
+            }
         });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> NotesClient.tick());
+        //? if >=26.1 {
+        NotesClient.keys().forEach(net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper::registerKeyMapping);
+        //?} else {
+        /*NotesClient.keys().forEach(net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper::registerKeyBinding);
+        *///?}
+        //? if >=26.4 {
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(NotesClient.HUD_ID,
+                graphics -> NotesClient.renderHud(graphics));
+        //?} else if >=1.21.6 {
+        /*net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(NotesClient.HUD_ID,
+                (graphics, delta) -> NotesClient.renderHud(graphics));
+        *///?} else {
+        /*net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register(
+                (graphics, delta) -> NotesClient.renderHud(graphics));
+        *///?}
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> NotesClient.clear());
     }
 
     private static <T extends CustomPacketPayload> void registerReceiver(
@@ -67,9 +73,8 @@ public final class NeroNotesFabricClient implements ClientModInitializer {
     //? if >=26.4 {
 
     // 26.4 keeps menu screens in a client registry; Fabric leaves it open until mod initialisation ends.
-    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
-            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
-            void menuScreen(net.minecraft.world.inventory.MenuType<M> type, MenuScreens.ScreenConstructor<M,
+    private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>>
+            void menuScreen(MenuType<M> type, MenuScreens.ScreenConstructor<M,
                     U> constructor) {
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
                 net.minecraft.resources.ResourceKey.create(

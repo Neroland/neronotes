@@ -8,7 +8,6 @@ import za.co.neroland.nerolandcore.data.PlayerDataErasure;
 import za.co.neroland.neronotes.NeroNotesCommon;
 import za.co.neroland.neronotes.library.LibraryStore;
 import za.co.neroland.neronotes.signal.ChannelStore;
-import za.co.neroland.neronotes.signal.ResonanceService;
 import za.co.neroland.neronotes.soundforge.SoundforgeSessionStore;
 
 /**
@@ -73,6 +72,6 @@ public final class NeroNotesData {
         ActivityStore.get(server).purgePlayerAndBackup(server, player);
         // Live runtime state (subscriptions are runtime-only; deleted channels
         // silence any Resonator still bound to them on its next emit).
-        ResonanceService.unsubscribeAll(player);
+        NeroNotesCommon.onPlayerLeft(player);
     }
 }

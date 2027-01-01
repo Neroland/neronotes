@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.neronotes.NeroNotesCommon;
 import za.co.neroland.neronotes.block.NeroNotesBlocks;
+import za.co.neroland.neronotes.instrument.Instrument;
 import za.co.neroland.neronotes.voice.VoiceFamily;
 
 /**
@@ -106,6 +107,18 @@ public final class NeroNotesItems {
     public static final RegistrationProvider.RegistryEntry<Item> CUSTOM_DISK =
             ITEMS.register("custom_disk", key -> new CustomDiskItem(
                     new Item.Properties().setId(key).stacksTo(1)));
+
+    /** The seven instruments, one for each voice family. */
+    public static final Map<Instrument, RegistrationProvider.RegistryEntry<Item>> INSTRUMENTS;
+
+    static {
+        Map<Instrument, RegistrationProvider.RegistryEntry<Item>> instruments = new EnumMap<>(Instrument.class);
+        for (Instrument instrument : Instrument.values()) {
+            instruments.put(instrument, ITEMS.register(instrument.id(), key -> new InstrumentItem(instrument,
+                    new Item.Properties().setId(key).stacksTo(1))));
+        }
+        INSTRUMENTS = Collections.unmodifiableMap(instruments);
+    }
 
     private NeroNotesItems() {
     }

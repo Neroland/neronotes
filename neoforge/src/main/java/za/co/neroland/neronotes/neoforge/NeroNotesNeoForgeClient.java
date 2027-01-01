@@ -1,9 +1,15 @@
 package za.co.neroland.neronotes.neoforge;
 
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 //? if >=26.4 {
 //?} else if >=1.20.5 {
 /*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -13,13 +19,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
-import za.co.neroland.neronotes.client.ClientExchangerState;
-import za.co.neroland.neronotes.client.ClientPlaybackEngine;
-import za.co.neroland.neronotes.client.ClientSequencerState;
-import za.co.neroland.neronotes.client.DiskExchangerScreen;
-import za.co.neroland.neronotes.client.DiskPressScreen;
-import za.co.neroland.neronotes.client.SequencerScreen;
-import za.co.neroland.neronotes.menu.NeroNotesMenus;
+import za.co.neroland.neronotes.client.NotesClient;
 
 /**
  * NeoForge client-only entry point: constructed on the physical client only
@@ -33,52 +33,66 @@ import za.co.neroland.neronotes.menu.NeroNotesMenus;
 public final class NeroNotesNeoForgeClient {
 
     public NeroNotesNeoForgeClient(IEventBus modEventBus) {
-        ClientPlaybackEngine.install();
-        ClientSequencerState.install();
-        ClientExchangerState.install();
+        NotesClient.install();
         //? if >=1.20.5 {
         modEventBus.addListener(NeroNotesNeoForgeClient::onRegisterScreens);
+        NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> NotesClient.tick());
         //?} else {
         /*modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(NeroNotesNeoForgeClient::onRegisterScreens));
-        *///?}
-        // Leaving a world: drop every client-side cache (playheads, sequencer
-        // session, exchanger page) so nothing from one world leaks into the next.
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
-            ClientPlaybackEngine.clearClientState();
-            ClientSequencerState.clear();
-            ClientExchangerState.clear();
+        // Before 1.20.5 the client tick is one event with a phase.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TickEvent.ClientTickEvent event) -> {
+            if (event.phase == net.neoforged.neoforge.event.TickEvent.Phase.END) {
+                NotesClient.tick();
+            }
         });
+        *///?}
+        modEventBus.addListener((RegisterKeyMappingsEvent event) -> NotesClient.keys().forEach(event::register));
+        //? if >=26.4 {
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
+                event.registerAboveAll(NotesClient.HUD_ID, graphics -> NotesClient.renderHud(graphics)));
+        //?} else if >=1.20.5 {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) ->
+                event.registerAboveAll(NotesClient.HUD_ID, (graphics, delta) -> NotesClient.renderHud(graphics)));
+        *///?} else {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent event) ->
+                event.registerAboveAll(NotesClient.HUD_ID.getPath(),
+                        (gui, graphics, partialTick, width, height) -> NotesClient.renderHud(graphics)));
+        *///?}
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> NotesClient.clear());
     }
 
     //? if >=26.4 {
     // 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
     private static void onRegisterScreens(net.neoforged.neoforge.registries.RegisterEvent event) {
-        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
-            screen(helper, NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-            screen(helper, NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-            screen(helper, NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        });
-    }
-
-    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
-            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
-            void screen(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
-                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>> helper,
-                    net.minecraft.world.inventory.MenuType<M> type,
-                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
-        helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper ->
+                NotesClient.screens(new NotesClient.Screens() {
+                    @Override
+                    public <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void add(MenuType<M> type,
+                            MenuScreens.ScreenConstructor<M, S> constructor) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+                    }
+                }));
     }
     //?} else if >=1.20.5 {
     /*private static void onRegisterScreens(RegisterMenuScreensEvent event) {
-        event.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-        event.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-        event.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
+        NotesClient.screens(new NotesClient.Screens() {
+            @Override
+            public <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void add(MenuType<M> type,
+                    MenuScreens.ScreenConstructor<M, S> constructor) {
+                event.register(type, constructor);
+            }
+        });
     }
     *///?} else {
     /*private static void onRegisterScreens() {
-        net.minecraft.client.gui.screens.MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
+        NotesClient.screens(new NotesClient.Screens() {
+            @Override
+            public <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void add(MenuType<M> type,
+                    MenuScreens.ScreenConstructor<M, S> constructor) {
+                MenuScreens.register(type, constructor);
+            }
+        });
     }
     *///?}
 }

@@ -12,6 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.band.NotePlay;
 import za.co.neroland.neronotes.score.Score;
 import za.co.neroland.neronotes.score.ScoreCodec;
 import za.co.neroland.neronotes.score.ScoreFormatException;
@@ -136,6 +137,12 @@ public final class NotesNetwork {
         SERVERBOUND.add(new ServerboundPayloadSpec<>(
                 ExchangerActionPayload.TYPE, ExchangerActionPayload.STREAM_CODEC,
                 ExchangerServerHandlers::handleAction));
+        // 0.15.0: instruments.
+        CLIENTBOUND.add(new ClientboundPayloadSpec<>(
+                PerformerNotePayload.TYPE, PerformerNotePayload.STREAM_CODEC,
+                payload -> BandClientHandlers.client().performerNote(payload)));
+        SERVERBOUND.add(new ServerboundPayloadSpec<>(
+                PlayNotePayload.TYPE, PlayNotePayload.STREAM_CODEC, NotePlay::onNote));
         NeroNotesCommon.LOGGER.debug(
                 "[NeroNotes] network channel {} declared {} clientbound / {} serverbound payload(s)",
                 CHANNEL_ID, CLIENTBOUND.size(), SERVERBOUND.size());

@@ -168,7 +168,7 @@ public final class ClientPlaybackEngine {
      *
      * @return false when that volume is off
      */
-    static boolean playVoice(String voiceId, int pitch, int velocity, float gain, double x, double y, double z, int delayTicks) {
+    public static boolean playVoice(String voiceId, int pitch, int velocity, float gain, double x, double y, double z, int delayTicks) {
         VoiceDefinition voice = VoiceRegistry.shared().resolve(voiceId);
         float volume = (float) (familyVolume(voice.family()) * velocity / Score.MAX_VELOCITY) * gain;
         if (volume <= 0.0F) {
@@ -180,7 +180,7 @@ public final class ClientPlaybackEngine {
     }
 
     /** Sounds one of the mod's sounds at a place, in the category of records and note blocks. */
-    static void playSound(Identifier sound, float volume, float multiplier, double x, double y, double z, int delayTicks) {
+    public static void playSound(Identifier sound, float volume, float multiplier, double x, double y, double z, int delayTicks) {
         SimpleSoundInstance instance = new SimpleSoundInstance(sound, SoundSource.RECORDS, volume, multiplier,
                 RandomSource.create(), false, 0, SoundInstance.Attenuation.LINEAR, x, y, z, false);
         if (delayTicks <= 0) {
@@ -246,6 +246,11 @@ public final class ClientPlaybackEngine {
         return NeroNotesConfig.MUTE_OTHER_BASES.get()
                 && minecraft.player != null
                 && !owner.equals(minecraft.player.getUUID());
+    }
+
+    /** Whether the local player turned down music that is not their own. */
+    public static boolean isMuted(UUID owner) {
+        return isMuted(Minecraft.getInstance(), owner);
     }
 
     private static double familyVolume(VoiceFamily family) {

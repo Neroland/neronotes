@@ -1,7 +1,13 @@
 package za.co.neroland.neronotes.forge;
 
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.event.TickEvent;
 //? if >=1.21.6 {
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 //?} else {
@@ -10,13 +16,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 *///?}
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-import za.co.neroland.neronotes.client.ClientExchangerState;
-import za.co.neroland.neronotes.client.ClientPlaybackEngine;
-import za.co.neroland.neronotes.client.ClientSequencerState;
-import za.co.neroland.neronotes.client.DiskExchangerScreen;
-import za.co.neroland.neronotes.client.DiskPressScreen;
-import za.co.neroland.neronotes.client.SequencerScreen;
-import za.co.neroland.neronotes.menu.NeroNotesMenus;
+import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.client.NotesClient;
 
 /**
  * Forge client-only bootstrap. Kept as a separate class so
@@ -41,40 +42,69 @@ public final class NeroNotesForgeClient {
     //?} else {
     /*public static void install(IEventBus modBusGroup) {
     *///?}
-        ClientPlaybackEngine.install();
-        ClientSequencerState.install();
-        ClientExchangerState.install();
+        NotesClient.install();
         //? if >=1.21.6 {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(NeroNotesForgeClient::onClientSetup);
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(NeroNotesForgeClient::onLoggingOut);
+        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> NotesClient.tick());
         //?} else {
         /*modBusGroup.addListener(NeroNotesForgeClient::onClientSetup);
         MinecraftForge.EVENT_BUS.addListener(NeroNotesForgeClient::onLoggingOut);
+        modBusGroup.addListener(NeroNotesForgeClient::onKeys);
         *///?}
+        // Separate blocks rather than nested ones: Stonecutter does not open a branch that holds a nested condition.
+        //? if >=1.20.4 <1.21.6 {
+        /*MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> NotesClient.tick());
+        *///?} else if <1.20.4 {
+        /*// Before 1.20.4 (Forge 49.0) the client tick is one event with a phase.
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+            if (event.phase == TickEvent.Phase.END) {
+                NotesClient.tick();
+            }
+        });
+        *///?}
+        //? if >=1.21.9 {
+        RegisterKeyMappingsEvent.BUS.addListener(NeroNotesForgeClient::onKeys);
+        //?} else if >=1.21.6 {
+        /*RegisterKeyMappingsEvent.getBus(modBusGroup).addListener(NeroNotesForgeClient::onKeys);
+        *///?}
+        hud(modBusGroup);
+    }
+
+    private static void onKeys(RegisterKeyMappingsEvent event) {
+        NotesClient.keys().forEach(event::register);
+    }
+
+    // The overlay event has moved between Forge builds of one Minecraft version; without it the keys still play.
+    //? if >=1.21.6 {
+    private static void hud(BusGroup modBusGroup) {
+    //?} else {
+    /*private static void hud(IEventBus modBusGroup) {
+    *///?}
+        try {
+            Class.forName(ForgePlayHud.EVENT_CLASS, false, NeroNotesForgeClient.class.getClassLoader());
+            ForgePlayHud.register(modBusGroup);
+        } catch (ClassNotFoundException | LinkageError missing) {
+            NeroNotesCommon.LOGGER.warn("[NeroNotes] this Forge build has no HUD layer event; the playing panel is off");
+        }
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
-        //? if >=26.4 {
-        event.enqueueWork(() -> {
-            screen(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-            screen(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-            screen(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        });
-        //?} else {
-        /*MenuScreens.register(NeroNotesMenus.SEQUENCER.get(), SequencerScreen::new);
-        MenuScreens.register(NeroNotesMenus.DISK_PRESS.get(), DiskPressScreen::new);
-        MenuScreens.register(NeroNotesMenus.DISK_EXCHANGER.get(), DiskExchangerScreen::new);
-        *///?}
+        event.enqueueWork(() -> NotesClient.screens(new NotesClient.Screens() {
+            @Override
+            public <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void add(MenuType<M> type,
+                    MenuScreens.ScreenConstructor<M, S> constructor) {
+                //? if >=26.4 {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                        net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+                //?} else {
+                /*MenuScreens.register(type, constructor);
+                *///?}
+            }
+        }));
     }
 
     //? if >=26.4 {
-    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
-            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
-            void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
-        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
-                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
-    }
-
     // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no
     // register event for them, so each registry is opened just long enough to add this mod's entries.
     @SuppressWarnings("unchecked")
@@ -92,11 +122,7 @@ public final class NeroNotesForgeClient {
     }
     //?}
 
-    // Leaving a world: drop every client-side cache (playheads, sequencer
-    // session, exchanger page) so nothing from one world leaks into the next.
     private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        ClientPlaybackEngine.clearClientState();
-        ClientSequencerState.clear();
-        ClientExchangerState.clear();
+        NotesClient.clear();
     }
 }

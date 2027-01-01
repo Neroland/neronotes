@@ -31,6 +31,9 @@ public final class ForgeNetworkPlatform implements NetworkPlatform {
                     payload.getClass().getSimpleName(), NotesNetwork.CHANNEL_ID);
             return;
         }
+        if (!ch.isRemotePresent(player.connection.getConnection())) {
+            return;
+        }
         ch.send(payload, PacketDistributor.PLAYER.with(player));
     }
 
@@ -40,6 +43,11 @@ public final class ForgeNetworkPlatform implements NetworkPlatform {
         if (ch == null) {
             NeroNotesCommon.LOGGER.warn("[NeroNotes] dropped client->server payload {} — {} channel not built yet",
                     payload.getClass().getSimpleName(), NotesNetwork.CHANNEL_ID);
+            return;
+        }
+        // Keys work on any server, also on one without this mod.
+        var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+        if (connection == null || !ch.isRemotePresent(connection.getConnection())) {
             return;
         }
         ch.send(payload, PacketDistributor.SERVER.noArg());
