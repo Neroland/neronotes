@@ -5,9 +5,6 @@ Composition in NeroNotes happens **inside the Soundforge** — walk through a ch
 composing studio. Everything below only works inside the Soundforge; outside it, these blocks are
 decorative.
 
-> All block textures are generated placeholders and every instrument voice aliases a vanilla sound
-> event in this release.
-
 ## The Transport Lectern
 
 The matte-black console beside the return gate. Using it opens the **sequencer**: a paged note grid
@@ -77,11 +74,12 @@ both the actual size and the limit** — the press never trims or truncates a co
 
 - **Play it at home** — right-click a [Resonator](Resonant-Blocks-and-Resonators.md) with the disk
   in hand to load its composition (the disk is read, not consumed), then right-click to play.
+- **Play it live** — put it into a [Stage Desk](Live-Bands-and-Concerts.md) and play its four layers as parts, alone or with
+  friends.
 - **Publish it** — take it to the [Publish Lectern](Publishing-and-the-Disk-Exchanger.md) to share
   it in the server-wide library, where other players can copy it through the Disk Exchanger.
 
-Still deliberately out of this release: real-audio import, `.ogg` files (all voices alias vanilla
-sounds), MIDI import, and in-world note placement — the sequencer GUI at the lectern is the
+Still deliberately out of this release: real-audio import, MIDI import, and in-world note placement — the sequencer GUI at the lectern is the
 composing surface, with the walls and pedestals as in-world selection aids.
 
 ## Configuration

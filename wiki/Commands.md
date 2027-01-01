@@ -12,6 +12,13 @@ management from chat, and your data rights.
 | --- | --- | --- |
 | `/neronotes soundforge return` | Any player **inside** the Soundforge | The exit hatch: returns you to your saved entry point (or the world spawn if the anchor is gone). Does nothing outside the Soundforge; needs no operator rights — being able to leave never depends on op status. |
 
+## Live bands
+
+| Command | Who | Effect |
+| --- | --- | --- |
+| `/neronotes band accept` | A player who was invited | Joins the band whose owner invited you. Stand near its [Stage Desk](Live-Bands-and-Concerts.md). |
+| `/neronotes band leave` | Anyone in a band | Leaves the band. |
+
 ## Shared library
 
 The same server-side flows as the [Publish Lectern and Disk Exchanger](Publishing-and-the-Disk-Exchanger.md).
@@ -42,7 +49,7 @@ block so a server owner can see the mod working without building anything.
 
 | Command | Who | Effect |
 | --- | --- | --- |
-| `/neronotes gallery` | Operator | Builds a labelled showcase plaza a few blocks east of you: all seven Resonant Blocks (one per voice family), a Resonator, the Harmonic Gate, the transport lectern, the Disk Press, the Publish Lectern, the Disk Exchanger, the four pattern walls (layers 1–4) and the seven voice pedestals, each with a floating label saying what it does. The Resonator is loaded with a built-in four-layer demo composition whose loop points make it repeat until stopped; it plays on **your own** `gallery` channel (created if absent, reused if you already have one — an ordinary owner channel) through the normal server-side authorisation path, and the Resonant Blocks of the families it plays flare in time. Re-running the command in the same spot rebuilds in place without stacking labels. |
+| `/neronotes gallery` | Operator | Builds a labelled showcase plaza a few blocks east of you: all seven Resonant Blocks (one per voice family), a Resonator, the Harmonic Gate, the transport lectern, the Disk Press, the Publish Lectern, the Disk Exchanger, the four pattern walls (layers 1–4) the seven voice pedestals, a Stage Desk with a Stage Monitor for each part, Beat Lights and a Cue Box, and the seven instruments, each with a floating label saying what it does. The Resonator is loaded with a built-in four-layer demo composition whose loop points make it repeat until stopped; it plays on **your own** `gallery` channel (created if absent, reused if you already have one — an ordinary owner channel) through the normal server-side authorisation path, and the Resonant Blocks of the families it plays flare in time. Re-running the command in the same spot rebuilds in place without stacking labels. |
 | `/neronotes gallery clear` | Operator | Removes the gallery footprint (blocks and labels). Run it standing where you ran `gallery`. Breaking or clearing the Resonator stops the demo and frees its channel play slot; the `gallery` channel itself remains yours, like any channel you own. |
 
 ## What has no command (on purpose)

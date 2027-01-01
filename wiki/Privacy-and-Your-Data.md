@@ -13,6 +13,8 @@ The full policy ships with the mod as `PRIVACY.md`.
 - Published library entries with an **aggregate download count only** — no listening history, no
   record of who downloaded what or when, no play logs.
 - Resonance channel ownership and trust lists.
+- Which Stage Desks you own. Nothing is kept about who played in a band, how well they played, who listened or who gave a
+  tip; a desk only keeps the total of its tips.
 - Your Soundforge return anchor and session score.
 - A last-seen timestamp (UUID + login time, nothing else) that only exists to drive the retention
   sweep below.
@@ -21,7 +23,7 @@ The full policy ships with the mod as `PRIVACY.md`.
 
 Run **`/neronotes data export`** — self-service, no operator needed. You get a chat summary, and
 the full record is written to `neronotes/exports/<your-uuid>.json` inside the world folder
-(operator-controlled, like the rest of the world save). It includes your channels, trust
+(operator-controlled, like the rest of the world save). It includes your channels, how many Stage Desks you own, trust
 memberships, session summary and every library entry you authored — including anonymous ones —
 with the full scores base64-encoded for portability. Only your own data is included; other players
 appear at most as counts.
@@ -39,6 +41,8 @@ purges your data across all installed Neroland mods. Operators can equally use C
 **Published compositions: the link is severed, the work is kept.** Your library entries become
 anonymous — no UUID, no name — but the compositions stay published and every disk other players
 downloaded keeps playing. Erasure removes the person, not other players' music.
+
+**Your Stage Desks** stay where they are, but no longer have an owner. The next player who opens one becomes its owner.
 
 **Pressed disks already in circulation** keep whatever attribution was chosen at press time — they
 are item data in other players' inventories, which the server cannot enumerate or rewrite (the

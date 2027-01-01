@@ -4,10 +4,6 @@ NeroNotes' first in-world instruments: seven **Resonant Blocks** — matte-black
 to one voice family — and the **Resonator**, a disk player that performs a whole composition on a
 [resonance channel](Resonance-Channels.md), in sync for every listener.
 
-> **Placeholder art:** the block textures in this release are generated placeholders (a matte
-> near-black base with a neon accent per voice family), not final art. All sounds are aliases of
-> vanilla sound events — no custom audio ships yet.
-
 In survival, all eight are crafted (recipes below). In creative mode, every NeroNotes block and item lives
 in the dedicated **NeroNotes** creative tab.
 

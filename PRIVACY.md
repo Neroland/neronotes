@@ -46,11 +46,15 @@ is never sent to the mod authors:
 - published library entries and aggregate download counts — there is **no listening history, no
   per-download identity or timestamp, and no play log**; a download increments one integer;
 - resonance channel ownership and trust lists;
+- which Stage Desks you own: a random id of the desk and your UUID, so that only you can change its settings. The place of
+  the desk is not in that record. A desk keeps the total of its tips, never who gave them. Who is in a band, what they
+  play, their scores, invitations and the audience are kept in memory only and forgotten when the music or the server stops;
 - your Soundforge return anchor and session score;
 - a last-seen timestamp (UUID + login time only) that exists solely to drive the retention sweep
   below;
 - per-player milestone flags ("has published a composition", "has published 10 / 25", "has been
-  listened to", "a channel reached 10 / 25 listeners", "has entered the Soundforge") kept in
+  listened to", "a channel reached 10 / 25 listeners", "has entered the Soundforge", "has played a song on a stage", "has played one with somebody else", "has hit 95% of a part",
+  "has played a concert", "has played for a full house") kept in
   Neroland Core's progression-gate store, which Core's own privacy notice and erasure cover; they
   record no composition, channel or listener, and no new counter is stored for them.
 
@@ -67,7 +71,7 @@ by size only, so use `/neronotes data export` for the full score bytes.
 data. This goes through Neroland Core's shared player-data erasure hook, so one request purges you
 across all Neroland mods; operators can equally use Core's `/neroland data eraseme` /
 `/neroland data erase <uuid>`. NeroNotes then deletes your Soundforge session, your channels, your
-entries on other channels' trust lists and your last-seen record, and refreshes its recovery
+entries on other channels' trust lists, the ownership of your Stage Desks and your last-seen record, and refreshes its recovery
 backups so no erased row survives in a backup file.
 
 **What happens to a published composition when its author is erased: the link is severed, the work
@@ -99,6 +103,12 @@ NeroEconomy records the payment in its own ledger (origin `neronotes/library_cop
 covered by NeroEconomy's privacy notice and is exported and erased with that player's economy data.
 Pressed disks are tagged `neroeconomy:untradeable`, so NeroEconomy never lists, vaults or sends
 them — the composer UUID and title inside a disk are never stored by the economy.
+
+## Tips at concerts (only when a server turns them on)
+
+With `concert.tip_amount` above 0 and a mod that provides money, a listener can tip a band. NeroNotes hands that mod the
+UUIDs of the giver and of the band's players for the payment and stores neither. The band is never told who paid. NeroEconomy
+records the payment in its own ledger (reason `concert_tip`), which its own privacy notice covers.
 
 ## Legal basis and your rights
 

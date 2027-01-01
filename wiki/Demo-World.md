@@ -22,7 +22,10 @@ make a new one whenever you want a fresh copy.
 | Disk Exchanger | A library with three pieces in it, and a chest with blank and pressed disks | Copy a piece to a blank disk, then use the disk on the Resonator |
 | Harmonic Gate | A gate kept charged by a Creative Battery | Right-click it to visit the Soundforge; the gate there brings you back |
 | Resonant Blocks | Eight blocks tuned to a scale | Right-click to play a note, sneak and right-click to raise it |
+| Live Stage | A Stage Desk with two songs, four monitors, Beat Lights, a Cue Box with a lamp, and a chest with all seven instruments | Take an instrument, join at the desk and press Play |
 | Composer's Desk | The Transport Lectern, Disk Press, Publish Lectern, Voice Pedestals and Pattern Walls | These work inside the Soundforge, so go through the gate to use them |
+
+![The Live Stage with its monitors and lights](https://raw.githubusercontent.com/Neroland/neronotes/main/art/demo/neronotes_demo_band.png)
 
 ![The Resonator and the Resonant Blocks around it](https://raw.githubusercontent.com/Neroland/neronotes/main/art/demo/neronotes_demo_stage.png)
 
@@ -30,8 +33,9 @@ make a new one whenever you want a fresh copy.
 
 ![The library in the Disk Exchanger](https://raw.githubusercontent.com/Neroland/neronotes/main/art/demo/neronotes_demo_exchanger_screen.png)
 
-The music fades out about 16 blocks from the Resonator. The pieces have no composer, and the exhibit stores nothing
-about you.
+The music fades out about 16 blocks from the Resonator. The pieces have no composer. The Stage Desk has no owner until
+somebody opens it; then it belongs to that player, as any desk does.
 
-See also [Resonant Blocks and Resonators](Resonant-Blocks-and-Resonators.md) and
+See also [Live bands and concerts](Live-Bands-and-Concerts.md),
+[Resonant Blocks and Resonators](Resonant-Blocks-and-Resonators.md) and
 [Publishing and the Disk Exchanger](Publishing-and-the-Disk-Exchanger.md).

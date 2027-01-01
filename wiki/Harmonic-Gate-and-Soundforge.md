@@ -5,9 +5,6 @@ the void, reached through the **Harmonic Gate** — a powered machine block. Com
 *there* by design; everything else in NeroNotes (Resonant Blocks, resonance channels, Resonators)
 works everywhere, from your first day on Earth, with no gate in the way.
 
-> **Placeholder art note:** like the Stage 3 blocks, the Harmonic Gate's textures are generated
-> placeholders (matte black with a violet neon arch) until a real art pass replaces them.
-
 ## The Harmonic Gate
 
 A blast-resistant, matte-black block with a violet neon arch. The arch stays dim while the gate

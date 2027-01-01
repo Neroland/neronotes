@@ -4,8 +4,6 @@ Once a composition is pressed onto a [Resonant Disk](Sequencer-and-Disk-Press.md
 with the whole server: **publish** it to the shared library at the Publish Lectern in the Soundforge,
 and anyone can **download** a copy at a Disk Exchanger back home.
 
-> Block textures are generated placeholders for now, like the rest of the mod's art.
-
 ## The shared library
 
 The library is one server-wide catalogue of published compositions. Each entry holds the
