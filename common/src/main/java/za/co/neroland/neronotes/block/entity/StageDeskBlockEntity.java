@@ -1,5 +1,6 @@
 package za.co.neroland.neronotes.block.entity;
 
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
+import za.co.neroland.neronotes.band.StageSummary;
+import za.co.neroland.neronotes.band.StagePhase;
 import za.co.neroland.neronotes.band.JamClock;
 import za.co.neroland.neronotes.band.Song;
 import za.co.neroland.neronotes.band.Stage;
@@ -194,6 +197,18 @@ public class StageDeskBlockEntity extends BlockEntity {
 
     public @Nullable Stage running() {
         return stage;
+    }
+
+    /** What the companion app may show of this stage. The id says nothing about where it stands. */
+    public StageSummary view(boolean own) {
+        int songs = 0;
+        for (int slot = 0; slot < DISKS; slot++) {
+            songs += disk(slot) == null ? 0 : 1;
+        }
+        boolean live = stage != null && stage.phase() != StagePhase.IDLE;
+        return new StageSummary(UUID.nameUUIDFromBytes(("stage:" + deskId).getBytes(StandardCharsets.UTF_8)).toString(),
+                own, mode, live ? stage.phase() : StagePhase.IDLE, open, concert, songs, stage == null ? 0 : stage.players(),
+                live ? stage.title() : "", live ? stage.applause().percent() : 0, tips);
     }
 
     public void serverTick(ServerLevel server, BlockState state) {

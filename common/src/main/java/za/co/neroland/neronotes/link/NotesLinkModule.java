@@ -56,7 +56,7 @@ public final class NotesLinkModule {
     public static final String MODULE_ID = NeroNotesCommon.MOD_ID;
 
     /** The snapshot schema revision. Bump on any change to a section's shape. */
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     /** The shared library of published compositions (public by design; anonymous entries name nobody). */
     public static final String SECTION_LIBRARY = "library";
@@ -66,6 +66,8 @@ public final class NotesLinkModule {
     public static final String SECTION_CHANNELS = "channels";
     /** The currently playing subset of those same channels. */
     public static final String SECTION_NOW_PLAYING = "now_playing";
+    /** The loaded Stage Desks the requester owns, and the one they play at. Counts only: never a place or a player. */
+    public static final String SECTION_STAGES = "stages";
 
     /** Start the Resonator(s) bound to one of the requester's own channels. Owner/trust-gated. */
     public static final String ACTION_PLAY = "play";
@@ -95,7 +97,7 @@ public final class NotesLinkModule {
                 return;
             }
             LinkModuleInfo info = new LinkModuleInfo(MODULE_ID, modVersion(), SCHEMA_VERSION,
-                    List.of(SECTION_LIBRARY, SECTION_DISKS, SECTION_CHANNELS, SECTION_NOW_PLAYING),
+                    List.of(SECTION_LIBRARY, SECTION_DISKS, SECTION_CHANNELS, SECTION_NOW_PLAYING, SECTION_STAGES),
                     List.of(ACTION_PLAY, ACTION_STOP));
             // One provider and one handler cover the whole module; Core keys both on the module id.
             NeroLinkRegistry.registerSnapshotProvider(new NotesLinkSnapshots(), info);

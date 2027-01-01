@@ -1,8 +1,6 @@
 {
   "neronotes.menu.open_failed": "This screen could not be opened. Please try again.",
-
   "itemGroup.neronotes": "NeroNotes",
-
   "block.neronotes.resonant_block_deep_bass": "Deep Bass Resonant Block",
   "block.neronotes.resonant_block_sub_pad": "Sub Pad Resonant Block",
   "block.neronotes.resonant_block_low_drone": "Low Drone Resonant Block",
@@ -18,14 +16,11 @@
   "block.neronotes.disk_press": "Disk Press",
   "block.neronotes.publish_lectern": "Publish Lectern",
   "block.neronotes.disk_exchanger": "Disk Exchanger",
-
   "item.neronotes.blank_disk": "Blank Resonant Disk",
   "item.neronotes.custom_disk": "Resonant Disk",
-
   "blueprint.neronotes.bandstand_1": "Bandstand I",
   "blueprint.neronotes.bandstand_2": "Bandstand II",
   "blueprint.neronotes.bandstand_3": "Bandstand III",
-
   "neronotes.tooltip.resonant_block.tap": "Tap to sound its note; sneak-tap to tune it a step higher.",
   "neronotes.tooltip.resonant_block.resonance": "Flares and retunes when nearby resonance of its family plays.",
   "neronotes.tooltip.resonator.disk": "Plays a composition to its resonance channel, in sync for every listener.",
@@ -46,17 +41,14 @@
   "neronotes.tooltip.disk_exchanger.copy": "Also duplicates a disk you hold. Downloads count a number, never a name.",
   "neronotes.tooltip.blank_disk": "An unwritten resonant disk. The Disk Press in the Soundforge gives it a voice.",
   "neronotes.tooltip.custom_disk.empty": "This disk carries no readable composition.",
-
   "neronotes.disk.author": "By %s",
   "neronotes.disk.author_anonymous": "By an anonymous composer",
   "neronotes.disk.stats": "%s layer(s), %s note(s), %s BPM",
-
   "neronotes.resonator.no_disk": "This Resonator holds no composition yet.",
   "neronotes.resonator.denied": "Only the channel owner, trusted players or an operator may control this Resonator.",
   "neronotes.resonator.channel_busy": "Too many channels are already playing nearby.",
   "neronotes.resonator.disk_loaded": "The Resonator adopts \"%s\". The disk stays with you.",
   "neronotes.resonator.disk_cleared": "The Resonator falls silent — its composition is cleared.",
-
   "neronotes.gate.entered": "The Harmonic Gate carries you into the Soundforge.",
   "neronotes.gate.returned": "The Soundforge releases you — you are back where you started.",
   "neronotes.gate.returned_fallback": "No return anchor was found, so the gate set you down at the world spawn.",
@@ -64,7 +56,6 @@
   "neronotes.gate.unavailable": "The Soundforge is not available in this world.",
   "neronotes.command.soundforge_return.not_inside": "You are not in the Soundforge.",
   "neronotes.command.player_only": "Only a player can use this command.",
-
   "neronotes.sequencer.title": "Soundforge Sequencer",
   "neronotes.sequencer.outside": "The console is silent — composition happens inside the Soundforge.",
   "neronotes.sequencer.preview": "Preview",
@@ -79,7 +70,6 @@
   "neronotes.sequencer.no_such_layer": "Your session has no layer %s yet.",
   "neronotes.sequencer.voice_selected": "Active layer voice: %s",
   "neronotes.sequencer.no_session": "Open the transport lectern first to start a session.",
-
   "neronotes.gui.gauge.score_size": "Score size",
   "neronotes.gui.gauge.budget.amount": "%s / %s bytes (%s%%)",
   "neronotes.gui.gauge.budget.growing": "Growing, +%s bytes/s",
@@ -87,7 +77,6 @@
   "neronotes.gui.gauge.budget.steady": "Not changing",
   "neronotes.gui.gauge.budget.room": "%s bytes of room left",
   "neronotes.gui.gauge.budget.over": "%s bytes over the limit: trim the score",
-
   "neronotes.press.title": "Disk Press",
   "neronotes.press.title_hint": "Composition title...",
   "neronotes.press.credited": "Credited to you",
@@ -102,7 +91,6 @@
   "neronotes.press.name_too_long": "That title is too long — at most %s characters.",
   "neronotes.press.name_blocked": "That title is not allowed on this server.",
   "neronotes.press.done": "The press hums — your composition is written.",
-
   "neronotes.library.publish.outside": "The publish lectern is silent — publishing happens inside the Soundforge.",
   "neronotes.library.publish.disabled": "Publishing to the shared library is disabled on this server.",
   "neronotes.library.publish.no_disk": "Hold the pressed Resonant Disk you want to publish.",
@@ -112,7 +100,6 @@
   "neronotes.library.publish.quota": "You already hold your %s published entries — unpublish one first.",
   "neronotes.library.publish.done": "Published to the shared library as entry #%s. The disk stays yours.",
   "neronotes.library.publish.pending": "Submitted as entry #%s — it appears in the library once an operator approves it.",
-
   "neronotes.exchanger.title": "Disk Exchanger",
   "neronotes.exchanger.disabled": "The Disk Exchanger is disabled on this server.",
   "neronotes.exchanger.copy": "Copy",
@@ -131,7 +118,6 @@
   "neronotes.exchanger.price.split": "You pay %1$s credits. The composer receives %2$s (%3$s to the Reserve). Copies of anonymous entries or your own go wholly to the Reserve.",
   "neronotes.exchanger.copied": "The Exchanger writes the composition onto your disk.",
   "neronotes.exchanger.duplicated": "The Exchanger writes an exact duplicate onto your disk.",
-
   "neronotes.command.library.empty": "The shared library holds no compositions yet.",
   "neronotes.command.library.header": "Shared library — page %s/%s, %s published:",
   "neronotes.command.library.row": "#%s %s — by %s — %s download(s)",
@@ -141,7 +127,6 @@
   "neronotes.command.library.removed": "Removed library entry #%s.",
   "neronotes.command.library.approved": "Approved library entry #%s — it is now visible.",
   "neronotes.command.library.not_pending": "Library entry #%s is not awaiting approval.",
-
   "neronotes.command.data.export.done": "Your NeroNotes data was exported to %s inside the world folder.",
   "neronotes.command.data.export.summary": "Owned channels: %s · trusted on: %s · published entries: %s · Soundforge session: %s",
   "neronotes.command.data.export.session_yes": "yes",
@@ -151,7 +136,6 @@
   "neronotes.command.data.erase_me.warning": "This permanently erases your stored Neroland data: your published entries become anonymous (the compositions stay), and your Soundforge session, channels, trust entries and activity record are deleted. This cannot be undone.",
   "neronotes.command.data.erase_me.confirm_hint": "Run '/neronotes data erase-me confirm' to proceed.",
   "neronotes.command.data.erase_me.done": "Your stored Neroland data has been erased. Published compositions remain, anonymously.",
-
   "neronotes.voice_family.deep_bass": "Deep Bass",
   "neronotes.voice_family.sub_pad": "Sub Pad",
   "neronotes.voice_family.low_drone": "Low Drone",
@@ -159,7 +143,6 @@
   "neronotes.voice_family.glassy_pluck": "Glassy Pluck",
   "neronotes.voice_family.percussion": "Percussion",
   "neronotes.voice_family.synth_texture": "Synth Texture",
-
   "neronotes.voice.void_bass": "Void Bass",
   "neronotes.voice.grav_pad": "Grav Pad",
   "neronotes.voice.reactor_drone": "Reactor Drone",
@@ -168,7 +151,6 @@
   "neronotes.voice.plasma_kick": "Plasma Kick",
   "neronotes.voice.nebula_texture": "Nebula Texture",
   "neronotes.voice.fallback": "Fallback Voice",
-
   "subtitles.neronotes.voice.void_bass": "Void Bass thrums",
   "subtitles.neronotes.voice.grav_pad": "Grav Pad swells",
   "subtitles.neronotes.voice.reactor_drone": "Reactor Drone hums",
@@ -318,7 +300,7 @@
   "neronotes.stage.tip.thanks": "The band thanks you.",
   "neronotes.stage.tip.not_now": "You can tip a band during its concert.",
   "neronotes.stage.tip.too_little": "You do not have enough credits for a tip.",
-  "neronotes.stage.hud.crowd": "%s listening   applause %s%%",
+  "neronotes.stage.hud.crowd": "%s listening",
   "neronotes.command.band.nothing": "No band waits for your answer, and you are in none.",
   "neronotes.stage.tempo": "Tempo %s",
   "neronotes.stage.speed": "Speed %s%%",
@@ -331,5 +313,27 @@
   "neronotes.stage.hud.score": "%s%%   run %s",
   "neronotes.stage.hud.song": "%s   part %s",
   "neronotes.stage.hud.jam": "Jam in %s %s   tempo %s",
-  "neronotes.stage.hud.bar": "Bar %s"
+  "neronotes.stage.hud.bar": "Bar %s",
+  "quest.neronotes.resonance.set_the_stage.title": "Set the Stage",
+  "quest.neronotes.resonance.set_the_stage.desc": "Craft a Stage Desk. It holds the songs, and the band gathers around it.",
+  "quest.neronotes.resonance.first_song.title": "First Song",
+  "quest.neronotes.resonance.first_song.desc": "Put a pressed disk on a Stage Desk, take an instrument, join in and play a song to its end.",
+  "quest.neronotes.resonance.played_together.title": "Played Together",
+  "quest.neronotes.resonance.played_together.desc": "Play a song to its end with at least one other player in the band.",
+  "quest.neronotes.resonance.first_concert.title": "Live Tonight",
+  "quest.neronotes.resonance.first_concert.desc": "Turn on concert mode at a Stage Desk and play a song. Villagers nearby come to listen, most of all in the evening.",
+  "quest.neronotes.resonance.flawless.title": "Not a Note Missed",
+  "quest.neronotes.resonance.flawless.desc": "Play a whole song with 95 percent or more. A slower speed at the desk is a fair way to practise.",
+  "trophy.neronotes.first_song.title": "Garage Band",
+  "trophy.neronotes.first_song.description": "Play a song to its end on a stage.",
+  "trophy.neronotes.played_together.title": "Better Together",
+  "trophy.neronotes.played_together.description": "Play a song with another player in the band.",
+  "trophy.neronotes.first_concert.title": "Live Tonight",
+  "trophy.neronotes.first_concert.description": "Play a song in front of an audience.",
+  "trophy.neronotes.flawless.title": "Not a Note Missed",
+  "trophy.neronotes.flawless.description": "Play a whole song with 95 percent or more.",
+  "trophy.neronotes.full_house.title": "Full House",
+  "trophy.neronotes.full_house.description": "Play a concert for a crowd of twelve or more.",
+  "demo.neronotes.band.title": "Live Stage",
+  "demo.neronotes.band.try": "Take an instrument from the chest and join at the desk"
 }

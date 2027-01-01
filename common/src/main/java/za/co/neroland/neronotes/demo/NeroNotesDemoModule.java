@@ -22,11 +22,17 @@ import za.co.neroland.nerolandcore.demo.DemoRegistry;
 import za.co.neroland.nerolandcore.registry.ModBlocks;
 
 import za.co.neroland.neronotes.NeroNotesCommon;
+import za.co.neroland.neronotes.block.BeatLightBlock;
+import za.co.neroland.neronotes.block.CueBoxBlock;
 import za.co.neroland.neronotes.block.NeroNotesBlocks;
 import za.co.neroland.neronotes.block.PatternWallBlock;
 import za.co.neroland.neronotes.block.VoicePedestalBlock;
 import za.co.neroland.neronotes.block.entity.ResonantBlockEntity;
+import za.co.neroland.neronotes.block.StageDeskBlock;
+import za.co.neroland.neronotes.block.StageMonitorBlock;
 import za.co.neroland.neronotes.block.entity.ResonatorBlockEntity;
+import za.co.neroland.neronotes.block.entity.StageDeskBlockEntity;
+import net.minecraft.world.item.DyeColor;
 import za.co.neroland.neronotes.item.DiskContents;
 import za.co.neroland.neronotes.item.NeroNotesDataComponents;
 import za.co.neroland.neronotes.item.NeroNotesItems;
@@ -42,7 +48,7 @@ import za.co.neroland.neronotes.voice.VoiceFamily;
 // nothing about the player is read or stored.
 public final class NeroNotesDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(27, 21);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(41, 21);
 
     // A Resonator only plays on a channel someone owns. No player has this id.
     private static final UUID EXHIBIT_OWNER = UUID.nameUUIDFromBytes("neronotes:demo_exhibit".getBytes(
@@ -96,6 +102,7 @@ public final class NeroNotesDemoModule implements DemoModule {
         chimes(ctx);
         desk(ctx);
         stage(ctx);
+        band(ctx);
     }
 
     // Two wings of Resonant Blocks around the Resonator, one family to a column. It plays from the start and carries
@@ -118,6 +125,48 @@ public final class NeroNotesDemoModule implements DemoModule {
             resonator.startPlaybackAs(EXHIBIT_OWNER);
         }
         sign(ctx, "stage", 13, 6, 5);
+    }
+
+    // A stage for the visitors themselves: a desk nobody owns, so anybody may start it, and the instruments to play on it.
+    private static void band(DemoBuildContext ctx) {
+        floor(ctx, 28, 2, 39, 8);
+        for (int y = 1; y <= 5; y++) {
+            ctx.set(ctx.at(28, y, 2), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            ctx.set(ctx.at(39, y, 2), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+        }
+        DyeColor[] colours = {DyeColor.MAGENTA, DyeColor.CYAN, DyeColor.YELLOW, DyeColor.LIME};
+        for (int x = 29; x <= 38; x++) {
+            for (int y = 1; y <= 4; y++) {
+                ctx.set(ctx.at(x, y, 2), Blocks.DEEPSLATE_TILES.defaultBlockState());
+            }
+            ctx.set(ctx.at(x, 5, 2), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            ctx.set(ctx.at(x, 5, 3), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+        }
+        for (int i = 0; i < 4; i++) {
+            ctx.set(ctx.at(30 + 2 * i + i / 2, 4, 3), NeroNotesBlocks.BEAT_LIGHT.get().defaultBlockState()
+                    .setValue(BeatLightBlock.FACING, Direction.DOWN).setValue(BeatLightBlock.COLOR, colours[i])
+                    .setValue(BeatLightBlock.FOLLOW, i + 1));
+            ctx.set(ctx.at(30 + 2 * i + i / 2, 1, 7), NeroNotesBlocks.STAGE_MONITOR.get().defaultBlockState()
+                    .setValue(StageMonitorBlock.FACING, Direction.NORTH).setValue(StageMonitorBlock.PART, i + 1));
+        }
+        ctx.set(ctx.at(33, 1, 3), NeroNotesBlocks.STAGE_DESK.get().defaultBlockState()
+                .setValue(StageDeskBlock.FACING, Direction.SOUTH));
+        if (ctx.level().getBlockEntity(ctx.at(33, 1, 3)) instanceof StageDeskBlockEntity desk) {
+            desk.disks().setItem(0, disk(new DemoScores.Piece("Starlight Parade", "high_lead", DemoScores.song())));
+            List<DemoScores.Piece> pieces = DemoScores.library();
+            desk.disks().setItem(1, disk(pieces.get(1)));
+        }
+        ctx.set(ctx.at(36, 1, 3), Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH));
+        if (ctx.level().getBlockEntity(ctx.at(36, 1, 3)) instanceof ChestBlockEntity chest) {
+            int slot = 10;
+            for (var instrument : NeroNotesItems.INSTRUMENTS.values()) {
+                chest.setItem(slot++, new ItemStack(instrument.get()));
+            }
+        }
+        ctx.set(ctx.at(30, 1, 3), NeroNotesBlocks.CUE_BOX.get().defaultBlockState()
+                .setValue(CueBoxBlock.FACING, Direction.SOUTH));
+        ctx.set(ctx.at(29, 1, 3), Blocks.REDSTONE_LAMP.defaultBlockState());
+        sign(ctx, "band", 33, 7, 5);
     }
 
     // A Disk Exchanger over a library with three pieces in it, and a chest with the disks to use it.

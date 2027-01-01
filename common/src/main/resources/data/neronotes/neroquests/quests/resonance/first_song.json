@@ -1,0 +1,26 @@
+{
+  "title": "quest.neronotes.resonance.first_song.title",
+  "description": "quest.neronotes.resonance.first_song.desc",
+  "icon": "neronotes:pulse_keytar",
+  "prerequisites": [
+    "neronotes:resonance/set_the_stage"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neronotes:first_song"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 120
+    },
+    {
+      "type": "neroquests:item",
+      "item": "neronotes:beat_light",
+      "count": 4
+    }
+  ],
+  "scope": "player"
+}

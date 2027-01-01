@@ -57,6 +57,31 @@
       "quest": "neronotes:resonance/drew_a_crowd",
       "x": 6,
       "y": 4
+    },
+    {
+      "quest": "neronotes:resonance/set_the_stage",
+      "x": 0,
+      "y": 6
+    },
+    {
+      "quest": "neronotes:resonance/first_song",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "quest": "neronotes:resonance/played_together",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "quest": "neronotes:resonance/first_concert",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "quest": "neronotes:resonance/flawless",
+      "x": 6,
+      "y": 6
     }
   ]
 }

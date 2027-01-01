@@ -1,0 +1,21 @@
+{
+  "title": "quest.neronotes.resonance.flawless.title",
+  "description": "quest.neronotes.resonance.flawless.desc",
+  "icon": "neronotes:crystal_harp",
+  "prerequisites": [
+    "neronotes:resonance/first_song"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neronotes:flawless"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player"
+}

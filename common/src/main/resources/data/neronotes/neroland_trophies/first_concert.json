@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "icon": "neronotes:stage_desk",
+  "tier": "silver",
+  "trigger": {
+    "type": "nero_event",
+    "event": "gate",
+    "gate": "neronotes:first_concert"
+  },
+  "hidden": false,
+  "title": "trophy.neronotes.first_concert.title",
+  "description": "trophy.neronotes.first_concert.description",
+  "requires_mod": "neronotes",
+  "category": "neronotes",
+  "order": 120
+}

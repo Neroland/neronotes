@@ -102,6 +102,14 @@ public final class Stage {
         return level;
     }
 
+    public StageDeskBlockEntity desk() {
+        return desk;
+    }
+
+    public String title() {
+        return title;
+    }
+
     public BlockPos pos() {
         return pos;
     }

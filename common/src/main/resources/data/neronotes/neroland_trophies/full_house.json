@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "icon": "neronotes:beat_light",
+  "tier": "nero",
+  "trigger": {
+    "type": "nero_event",
+    "event": "gate",
+    "gate": "neronotes:full_house"
+  },
+  "hidden": false,
+  "title": "trophy.neronotes.full_house.title",
+  "description": "trophy.neronotes.full_house.description",
+  "requires_mod": "neronotes",
+  "category": "neronotes",
+  "order": 140
+}

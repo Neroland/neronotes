@@ -18,6 +18,7 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
 import za.co.neroland.neronotes.NeroNotesCommon;
 import za.co.neroland.neronotes.config.NeroNotesConfig;
 import za.co.neroland.neronotes.platform.Services;
@@ -85,7 +86,8 @@ public final class NeroNotesTelemetry {
             SentryOptions options = baseOptions(Services.platform().getModVersion(),
                     Services.platform().isDevelopment() ? "development" : "production");
             options.setTracesSampleRate(0.05);
-            options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+            options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                    || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
             IScopes own = isolatedScopes(options, NeroNotesCommon.MOD_ID);
             scopes = own;
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {

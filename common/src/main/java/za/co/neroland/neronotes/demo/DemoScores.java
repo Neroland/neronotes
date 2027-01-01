@@ -45,6 +45,42 @@ public final class DemoScores {
         return score(layers);
     }
 
+    /** What lies on the demo stage's desk: a part each for drums, bass, lead and strings, about 40 seconds long. */
+    public static Score song() {
+        int bars = 24;
+        int[][] tune = {{72, 75, 79, 75}, {77, 80, 77, 72}, {79, 82, 79, 77}, {75, 79, 75, 74}};
+        List<Note> drums = new ArrayList<>();
+        List<Note> bass = new ArrayList<>();
+        List<Note> lead = new ArrayList<>();
+        List<Note> strings = new ArrayList<>();
+        for (int bar = 0; bar < bars; bar++) {
+            int start = bar * BAR;
+            int root = ROOTS[bar % ROOTS.length];
+            for (int beat = 0; beat < 4; beat++) {
+                drums.add(new Note(start + beat * 4, beat % 2 == 0 ? 36 : 47, 110, 2));
+                if (bar >= 4) {
+                    drums.add(new Note(start + beat * 4 + 2, 56, 70, 2));
+                }
+            }
+            for (int step : new int[] {0, 6, 8, 14}) {
+                bass.add(new Note(start + step, step == 14 ? root - 5 : root, 100, 4));
+            }
+            if (bar >= 4) {
+                for (int beat = 0; beat < 4; beat++) {
+                    lead.add(new Note(start + beat * 4, tune[bar % 4][bar % 8 < 4 ? beat : 3 - beat], 84, 4));
+                }
+            }
+            if (bar >= 8) {
+                strings.add(new Note(start, root + 36, 78, 8));
+                strings.add(new Note(start + 8, root + 43, 78, 8));
+            }
+        }
+        return new Score(Score.CURRENT_FORMAT_VERSION, GalleryDemoScore.TEMPO_BPM, GalleryDemoScore.TICKS_PER_BEAT,
+                0, 0, List.of(new Layer("neronotes:plasma_kick", drums),
+                new Layer("neronotes:void_bass", bass), new Layer("neronotes:pulse_lead", lead),
+                new Layer("neronotes:crystal_pluck", strings)));
+    }
+
     public static List<Piece> library() {
         return List.of(
                 new Piece("Orbital Drift", "glassy_pluck", score(List.of(

@@ -38,6 +38,11 @@ public final class Stages {
         DESKS.remove(desk);
     }
 
+    /** The loaded desks of one player. */
+    public static List<StageDeskBlockEntity> ownedBy(UUID player) {
+        return DESKS.stream().filter(desk -> desk.owns(player)).toList();
+    }
+
     /** The nearest loaded desk within {@code range} blocks. */
     public static @Nullable StageDeskBlockEntity desk(ServerLevel level, BlockPos pos, int range) {
         StageDeskBlockEntity nearest = null;
