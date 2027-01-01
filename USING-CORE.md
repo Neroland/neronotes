@@ -99,8 +99,8 @@ All packages below are `za.co.neroland.nerolandcore.*`.
 
 ### `telemetry` — crashes other mods started
 
-- **`RegistrationKnockOn`** (Core 1.40.0) — `SentryLogAppender` observes each error and `NeroNotesTelemetry` drops the ones that
-  only follow from another mod's failed start.
+- **`RegistrationKnockOn`** (Core 1.40.0) — Core's own log appender observes each error, and `NeroNotesTelemetry` drops the
+  reports that only follow from another mod's failed start.
 
 ### Trophies
 
